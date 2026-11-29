@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "893564986991",
+    "project_id": "soframobil-4cea8",
+    "storage_bucket": "soframobil-4cea8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:893564986991:android:680d05f80c1e6614704f9a",
+        "android_client_info": {
+          "package_name": "com.sofra.sofra_mobil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR-wOlw1kTwBlqHYVvayk2lGUaKfckdus"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
