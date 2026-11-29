@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "inverse-primary": "#ffb3af",
+          "surface-variant": "#e5e2e1",
+          "on-primary": "#ffffff",
+          "on-primary-fixed-variant": "#7b2c2c",
+          "secondary-fixed": "#ffdeaa",
+          "tertiary-fixed": "#e6e1df",
+          "surface-dim": "#dcd9d9",
+          "error": "#ba1a1a",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-fixed": "#1d1b1a",
+          "primary": "#5c1517",
+          "surface-container-low": "#f6f3f2",
+          "inverse-surface": "#303030",
+          "surface-container-high": "#eae7e7",
+          "tertiary-container": "#474544",
+          "on-error-container": "#93000a",
+          "primary-fixed": "#ffdad8",
+          "outline-variant": "#dbc1bf",
+          "on-background": "#1b1b1c",
+          "secondary": "#7d5700",
+          "on-tertiary-container": "#b6b2b1",
+          "outline": "#887271",
+          "secondary-container": "#febe47",
+          "on-secondary-fixed-variant": "#5f4100",
+          "on-secondary-container": "#704e00",
+          "on-primary-container": "#ff9692",
+          "background": "#fcf9f8",
+          "on-secondary-fixed": "#271900",
+          "primary-container": "#7a2b2b",
+          "surface-tint": "#9a4342",
+          "surface-container-lowest": "#ffffff",
+          "inverse-on-surface": "#f3f0ef",
+          "on-error": "#ffffff",
+          "primary-fixed-dim": "#ffb3af",
+          "surface-bright": "#fcf9f8",
+          "on-primary-fixed": "#400106",
+          "tertiary": "#302f2e",
+          "secondary-fixed-dim": "#fabc44",
+          "on-surface": "#1b1b1c",
+          "tertiary-fixed-dim": "#cac6c4",
+          "surface-container": "#f0eded",
+          "surface": "#fcf9f8",
+          "on-tertiary-fixed-variant": "#484645",
+          "surface-container-highest": "#e5e2e1",
+          "on-secondary": "#ffffff",
+          "on-surface-variant": "#554241"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "margin-mobile": "1rem",
+          "gutter": "1rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "margin": "1.25rem",
+          "gutter-sm": "0.75rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "body-lg": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "title-sm": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+          "headline-xl-mobile": ["30px", {"lineHeight": "36px", "letterSpacing": "-0.025em", "fontWeight": "800"}],
+          "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-sm": ["17px", {"lineHeight": "22px", "fontWeight": "700"}],
+          "label-lg": ["15px", {"lineHeight": "20px", "fontWeight": "700"}],
+          "headline-lg": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+          "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "600"}],
+          "headline-md": ["20px", {"lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "title-sm": ["17px", {"lineHeight": "24px", "fontWeight": "700"}],
+          "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+        }
+      }
+    }
+  };
+</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #fcf9f8;
+    }
+  </style>
+</head><body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary/20"><header class="fixed top-0 inset-x-0 z-40 bg-background/90 backdrop-blur-xl shadow-[0_2px_12px_rgba(92,21,23,0.04)] pt-safe transition-all duration-200"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Kiler ve Sofra App Icon" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCX2104KRQaz85sjdCxj3EvYh-vt8n5sqEj3zYBXdLJmQgEm1b9KRnvEOvY0CtkWgXJJn8Db8pxCKGKFuxnIVfotJRBK0_9tlrtbSRDYTPgw7-X6oRu_uQndb5K8XfphqEbY_03-CGVO5vvs1-8elRu_ibk3Syubs6DlHAV75nfxVFZ0yIkFq8iXyTB827u1GKr739LQpM_VG-RHjFdRGY1kBo6iKeNuiS1vCxpJSVE"/><div class="flex flex-col min-w-0"><span class="font-title-sm text-title-sm text-on-surface tracking-tight truncate leading-tight">Kiler &amp; Sofra</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Kilerim</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Bildirimler" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span></button><a aria-label="Kullanıcı Profili" class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center p-0.5 hover:ring-2 hover:ring-primary/30 transition-all" data-path="profil" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-sm ring-1 ring-black/5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsWPYOUem3oN6HHAV4x1soyYFTaFgvZpXxDe43SvFWUMN8TIyMzWEJ9nTjs-JtdggELGiXnIxWojll_d7G389mYzuocTkhl_kFs8rJuQP6OYan2Jts1XxoMcudu9BIvZFGuvwebkgLDKIfTokpEYP9tEEMiSYFH3dtxYlAm4GnvHVGqvQmi75-1RLOX91XCa7mcAATUzi6I-MYVjufq79LzV2AH-_bKcDwXvZG39g"/></a></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-24 bg-background"><div class="flex flex-col w-full pb-8 select-none">
+<!-- Top Pantry Stats & Freshness Indicator -->
+<div class="flex items-center justify-between mb-4 mt-2">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-extrabold tracking-tight">Sanal Kilerim</h1>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold">
+        28 Malzeme Kayıtlı
+      </span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest shadow-sm text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/50">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+      Güncel
+    </div>
+</div>
+<!-- Expiry Alert Banner -->
+<div class="mb-5 p-4 rounded-lg bg-surface-container-lowest border border-secondary-container/60 text-on-secondary-fixed flex items-start gap-3 shadow-[0_4px_16px_rgba(254,190,71,0.14)] transition-all duration-200">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg font-bold text-on-secondary-fixed leading-tight">Tüketim Uyarısı</p>
+<span class="font-label-sm text-label-sm text-on-secondary-container font-bold px-2.5 py-0.5 rounded-full bg-secondary-fixed">Acil 2 Ürün</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+<strong class="font-bold text-secondary">Süt (1 lt)</strong> ve <strong class="font-bold text-secondary">Mantar (300 gr)</strong> bozulmadan tariflerde değerlendirebilirsiniz.
+      </p>
+</div>
+</div>
+<!-- Primary Pantry Actions -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+<button class="group relative w-full h-15 min-h-[58px] px-4 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-between shadow-[0_6px_20px_rgba(92,21,23,0.28)] active:scale-[0.98] transition-all overflow-hidden" id="openOcrBtn" type="button">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-on-primary/15 text-on-primary flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-[22px]">photo_camera</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-title-sm text-title-sm leading-tight text-on-primary font-bold">Fiş Tara (OCR)</span>
+<span class="font-label-sm text-label-sm text-on-primary/85">Kamera ile hızlı yükle</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-extrabold shadow-sm">
+<span class="material-symbols-outlined text-[15px]">bolt</span>
+        Hızlı Dolap
+      </span>
+</button>
+<button class="w-full h-15 min-h-[58px] px-4 rounded-full bg-surface-container-lowest text-on-surface font-label-lg text-label-lg flex items-center justify-between shadow-[0_2px_8px_rgba(0,0,0,0.04)] active:scale-[0.98] transition-all border border-outline-variant/50" type="button">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-title-sm text-title-sm leading-tight text-on-surface font-bold">Manuel Malzeme Ekle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Barkodsuz veya taze ürün</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-outline">chevron_right</span>
+</button>
+</div>
+<!-- Quick Pantry Search & Filter Pills -->
+<div class="flex items-center gap-2 mb-5 overflow-x-auto pb-1 -mx-margin px-margin no-scrollbar">
+<div class="relative flex-1 min-w-[180px]">
+<span class="material-symbols-outlined absolute left-3.5 top-2.5 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-3 rounded-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30 border border-outline-variant/60 shadow-sm transition-all" placeholder="Kilerde ara..." type="text"/>
+</div>
+<button class="flex-shrink-0 h-10 px-4 rounded-full bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+      Tümü (28)
+    </button>
+<button class="flex-shrink-0 h-10 px-3.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 border border-outline-variant/60 shadow-sm active:bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">alarm</span>
+      Acil Tüketim (2)
+    </button>
+</div>
+<!-- Categorized Ingredient Inventory -->
+<div class="flex flex-col gap-3">
+<!-- Category 1: Sebze & Meyve -->
+<details class="group bg-surface-container-lowest rounded-lg shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-outline-variant/40 transition-all overflow-hidden" open="">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="text-xl">🥦</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Sebze &amp; Meyve</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">8</span>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Domates</span>
+<span class="text-on-surface-variant font-normal">4 adet</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kuru Soğan</span>
+<span class="text-on-surface-variant font-normal">1 kg</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Sarımsak</span>
+<span class="text-on-surface-variant font-normal">3 diş</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Patates</span>
+<span class="text-on-surface-variant font-normal">2 kg</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Havuç</span>
+<span class="text-on-surface-variant font-normal">500 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Biber</span>
+<span class="text-on-surface-variant font-normal">3 adet</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md border border-secondary-container/60">
+<span class="font-medium">Mantar</span>
+<span class="font-normal text-on-secondary-container">300 gr · 1 gün!</span>
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Limon</span>
+<span class="text-on-surface-variant font-normal">2 adet</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</details>
+<!-- Category 2: Et, Tavuk & Balık -->
+<details class="group bg-surface-container-lowest rounded-lg shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-outline-variant/40 transition-all overflow-hidden" open="">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="text-xl">🥩</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Et, Tavuk &amp; Balık</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">3</span>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Tavuk Göğsü</span>
+<span class="text-on-surface-variant font-normal">600 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kıyma (Dana)</span>
+<span class="text-on-surface-variant font-normal">400 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Yumurta (Organik)</span>
+<span class="text-on-surface-variant font-normal">8 adet</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</details>
+<!-- Category 3: Süt Ürünleri -->
+<details class="group bg-surface-container-lowest rounded-lg shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-outline-variant/40 transition-all overflow-hidden" open="">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="text-xl">🥛</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Süt Ürünleri</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">4</span>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md border border-secondary-container/60">
+<span class="font-medium">Süt</span>
+<span class="font-semibold text-on-secondary-container">1 lt · 2 gün kaldı!</span>
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kaşar Peyniri</span>
+<span class="text-on-surface-variant font-normal">250 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Yoğurt (Süzme)</span>
+<span class="text-on-surface-variant font-normal">500 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Tereyağı</span>
+<span class="text-on-surface-variant font-normal">150 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</details>
+<!-- Category 4: Bakliyat & Kuru Gıda -->
+<details class="group bg-surface-container-lowest rounded-lg shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-outline-variant/40 transition-all overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="text-xl">🌾</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Bakliyat &amp; Kuru Gıda</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">7</span>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Pirinç (Baldo)</span>
+<span class="text-on-surface-variant font-normal">1 kg</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kırmızı Mercimek</span>
+<span class="text-on-surface-variant font-normal">1 kg</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Penne Makarna</span>
+<span class="text-on-surface-variant font-normal">500 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Un (Buğday)</span>
+<span class="text-on-surface-variant font-normal">1 kg</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Bulgur (Pilavlık)</span>
+<span class="text-on-surface-variant font-normal">800 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Nohut</span>
+<span class="text-on-surface-variant font-normal">500 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>İrmik</span>
+<span class="text-on-surface-variant font-normal">500 gr</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</details>
+<!-- Category 5: Baharatlar & Soslar -->
+<details class="group bg-surface-container-lowest rounded-lg shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-outline-variant/40 transition-all overflow-hidden">
+<summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="text-xl">🧂</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Baharatlar &amp; Soslar</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">6</span>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="px-4 pb-4 pt-1 flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Zeytinyağı (Sızma)</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Pul Biber</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Karabiber</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kekik</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Tuz</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">
+<span>Kimyon</span>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</details>
+</div>
+<!-- Pantry Recipe Match Callout -->
+<div class="mt-6 p-4 rounded-lg bg-surface-container-lowest border border-outline-variant/40 shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">soup_kitchen</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Ne Pişirebilirim?</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Bu malzemelerle <strong>14 farklı tarif</strong> hazır</span>
+</div>
+</div>
+<button class="h-10 px-4 rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm active:scale-95 transition-all" type="button">
+      Tarifleri Gör
+    </button>
+</div>
+<!-- FİŞ ONAY EKRANI MODAL OVERLAY (OCR Confirmation) -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-on-surface/50 backdrop-blur-sm transition-opacity duration-300" id="ocrModal">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-lg sm:rounded-lg shadow-2xl p-5 max-h-[820px] flex flex-col overflow-hidden animate-in slide-in-from-bottom duration-300">
+<!-- Drag Handle for Mobile Ergonomics -->
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-3 sm:hidden"></div>
+<!-- Modal Header -->
+<div class="flex items-start justify-between pb-3">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-xl">🧾</span>
+<h2 class="font-title-sm text-title-sm text-on-surface font-bold tracking-tight truncate">Fişten Okunan Malzemeler</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-0.5">A101 Market · 14.10.2024 · 18:42</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold flex-shrink-0">
+          6 Tespit Edildi
+        </span>
+</div>
+<!-- OCR Info Badge -->
+<div class="flex items-center gap-2 p-3 mb-3 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/40">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_awesome</span>
+<span>Yapay zeka gıda ürünlerini ve gramajları otomatik eşleştirdi.</span>
+</div>
+<!-- Scanned Checklist Stream -->
+<div class="flex-1 overflow-y-auto pr-1 flex flex-col gap-2.5 my-1" id="ocrChecklist">
+<!-- Scanned Item 1 -->
+<div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/50 shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input checked="" class="w-6 h-6 rounded-md text-primary accent-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</label>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Domates (Salkım)</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>1.2 kg</span>
+<span>•</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-semibold border border-outline-variant/40">Sebze</span>
+</div>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-full text-primary font-label-md text-label-md hover:bg-surface-container-lowest active:scale-95 transition-all font-semibold" type="button">
+            Düzenle
+          </button>
+</div>
+<!-- Scanned Item 2 -->
+<div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/50 shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input checked="" class="w-6 h-6 rounded-md text-primary accent-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</label>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Tam Yağlı Süt (1L)</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>2 Kutu</span>
+<span>•</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-semibold border border-outline-variant/40">Süt Ürünleri</span>
+</div>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-full text-primary font-label-md text-label-md hover:bg-surface-container-lowest active:scale-95 transition-all font-semibold" type="button">
+            Düzenle
+          </button>
+</div>
+<!-- Scanned Item 3 -->
+<div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/50 shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input checked="" class="w-6 h-6 rounded-md text-primary accent-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</label>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Tavuk Bonfile</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>750 gr</span>
+<span>•</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-semibold border border-outline-variant/40">Et &amp; Tavuk</span>
+</div>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-full text-primary font-label-md text-label-md hover:bg-surface-container-lowest active:scale-95 transition-all font-semibold" type="button">
+            Düzenle
+          </button>
+</div>
+<!-- Scanned Item 4 -->
+<div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/50 shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input checked="" class="w-6 h-6 rounded-md text-primary accent-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</label>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface font-bold truncate">Kırmızı Mercimek</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span>1 kg</span>
+<span>•</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface font-semibold border border-outline-variant/40">Bakliyat</span>
+</div>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-full text-primary font-label-md text-label-md hover:bg-surface-container-lowest active:scale-95 transition-all font-semibold" type="button">
+            Düzenle
+          </button>
+</div>
+<!-- Scanned Item 5 (Non-food / Auto-deselected) -->
+<div class="flex items-center justify-between p-3.5 rounded-lg bg-surface-container opacity-65">
+<div class="flex items-center gap-3 min-w-0">
+<label class="relative flex items-center justify-center cursor-pointer">
+<input class="w-6 h-6 rounded-md accent-primary text-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</label>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm text-on-surface-variant truncate line-through">Çamaşır Yumuşatıcısı</span>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-secondary font-medium">Gıda dışı ürün (Otomatik elendi)</span>
+</div>
+</div>
+</div>
+<button class="h-8 px-2.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-all" type="button">
+            İncele
+          </button>
+</div>
+</div>
+<!-- Modal Action Buttons -->
+<div class="flex flex-col gap-2 pt-4 mt-2">
+<button class="w-full h-14 min-h-[56px] rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-[0_6px_20px_rgba(92,21,23,0.3)] active:scale-[0.98] transition-all" id="confirmOcrBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">check</span>
+<span>Tümünü Kilere Ekle (+4 Malzeme)</span>
+</button>
+<button class="w-full h-11 rounded-full bg-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-low active:scale-98 transition-all" id="cancelOcrBtn" type="button">
+          Vazgeç / İptal
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const modal = document.getElementById('ocrModal');
+    const openBtn = document.getElementById('openOcrBtn');
+    const cancelBtn = document.getElementById('cancelOcrBtn');
+    const confirmBtn = document.getElementById('confirmOcrBtn');
+
+    function closeModal() {
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function showModal() {
+      if (modal) {
+        modal.classList.remove('hidden');
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', showModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function() {
+        confirmBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Kiler Güncelleniyor...</span>';
+        setTimeout(function() {
+          closeModal();
+          confirmBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span><span>Tümünü Kilere Ekle (+4 Malzeme)</span>';
+        }, 600);
+      });
+    }
+
+    // Dismiss overlay when clicking background backdrop
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(92,21,23,0.06)] border-t border-outline-variant/40"><div class="flex justify-around items-center h-16 px-space-xs max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[48px] min-h-[48px] px-2 py-1 rounded-full text-outline hover:text-on-surface transition-all active:scale-95" data-path="tarifler" href="#"><span class="material-symbols-outlined text-[24px]">skillet</span><span class="font-label-sm text-label-sm text-center leading-none mt-0.5">Tarifler</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[48px] min-h-[48px] px-2 py-1 rounded-full transition-all active:scale-95 text-primary font-bold" data-path="kilerim" href="#"><span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">kitchen</span><span class="font-label-sm text-label-sm text-center leading-none mt-0.5">Kilerim</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[48px] min-h-[48px] px-2 py-1 rounded-full text-outline hover:text-on-surface transition-all active:scale-95" data-path="kalori" href="#"><span class="material-symbols-outlined text-[24px]">local_fire_department</span><span class="font-label-sm text-label-sm text-center leading-none mt-0.5">Kalori</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[48px] min-h-[48px] px-2 py-1 rounded-full text-outline hover:text-on-surface transition-all active:scale-95" data-path="alisveris" href="#"><span class="material-symbols-outlined text-[24px]">checklist</span><span class="font-label-sm text-label-sm text-center leading-none mt-0.5">Alışveriş</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[48px] min-h-[48px] px-2 py-1 rounded-full text-outline hover:text-on-surface transition-all active:scale-95" data-path="profil" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-sm text-label-sm text-center leading-none mt-0.5">Profil</span></a></div></nav></body></html>

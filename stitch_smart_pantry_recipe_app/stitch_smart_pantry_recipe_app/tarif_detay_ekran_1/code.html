@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-secondary-container": "#704e00", "surface-container": "#f0eded", "on-primary-container": "#ff9692", "surface-dim": "#dcd9d9", "primary-fixed-dim": "#ffb3af", "tertiary-container": "#474544", "on-primary": "#ffffff", tertiary: "#302f2e", "on-primary-fixed-variant": "#7b2c2c", "on-tertiary": "#ffffff", "on-secondary-fixed-variant": "#5f4100", background: "#fcf9f8", outline: "#887271", "on-secondary": "#ffffff", "on-tertiary-fixed": "#1d1b1a", "inverse-on-surface": "#f3f0ef", "error-container": "#ffdad6", error: "#ba1a1a", "on-background": "#1b1b1c", "on-error": "#ffffff", "primary-container": "#7a2b2b", "tertiary-fixed": "#e6e1df", "surface-container-high": "#eae7e7", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#fabc44", "inverse-surface": "#303030", "on-tertiary-container": "#b6b2b1", "surface-tint": "#9a4342", "on-surface-variant": "#554241", "on-surface": "#1b1b1c", "surface-container-low": "#f6f3f2", "primary-fixed": "#ffdad8", "tertiary-fixed-dim": "#cac6c4", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#484645", "surface-bright": "#fcf9f8", surface: "#fcf9f8", "secondary-fixed": "#ffdeaa", "secondary-container": "#febe47", "inverse-primary": "#ffb3af", secondary: "#7d5700", "outline-variant": "#dbc1bf", "on-secondary-fixed": "#271900", "surface-container-highest": "#e5e2e1", "on-primary-fixed": "#400106", primary: "#5c1517", "surface-variant": "#e5e2e1", "brand-cream": "#FBF0EC", "brand-yellow": "#F4B63F", "brand-green": "#5DBB63", "brand-green-dark": "#006e22"}, borderRadius: {DEFAULT: "1rem", lg: "2rem", xl: "3rem", full: "9999px"}, spacing: {"space-sm": "0.5rem", "space-md": "1rem", "space-xs": "0.25rem", margin: "1.25rem", gutter: "1rem", "space-xl": "2rem", "margin-mobile": "1rem", "gutter-sm": "0.75rem", "space-lg": "1.5rem"}, fontFamily: {"body-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Plus Jakarta Sans"]}, fontSize: {"body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], "headline-sm": ["17px", {lineHeight: "22px", fontWeight: "700"}], "headline-lg": ["26px", {lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "800"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "500"}], "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600"}], "label-md": ["13px", {lineHeight: "16px", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-xl-mobile": ["30px", {lineHeight: "36px", letterSpacing: "-0.025em", fontWeight: "800"}], "label-lg": ["15px", {lineHeight: "20px", fontWeight: "700"}], "headline-md": ["20px", {lineHeight: "26px", letterSpacing: "-0.015em", fontWeight: "700"}], "headline-xl": ["36px", {lineHeight: "44px", letterSpacing: "-0.03em", fontWeight: "800"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #FCEEE9;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-[#FCEEE9] text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-[#5DBB63]/20"><header class="fixed top-0 inset-x-0 z-50 bg-[#FCEEE9]/90 backdrop-blur-xl pt-safe transition-all duration-200 border-b border-black/[0.04]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Geri Dön" class="w-10 h-10 min-w-[40px] min-h-[40px] -ml-2 rounded-full bg-white flex items-center justify-center text-on-surface shadow-sm hover:bg-stone-50 active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="Kiler ve Sofra App Icon" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCX2104KRQaz85sjdCxj3EvYh-vt8n5sqEj3zYBXdLJmQgEm1b9KRnvEOvY0CtkWgXJJn8Db8pxCKGKFuxnIVfotJRBK0_9tlrtbSRDYTPgw7-X6oRu_uQndb5K8XfphqEbY_03-CGVO5vvs1-8elRu_ibk3Syubs6DlHAV75nfxVFZ0yIkFq8iXyTB827u1GKr739LQpM_VG-RHjFdRGY1kBo6iKeNuiS1vCxpJSVE"/><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Tarif Detayı</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsWPYOUem3oN6HHAV4x1soyYFTaFgvZpXxDe43SvFWUMN8TIyMzWEJ9nTjs-JtdggELGiXnIxWojll_d7G389mYzuocTkhl_kFs8rJuQP6OYan2Jts1XxoMcudu9BIvZFGuvwebkgLDKIfTokpEYP9tEEMiSYFH3dtxYlAm4GnvHVGqvQmi75-1RLOX91XCa7mcAATUzi6I-MYVjufq79LzV2AH-_bKcDwXvZG39g"/></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-safe bg-[#FCEEE9]"><div class="flex flex-col w-full pb-28">
+<!-- Top Video Media Section -->
+<div class="relative w-full rounded-[20px] overflow-hidden shadow-sm bg-surface-container-highest aspect-[16/9] mb-4 mt-2">
+<img class="w-full h-full object-cover" data-alt="Close-up gourmet penne pasta tossed in rich savory cream mushroom sauce with seasoned golden chicken slices, fresh chopped parsley, steam rising, warm ambient kitchen countertop background with soft Mediterranean terracotta tones, cinematic food photography lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw-4gkoip-a55ygbeYsIZu2BzGkZNp3DeA8XnsPw2wHSi3itXGgclszqyK-4OuRHZX1jzmgna7SA-vVQvXZkOK3fSwgl7lggyjcBZPaQmjZGlNMo7uly1E7ZIn62yn-bFOwXPG63JKRL43qw4DT3RZJn9oKqn3VT5OGB2YefJqibGGefR2yP4s5NoFpn1D2yvqGN8Bx3DrNTQt8Uw59ATbQBfYU-RkuoK2zBWZIp4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 via-black/20 to-black/30 flex flex-col justify-between p-3.5">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">hd</span>
+          1080p
+        </span>
+<button aria-label="Kaydet" class="w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-on-surface active:scale-95 transition-transform shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<div class="flex items-center justify-center">
+<button aria-label="Tarif Videosunu Oynat" class="w-14 h-14 rounded-full bg-[#5DBB63] text-white flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:brightness-105" type="button">
+<span class="material-symbols-outlined text-[32px] ml-0.5" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="flex items-end justify-between">
+<div class="flex items-center gap-1.5 text-white font-label-md text-label-md font-semibold drop-shadow">
+<span class="material-symbols-outlined text-[16px] text-[#98f899]">smart_display</span>
+<span>Şefin Püf Noktalarıyla Adım Adım</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-black/60 text-white font-label-sm text-label-sm font-semibold tracking-wider backdrop-blur-sm">
+          08:45
+        </span>
+</div>
+</div>
+</div>
+<!-- Recipe Title & Glanceable Metadata -->
+<div class="flex flex-col gap-2 mb-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-tight">
+      Kremalı Mantarlı Tavuklu Penne
+    </h2>
+<div class="flex items-center flex-wrap gap-2 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full shadow-xs border border-stone-100">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span class="font-medium text-on-surface">Hazırlık: 20 dk</span>
+</div>
+<div class="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full shadow-xs border border-stone-100">
+<span class="material-symbols-outlined text-[16px] text-[#F4B63F]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-on-surface">4.9</span>
+<span class="text-on-surface-variant">(1.4k)</span>
+</div>
+<div class="flex items-center gap-1 bg-white px-3 py-1.5 rounded-full shadow-xs border border-stone-100">
+<span class="material-symbols-outlined text-[16px] text-[#5DBB63]">skillet</span>
+<span class="font-medium text-on-surface">Tek Geniş Tava</span>
+</div>
+</div>
+</div>
+<!-- Nutrition & Macro Summary Bar -->
+<div class="bg-white rounded-[20px] p-3.5 shadow-sm border border-stone-100/80 mb-4">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-2.5 px-1">
+<span class="font-bold tracking-wider uppercase text-on-surface/80">Porsiyon Başına Makrolar</span>
+<span class="text-[#006e22] font-semibold flex items-center gap-1 bg-[#98f899]/30 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">eco</span> Dengeli Tabak
+      </span>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<div class="flex flex-col items-center justify-center p-2.5 rounded-[16px] bg-[#FCEEE9] text-on-surface border border-stone-200/50">
+<span class="font-headline-md text-headline-md font-bold text-secondary" id="display-calories">480</span>
+<span class="font-label-sm text-label-sm tracking-wide uppercase mt-0.5 font-bold text-secondary/80">kcal</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2.5 rounded-[16px] bg-[#FCEEE9]/60 text-on-surface border border-stone-200/40">
+<span class="font-headline-md text-headline-md font-bold text-on-surface" id="display-protein">38g</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wide uppercase mt-0.5 font-medium">Protein</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2.5 rounded-[16px] bg-[#FCEEE9]/60 text-on-surface border border-stone-200/40">
+<span class="font-headline-md text-headline-md font-bold text-on-surface" id="display-carbs">45g</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wide uppercase mt-0.5 font-medium">Karb</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2.5 rounded-[16px] bg-[#FCEEE9]/60 text-on-surface border border-stone-200/40">
+<span class="font-headline-md text-headline-md font-bold text-on-surface" id="display-fat">16g</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wide uppercase mt-0.5 font-medium">Yağ</span>
+</div>
+</div>
+</div>
+<!-- Interactive Portion Scaler -->
+<div class="bg-white rounded-[20px] p-4 shadow-sm border border-stone-100/80 mb-5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Akıllı Porsiyon Ölçekleyici</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Miktarlar ve kaloriler anında güncellenir</span>
+</div>
+<div class="flex items-center bg-[#FCEEE9] rounded-full p-1 border border-stone-200/60">
+<button aria-label="Porsiyon Azalt" class="w-9 h-9 rounded-full bg-white text-on-surface flex items-center justify-center font-bold text-lg active:scale-90 transition-transform shadow-xs disabled:opacity-30" id="btn-decrement" onclick="adjustPortion(-1)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-11 text-center font-headline-md text-headline-md font-bold text-on-surface" id="portion-count">
+          2
+        </span>
+<button aria-label="Porsiyon Arttır" class="w-9 h-9 rounded-full bg-[#5DBB63] text-white flex items-center justify-center font-bold text-lg active:scale-90 transition-transform shadow-xs" id="btn-increment" onclick="adjustPortion(1)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<div class="mt-2.5 flex items-center gap-1.5 text-[#006e22] text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[15px]">auto_fix_high</span>
+<span>Şu an <strong class="font-bold" id="portion-label">2 Kişilik</strong> porsiyon görüntüleniyor</span>
+</div>
+</div>
+<!-- Ingredients Checklist (Kiler Eşleşmesi) -->
+<div class="flex flex-col gap-3 mb-5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<!-- Mustard Yellow Pill Tab like reference "Ingredients" -->
+<span class="px-3.5 py-1 rounded-full bg-[#F4B63F] text-black font-headline-sm text-[15px] font-bold shadow-xs">
+          Malzemeler
+        </span>
+<span class="px-2.5 py-1 rounded-full bg-[#98f899]/50 text-[#004713] font-label-sm text-label-sm font-bold">
+          Kiler Eşleşmesi
+        </span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">
+<span class="text-[#006e22] font-bold">6 Hazır</span>, <span class="text-error font-bold">1 Eksik</span>
+</span>
+</div>
+<!-- Ingredient Rows -->
+<div class="flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3.5 bg-white rounded-[20px] shadow-sm border border-stone-100/80 min-h-[56px]">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-[#98f899]/50 text-[#006e22] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface"><span class="ingredient-amt font-bold" data-base="150">300</span>g Tavuk Göğsü</span>
+<span class="font-label-sm text-label-sm text-[#006e22] font-medium">Kilerinde var • Derin Dondurucu</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Jülyen Doğranmış</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3.5 bg-white rounded-[20px] shadow-sm border border-stone-100/80 min-h-[56px]">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-[#98f899]/50 text-[#006e22] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface"><span class="ingredient-amt font-bold" data-base="125">250</span>g Penne Rigate</span>
+<span class="font-label-sm text-label-sm text-[#006e22] font-medium">Kilerinde var • Kuru Bakliyat Dolabı</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Durum Buğdayı</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3.5 bg-white rounded-[20px] shadow-sm border border-stone-100/80 min-h-[56px]">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-[#98f899]/50 text-[#006e22] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface"><span class="ingredient-amt font-bold" data-base="100">200</span>g Kültür Mantarı</span>
+<span class="font-label-sm text-label-sm text-[#006e22] font-medium">Kilerinde var • Sebzelik</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">İnce Dilim</span>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-3.5 bg-white rounded-[20px] shadow-sm border border-stone-100/80 min-h-[56px]">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-[#98f899]/50 text-[#006e22] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface"><span class="ingredient-amt font-bold" data-base="1">2</span> diş Sarımsak &amp; <span class="ingredient-amt font-bold" data-base="1">2</span> yk Zeytinyağı</span>
+<span class="font-label-sm text-label-sm text-[#006e22] font-medium">Kilerinde var • Temel Malzeme</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Ezilmiş</span>
+</div>
+<!-- Item 5 -->
+<div class="flex items-center justify-between p-3.5 bg-white rounded-[20px] shadow-sm border border-stone-100/80 min-h-[56px]">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-[#98f899]/50 text-[#006e22] flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface"><span class="ingredient-amt font-bold" data-base="25">50</span>g Kaşar / Parmesan</span>
+<span class="font-label-sm text-label-sm text-[#006e22] font-medium">Kilerinde var • Şarküteri</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Rende</span>
+</div>
+<!-- Missing Item with Red Accent -->
+<div class="flex items-center justify-between p-3.5 bg-[#ffdad6]/40 rounded-[20px] shadow-sm border border-error/20 min-h-[56px] transition-all" id="missing-cream-row">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-error text-white flex items-center justify-center flex-shrink-0" id="missing-icon">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface" id="cream-title"><span class="ingredient-amt font-bold" data-base="100">200</span>ml Sıvı Krema</span>
+<span class="font-label-sm text-label-sm text-error font-bold" id="cream-status">Kilerinde Yok (Eksik)</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-white text-error font-label-sm text-label-sm font-semibold shadow-xs">
+          Temel Sos
+        </span>
+</div>
+</div>
+<!-- SMART SUBSTITUTION CARD -->
+<div class="bg-white rounded-[20px] p-4 shadow-sm border-2 border-[#F4B63F]/50 flex flex-col gap-3 relative overflow-hidden transition-all" id="substitution-card">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-[#F4B63F] text-black flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Akıllı İkame Önerisi</span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#F4B63F] text-black font-label-sm text-label-sm font-bold">%95 Uyumlu</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-snug">
+            Krema yerine dolabındaki malzemeleri kullanabilirsin: <strong class="text-on-surface font-semibold">1 su bardağı Süt + 1 yemek kaşığı Tereyağı + 1 tatlı kaşığı Un</strong> karıştırarak aynı ipeksi kıvamı ve lezzeti yakalayabilirsin!
+          </p>
+</div>
+</div>
+<button class="w-full h-12 bg-[#F4B63F] text-black rounded-full font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm hover:brightness-105" id="btn-apply-substitution" onclick="applySubstitution()" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span id="sub-button-text">Bu İkameyi Seç &amp; Uygula</span>
+</button>
+</div>
+<!-- Missing Grocery Action Button -->
+<button class="w-full py-3.5 px-4 bg-white text-on-surface rounded-[20px] font-label-lg text-label-lg font-semibold flex items-center justify-between active:scale-[0.98] transition-all shadow-xs border border-stone-100 hover:bg-stone-50" id="btn-add-grocery" onclick="toggleGroceryState()" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#F4B63F] text-[22px]">shopping_basket</span>
+<span id="grocery-text">Eksikleri Alışveriş Listesine Ekle (1 Malzeme: Krema)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Cooking Instructions Step-by-Step -->
+<div class="flex flex-col gap-3 mb-6">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<!-- Active tab style pill -->
+<span class="px-3.5 py-1 rounded-full bg-[#F4B63F] text-black font-headline-sm text-[15px] font-bold shadow-xs">
+          Hazırlanışı (3 Adım)
+        </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pişirme Süresi: 15 dk</span>
+</div>
+<!-- Hands-Free Voice Mode Promo CTA -->
+<button class="w-full bg-white rounded-[20px] p-4 shadow-sm border border-stone-100/80 flex items-center justify-between text-left active:scale-[0.99] transition-transform" type="button">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-[#5DBB63] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">mic</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Eller Serbest Mutfak Modu</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Sesli yönlendirme &amp; büyük yazılar</span>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-[#98f899]/50 text-[#004713] font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+        Ekran Kapanmaz
+      </span>
+</button>
+<!-- Step 1 -->
+<div class="bg-white rounded-[20px] p-4 shadow-sm border border-stone-100/80 flex flex-col gap-2.5" id="step-card-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-full bg-[#F4B63F] text-black font-headline-sm text-headline-sm flex items-center justify-center font-bold">1</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Makarnayı Haşlayın</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FCEEE9] text-on-surface-variant flex items-center justify-center active:scale-90 transition-transform" onclick="toggleStep(1)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="check-icon-1">check</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-9 leading-relaxed" id="step-text-1">
+        Geniş bir tencereye bol su koyup kaynatın. 1 tatlı kaşığı tuz ekleyip makarnayı ilave edin. <strong class="text-on-surface font-semibold">9-10 dakika</strong> dişe gelecek şekilde (al dente) haşlayın ve suyunu süzüp kenara alın (yarım bardak makarna suyunu saklayın).
+      </p>
+<div class="flex items-center gap-2 pl-9 pt-1">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FCEEE9] text-on-surface font-label-sm text-label-sm font-semibold active:scale-95 shadow-2xs border border-stone-200/50" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">timer</span>
+          10 Dk Sayaç Başlat
+        </button>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-white rounded-[20px] p-4 shadow-sm border border-stone-100/80 flex flex-col gap-2.5" id="step-card-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-full bg-[#F4B63F] text-black font-headline-sm text-headline-sm flex items-center justify-center font-bold">2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Tavukları Mühürleyin</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FCEEE9] text-on-surface-variant flex items-center justify-center active:scale-90 transition-transform" onclick="toggleStep(2)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="check-icon-2">check</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-9 leading-relaxed" id="step-text-2">
+        Geniş ve yapışmaz tavada 2 yemek kaşığı zeytinyağını yüksek ateşte ısıtın. Jülyen tavukları tavaya aktarıp suyunu salıp çekene kadar <strong class="text-on-surface font-semibold">6-7 dakika</strong> altın sarısı renk alana dek soteleyin.
+      </p>
+</div>
+<!-- Step 3 -->
+<div class="bg-white rounded-[20px] p-4 shadow-sm border border-stone-100/80 flex flex-col gap-2.5" id="step-card-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-full bg-[#F4B63F] text-black font-headline-sm text-headline-sm flex items-center justify-center font-bold">3</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Mantar, Sos &amp; Buluşma</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#FCEEE9] text-on-surface-variant flex items-center justify-center active:scale-90 transition-transform" onclick="toggleStep(3)" type="button">
+<span class="material-symbols-outlined text-[20px]" id="check-icon-3">check</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-9 leading-relaxed" id="step-text-3">
+        Dilimlenmiş mantarları ve ezilmiş sarımsağı tavaya ekleyip 3-4 dakika daha çevirin. Hazırladığınız <strong class="text-on-surface font-semibold" id="step-sauce-text">kremayı (veya süt-tereyağı ikamesini)</strong> dökün, kısık ateşte hafif koyulaşınca makarnaları ve rendelenmiş peyniri tavaya ekleyip iyice harmanlayın. Sıcak servis edin.
+      </p>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar with rounded-full lime green button inspired by reference CTA -->
+<div class="fixed bottom-0 inset-x-0 bg-[#FCEEE9]/95 backdrop-blur-xl p-margin pb-safe border-t border-black/[0.05] shadow-[0_-4px_20px_rgba(74,52,28,0.06)] z-40">
+<div class="max-w-md mx-auto w-full">
+<button class="w-full h-14 bg-[#5DBB63] text-white rounded-full font-headline-sm text-[16px] font-bold flex items-center justify-between px-6 active:scale-[0.98] transition-all shadow-md hover:brightness-105" id="btn-log-meal" onclick="logMealAction()" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+<span id="log-meal-text">Bunu Yedim (Günlüğe Ekle)</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 text-white text-label-sm font-bold backdrop-blur-xs">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+<span id="btn-calorie-badge">+480 kcal</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+<script>
+  let currentPortion = 2;
+  const baseCaloriesPerPortion = 240;
+  const baseProteinPerPortion = 19;
+  const baseCarbsPerPortion = 22.5;
+  const baseFatPerPortion = 8;
+  let isSubstituted = false;
+  let isGroceryAdded = false;
+
+  function adjustPortion(change) {
+    const nextPortion = currentPortion + change;
+    if (nextPortion < 1 || nextPortion > 8) return;
+
+    currentPortion = nextPortion;
+    document.getElementById('portion-count').innerText = currentPortion;
+    document.getElementById('portion-label').innerText = currentPortion + ' Kişilik';
+
+    document.getElementById('btn-decrement').disabled = (currentPortion === 1);
+
+    // Update macros
+    const totalCalories = Math.round(baseCaloriesPerPortion * currentPortion);
+    const totalProtein = Math.round(baseProteinPerPortion * currentPortion);
+    const totalCarbs = Math.round(baseCarbsPerPortion * currentPortion);
+    const totalFat = Math.round(baseFatPerPortion * currentPortion);
+
+    document.getElementById('display-calories').innerText = totalCalories;
+    document.getElementById('display-protein').innerText = totalProtein + 'g';
+    document.getElementById('display-carbs').innerText = totalCarbs + 'g';
+    document.getElementById('display-fat').innerText = totalFat + 'g';
+    document.getElementById('btn-calorie-badge').innerText = '+' + totalCalories + ' kcal';
+
+    // Scale ingredient values
+    const multipliers = currentPortion;
+    document.querySelectorAll('.ingredient-amt').forEach(el => {
+      const base = parseFloat(el.getAttribute('data-base'));
+      el.innerText = Math.round(base * multipliers);
+    });
+  }
+
+  function applySubstitution() {
+    isSubstituted = !isSubstituted;
+    const missingRow = document.getElementById('missing-cream-row');
+    const missingIcon = document.getElementById('missing-icon');
+    const creamTitle = document.getElementById('cream-title');
+    const creamStatus = document.getElementById('cream-status');
+    const subCard = document.getElementById('substitution-card');
+    const subBtn = document.getElementById('sub-button-text');
+    const groceryBtn = document.getElementById('btn-add-grocery');
+
+    if (isSubstituted) {
+      missingRow.className = "flex items-center justify-between p-3.5 bg-[#98f899]/30 rounded-[20px] shadow-sm border border-[#5DBB63]/40 min-h-[56px] transition-all";
+      missingIcon.className = "w-7 h-7 rounded-full bg-[#5DBB63] text-white flex items-center justify-center flex-shrink-0";
+      missingIcon.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span>';
+      creamTitle.innerHTML = 'Ev Yapımı İkame Sos <span class="text-xs font-normal text-on-surface-variant">(Süt + Tereyağı + Un)</span>';
+      creamStatus.innerText = "Dolap Malzemeleriyle Hazırlandı ✓";
+      creamStatus.className = "font-label-sm text-label-sm text-[#006e22] font-bold";
+      
+      subCard.className = "bg-white rounded-[20px] p-4 shadow-sm border-2 border-[#5DBB63] flex flex-col gap-3 relative overflow-hidden transition-all";
+      subBtn.innerText = "İkame Uygulandı (Geri Al)";
+      groceryBtn.classList.add('opacity-40', 'pointer-events-none');
+    } else {
+      missingRow.className = "flex items-center justify-between p-3.5 bg-[#ffdad6]/40 rounded-[20px] shadow-sm border border-error/20 min-h-[56px] transition-all";
+      missingIcon.className = "w-7 h-7 rounded-full bg-error text-white flex items-center justify-center flex-shrink-0";
+      missingIcon.innerHTML = '<span class="material-symbols-outlined text-[18px]">close</span>';
+      creamTitle.innerHTML = '<span class="ingredient-amt font-bold" data-base="100">' + (100 * currentPortion) + '</span>ml Sıvı Krema';
+      creamStatus.innerText = "Kilerinde Yok (Eksik)";
+      creamStatus.className = "font-label-sm text-label-sm text-error font-bold";
+
+      subCard.className = "bg-white rounded-[20px] p-4 shadow-sm border-2 border-[#F4B63F]/50 flex flex-col gap-3 relative overflow-hidden transition-all";
+      subBtn.innerText = "Bu İkameyi Seç & Uygula";
+      groceryBtn.classList.remove('opacity-40', 'pointer-events-none');
+    }
+  }
+
+  function toggleGroceryState() {
+    isGroceryAdded = !isGroceryAdded;
+    const textEl = document.getElementById('grocery-text');
+    if (isGroceryAdded) {
+      textEl.innerText = "✓ Sıvı Krema Alışveriş Listenize Eklendi!";
+      textEl.classList.add('text-[#006e22]', 'font-bold');
+    } else {
+      textEl.innerText = "Eksikleri Alışveriş Listesine Ekle (1 Malzeme: Krema)";
+      textEl.classList.remove('text-[#006e22]', 'font-bold');
+    }
+  }
+
+  function toggleStep(stepNum) {
+    const card = document.getElementById('step-card-' + stepNum);
+    const text = document.getElementById('step-text-' + stepNum);
+    const icon = document.getElementById('check-icon-' + stepNum);
+
+    const isCompleted = text.classList.contains('line-through');
+    if (isCompleted) {
+      text.classList.remove('line-through', 'opacity-60');
+      card.classList.remove('opacity-70');
+      icon.innerText = 'check';
+      icon.parentElement.classList.remove('bg-[#5DBB63]', 'text-white');
+      icon.parentElement.classList.add('bg-[#FCEEE9]', 'text-on-surface-variant');
+    } else {
+      text.classList.add('line-through', 'opacity-60');
+      card.classList.add('opacity-70');
+      icon.innerText = 'done_all';
+      icon.parentElement.classList.add('bg-[#5DBB63]', 'text-white');
+      icon.parentElement.classList.remove('bg-[#FCEEE9]', 'text-on-surface-variant');
+    }
+  }
+
+  function logMealAction() {
+    const btn = document.getElementById('btn-log-meal');
+    const text = document.getElementById('log-meal-text');
+    btn.classList.remove('bg-[#5DBB63]');
+    btn.classList.add('bg-[#006e22]');
+    text.innerText = "✓ Beslenme Günlüğüne Eklendi!";
+    setTimeout(() => {
+      text.innerText = "Bunu Yedim (Günlüğe Ekle)";
+      btn.classList.add('bg-[#5DBB63]');
+      btn.classList.remove('bg-[#006e22]');
+    }, 2500);
+  }
+</script></main></body></html>
