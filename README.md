@@ -1,4 +1,4 @@
-# sofra - Kiler & Sofra (Smart Pantry & Recipe App)
+,# sofra - Kiler & Sofra (Smart Pantry & Recipe App)
 
 Dolaptaki malzemelere göre uyarlanan akıllı tarif keşif, sanal kiler yönetimi, fiş tarama (OCR) ve eller serbest pişirme asistanı.
 
