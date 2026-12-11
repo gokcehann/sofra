@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/pantry_item.dart';
 import '../../../data/providers/sofra_app_provider.dart';
+import '../ocr/receipt_scan_screen.dart';
 import '../widgets/add_pantry_item_sheet.dart';
 
 class PantryScreen extends StatefulWidget {
@@ -29,11 +30,10 @@ class _PantryScreenState extends State<PantryScreen> {
     super.dispose();
   }
 
-  void _showOcrComingSoon() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Fiş tarama özelliği yakında eklenecek'),
-        behavior: SnackBarBehavior.floating,
+  void _openReceiptScanner() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const ReceiptScanScreen(),
       ),
     );
   }
@@ -204,7 +204,7 @@ class _PantryScreenState extends State<PantryScreen> {
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
-                    onPressed: _showOcrComingSoon,
+                    onPressed: _openReceiptScanner,
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(0, 52),
                       padding: const EdgeInsets.symmetric(horizontal: 12),

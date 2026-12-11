@@ -620,6 +620,64 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
+  /// Batch adds or updates multiple pantry items (used by Receipt OCR confirmation)
+  /// without calling `.get()` or mutating `createdAt`.
+  Future<int> addBatchPantryItems(
+    List<({
+      String ingredientKey,
+      String name,
+      String category,
+      String storageLocation,
+      bool isBasic,
+    })> entries,
+  ) async {
+    if (entries.isEmpty) return 0;
+    final now = DateTime.now();
+    final toUpsert = <PantryItem>[];
+
+    for (final entry in entries) {
+      final normalizedKey = entry.ingredientKey.trim().toLowerCase();
+      final trimmedName = entry.name.trim();
+      if (normalizedKey.isEmpty || trimmedName.isEmpty) continue;
+
+      final docId = '${_userId}_$normalizedKey';
+      final item = PantryItem(
+        id: docId,
+        userId: _userId,
+        ingredientKey: normalizedKey,
+        name: trimmedName,
+        category:
+            entry.category.trim().isEmpty ? 'Genel' : entry.category.trim(),
+        storageLocation: entry.storageLocation.trim().isEmpty
+            ? 'Kiler'
+            : entry.storageLocation.trim(),
+        isBasic: entry.isBasic,
+        isAvailable: true,
+        updatedAt: now,
+      );
+
+      final idx = _pantryItems.indexWhere(
+        (p) => p.id == docId || p.ingredientKey == normalizedKey,
+      );
+      if (idx >= 0) {
+        _pantryItems[idx] = item;
+      } else {
+        _pantryItems.insert(0, item);
+      }
+      toUpsert.add(item);
+    }
+
+    if (toUpsert.isEmpty) return 0;
+    notifyListeners();
+
+    try {
+      await _firestore.upsertMultiplePantryItems(toUpsert);
+    } catch (e) {
+      debugPrint('addBatchPantryItems Firestore sync deferred: $e');
+    }
+    return toUpsert.length;
+  }
+
   /// Removes a pantry item from both local state and Firestore.
   Future<void> deletePantryItem(PantryItem item) async {
     _pantryItems.removeWhere((p) => p.id == item.id);
