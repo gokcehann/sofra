@@ -1,0 +1,467 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../../features/recipes/logic/recipe_matching_engine.dart';
+import '../models/daily_log.dart';
+import '../models/pantry_item.dart';
+import '../models/recipe.dart';
+import '../models/shopping_item.dart';
+import '../models/substitution_rule.dart';
+import '../models/user_profile.dart';
+import '../seed/seed_data.dart';
+import '../services/firestore_service.dart';
+
+/// Root ChangeNotifier coordinating Firestore real-time streams and Person 2's
+/// modules (Recipe Engine, Smart Substitution, Nutrition & Shopping actions).
+class SofraAppProvider extends ChangeNotifier {
+  SofraAppProvider({FirestoreService? firestoreService})
+      : _firestore = firestoreService ?? FirestoreService() {
+    _bootstrap();
+  }
+
+  final FirestoreService _firestore;
+
+  int _currentTabIndex = 0;
+  bool _isLoading = true;
+  bool _firestoreConnected = false;
+
+  late String _userId = _firestore.currentUserId;
+  UserProfile _userProfile = SeedData.defaultUserProfile(SeedData.defaultUserId);
+  List<Recipe> _recipes = List<Recipe>.from(SeedData.recipes);
+  List<SubstitutionRule> _substitutionRules =
+      List<SubstitutionRule>.from(SeedData.substitutionRules);
+  List<PantryItem> _pantryItems =
+      SeedData.defaultPantryItems(SeedData.defaultUserId);
+  List<DailyLog> _dailyLogs = SeedData.defaultDailyLogs(SeedData.defaultUserId);
+  List<ShoppingItem> _shoppingItems = [];
+
+  RecipeFilterCriteria _filterCriteria = const RecipeFilterCriteria();
+
+  /// Active user-selected substitutions: `recipeId -> { missingIngredientKey -> SubstitutionRule }`.
+  final Map<String, Map<String, SubstitutionRule>> _appliedSubstitutions = {};
+
+  final List<StreamSubscription<dynamic>> _subscriptions = [];
+
+  // -------------------- GETTERS --------------------
+
+  int get currentTabIndex => _currentTabIndex;
+  bool get isLoading => _isLoading;
+  bool get firestoreConnected => _firestoreConnected;
+  String get userId => _userId;
+  UserProfile get userProfile => _userProfile;
+  List<Recipe> get allRecipes => _recipes;
+  List<SubstitutionRule> get substitutionRules => _substitutionRules;
+  List<PantryItem> get pantryItems => _pantryItems;
+  List<DailyLog> get dailyLogs => _dailyLogs;
+  List<ShoppingItem> get shoppingItems => _shoppingItems;
+  RecipeFilterCriteria get filterCriteria => _filterCriteria;
+
+  int get availablePantryCount =>
+      _pantryItems.where((item) => item.isAvailable).length;
+
+  Set<String> get availablePantryKeys => _pantryItems
+      .where((item) => item.isAvailable)
+      .map((item) => item.ingredientKey)
+      .toSet();
+
+  Map<String, PantryItem> get pantryByKey => {
+        for (final item in _pantryItems) item.ingredientKey: item,
+      };
+
+  List<RecipeMatchResult> get matchedRecipes =>
+      RecipeMatchingEngine.rankAndFilter(
+        recipes: _recipes,
+        pantryItems: _pantryItems,
+        substitutionRules: _substitutionRules,
+        criteria: _filterCriteria,
+        userAllergens: _userProfile.allergens,
+        appliedByRecipe: _appliedSubstitutions,
+      );
+
+  RecipeMatchResult evaluateRecipe(Recipe recipe) {
+    return RecipeMatchingEngine.evaluateRecipe(
+      recipe: recipe,
+      availablePantryKeys: availablePantryKeys,
+      allRules: _substitutionRules,
+      appliedSubstitutions: _appliedSubstitutions[recipe.id] ?? const {},
+    );
+  }
+
+  List<RecipeMatchResult> previewFilter(RecipeFilterCriteria draftCriteria) {
+    return RecipeMatchingEngine.rankAndFilter(
+      recipes: _recipes,
+      pantryItems: _pantryItems,
+      substitutionRules: _substitutionRules,
+      criteria: draftCriteria,
+      userAllergens: _userProfile.allergens,
+      appliedByRecipe: _appliedSubstitutions,
+    );
+  }
+
+  bool isFavorite(String recipeId) =>
+      _userProfile.favoriteRecipeIds.contains(recipeId);
+
+  bool isInShoppingList(String ingredientKey) => _shoppingItems
+      .any((item) => item.ingredientKey == ingredientKey && !item.isChecked);
+
+  // -------------------- NAVIGATION & FILTERS --------------------
+
+  void setTabIndex(int index) {
+    if (_currentTabIndex == index) return;
+    _currentTabIndex = index;
+    notifyListeners();
+  }
+
+  void updateSearchQuery(String query) {
+    _filterCriteria = _filterCriteria.copyWith(searchQuery: query);
+    notifyListeners();
+  }
+
+  void toggleQuickTag(String? tag) {
+    if (tag == null || _filterCriteria.quickTag == tag) {
+      _filterCriteria = _filterCriteria.copyWith(clearQuickTag: true);
+    } else {
+      _filterCriteria = _filterCriteria.copyWith(quickTag: tag);
+    }
+    notifyListeners();
+  }
+
+  void applyFilterCriteria(RecipeFilterCriteria criteria) {
+    _filterCriteria = criteria;
+    notifyListeners();
+  }
+
+  // -------------------- SMART SUBSTITUTIONS --------------------
+
+  void applySubstitution({
+    required String recipeId,
+    required String missingIngredientKey,
+    required SubstitutionRule rule,
+  }) {
+    _appliedSubstitutions.putIfAbsent(recipeId, () => {});
+    _appliedSubstitutions[recipeId]![missingIngredientKey] = rule;
+    notifyListeners();
+  }
+
+  void removeSubstitution({
+    required String recipeId,
+    required String missingIngredientKey,
+  }) {
+    _appliedSubstitutions[recipeId]?.remove(missingIngredientKey);
+    notifyListeners();
+  }
+
+  // -------------------- MUTATIONS (FIRESTORE + OPTIMISTIC) --------------------
+
+  Future<void> toggleFavorite(String recipeId) async {
+    final currentlyFav = isFavorite(recipeId);
+    final updated = List<String>.from(_userProfile.favoriteRecipeIds);
+    if (currentlyFav) {
+      updated.remove(recipeId);
+    } else {
+      updated.add(recipeId);
+    }
+    _userProfile = _userProfile.copyWith(favoriteRecipeIds: updated);
+    notifyListeners();
+
+    try {
+      await _firestore.toggleFavoriteRecipe(
+        userId: _userId,
+        recipeId: recipeId,
+        isCurrentlyFavorite: currentlyFav,
+      );
+    } catch (e) {
+      debugPrint('toggleFavorite Firestore sync deferred: $e');
+    }
+  }
+
+  Future<void> addIngredientsToShoppingList({
+    required List<RecipeIngredient> ingredients,
+    required String sourceRecipeId,
+    double scaleFactor = 1.0,
+  }) async {
+    if (ingredients.isEmpty) return;
+
+    // Optimistic local update
+    final now = DateTime.now();
+    for (final ing in ingredients) {
+      final docId = '${_userId}_${ing.ingredientKey}';
+      final existsIdx = _shoppingItems.indexWhere((i) => i.id == docId);
+      final newItem = ShoppingItem(
+        id: docId,
+        userId: _userId,
+        ingredientKey: ing.ingredientKey,
+        name: ing.name,
+        amountNote: ing.formattedAmount(scaleFactor),
+        isChecked: false,
+        sourceRecipeId: sourceRecipeId,
+        createdAt: now,
+      );
+      if (existsIdx >= 0) {
+        _shoppingItems[existsIdx] = newItem;
+      } else {
+        _shoppingItems.insert(0, newItem);
+      }
+    }
+    notifyListeners();
+
+    try {
+      await _firestore.addShoppingItems(
+        userId: _userId,
+        ingredients: ingredients,
+        sourceRecipeId: sourceRecipeId,
+        scaleFactor: scaleFactor,
+      );
+    } catch (e) {
+      debugPrint('addShoppingItems Firestore sync deferred: $e');
+    }
+  }
+
+  Future<void> logMealFromRecipe({
+    required Recipe recipe,
+    required int servings,
+    String? mealTypeOverride,
+  }) async {
+    final now = DateTime.now();
+    final mealType = mealTypeOverride ?? _inferMealTypeFromHour(now.hour);
+    final log = DailyLog(
+      id: '${_userId}_${now.millisecondsSinceEpoch}',
+      userId: _userId,
+      dateKey: DailyLog.formatDateKey(now),
+      loggedAt: now,
+      mealType: mealType,
+      title: recipe.title,
+      recipeId: recipe.id,
+      imageUrl: recipe.imageUrl,
+      isPantryMatched: true,
+      servings: servings,
+      calories: recipe.caloriesPerServing * servings,
+      proteinG: recipe.proteinG * servings,
+      carbG: recipe.carbG * servings,
+      fatG: recipe.fatG * servings,
+    );
+    await addDailyLog(log);
+  }
+
+  Future<void> addDailyLog(DailyLog log) async {
+    _dailyLogs.insert(0, log);
+    notifyListeners();
+
+    try {
+      await _firestore.addDailyLog(log);
+    } catch (e) {
+      debugPrint('addDailyLog Firestore sync deferred: $e');
+    }
+  }
+
+  Future<void> deleteDailyLog(String logId) async {
+    _dailyLogs.removeWhere((l) => l.id == logId);
+    notifyListeners();
+
+    try {
+      await _firestore.deleteDailyLog(logId);
+    } catch (e) {
+      debugPrint('deleteDailyLog Firestore sync deferred: $e');
+    }
+  }
+
+  Future<void> updateDailyCalorieGoal(int goal) async {
+    _userProfile = _userProfile.copyWith(dailyCalorieGoal: goal);
+    notifyListeners();
+    try {
+      await _firestore.updateUserCalorieGoal(
+        userId: _userId,
+        dailyCalorieGoal: goal,
+      );
+    } catch (e) {
+      debugPrint('updateDailyCalorieGoal Firestore sync deferred: $e');
+    }
+  }
+
+  Future<void> togglePantryItem(PantryItem item) async {
+    final idx = _pantryItems.indexWhere((p) => p.id == item.id);
+    if (idx >= 0) {
+      _pantryItems[idx] = item.copyWith(isAvailable: !item.isAvailable);
+      notifyListeners();
+    }
+    try {
+      await _firestore.togglePantryItemAvailability(
+        itemId: item.id,
+        isAvailable: !item.isAvailable,
+      );
+    } catch (e) {
+      debugPrint('togglePantryItem Firestore sync deferred: $e');
+    }
+  }
+
+  // -------------------- NUTRITION STATS HELPERS --------------------
+
+  List<DailyLog> logsForDate(DateTime date) {
+    final key = DailyLog.formatDateKey(date);
+    return _dailyLogs.where((l) => l.dateKey == key).toList();
+  }
+
+  ({int calories, int protein, int carb, int fat}) totalsForDate(DateTime date) {
+    final list = logsForDate(date);
+    var cal = 0;
+    var p = 0;
+    var c = 0;
+    var f = 0;
+    for (final log in list) {
+      cal += log.calories;
+      p += log.proteinG;
+      c += log.carbG;
+      f += log.fatG;
+    }
+    return (calories: cal, protein: p, carb: c, fat: f);
+  }
+
+  /// Returns Mon..Sun daily calorie totals for the week containing [anchorDate].
+  List<({DateTime date, int calories})> weeklyTotals(DateTime anchorDate) {
+    final dayOnly = DateTime(anchorDate.year, anchorDate.month, anchorDate.day);
+    final monday = dayOnly.subtract(Duration(days: dayOnly.weekday - 1));
+    return List.generate(7, (i) {
+      final d = monday.add(Duration(days: i));
+      return (date: d, calories: totalsForDate(d).calories);
+    });
+  }
+
+  int weeklyAverageCalories(DateTime anchorDate) {
+    final week = weeklyTotals(anchorDate);
+    final activeDays = week.where((d) => d.calories > 0).toList();
+    if (activeDays.isEmpty) return 0;
+    final sum = activeDays.fold<int>(0, (acc, d) => acc + d.calories);
+    return (sum / activeDays.length).round();
+  }
+
+  int weeklyGoalCompliancePercent(DateTime anchorDate) {
+    final avg = weeklyAverageCalories(anchorDate);
+    final goal = _userProfile.dailyCalorieGoal;
+    if (avg == 0 || goal <= 0) return 0;
+    final ratio = 1.0 - ((avg - goal).abs() / goal);
+    return (ratio.clamp(0.0, 1.0) * 100).round();
+  }
+
+  // -------------------- INTERNAL STREAM BINDING --------------------
+
+  Future<void> _bootstrap() async {
+    _isLoading = true;
+    notifyListeners();
+
+    _userId = _firestore.currentUserId;
+    _firestoreConnected = await _firestore.seedIfEmpty(_userId);
+
+    _bindUserStreams(_userId);
+
+    _subscriptions.add(
+      _firestore.authStateChanges().listen((user) {
+        final nextUid = user?.uid ?? SeedData.defaultUserId;
+        if (nextUid != _userId) {
+          _userId = nextUid;
+          _rebindForNewUser(nextUid);
+        }
+      }),
+    );
+
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  Future<void> _rebindForNewUser(String uid) async {
+    await _firestore.seedIfEmpty(uid);
+    for (final sub in _subscriptions.skip(1)) {
+      await sub.cancel();
+    }
+    _subscriptions.removeRange(1, _subscriptions.length);
+    _bindUserStreams(uid);
+  }
+
+  void _bindUserStreams(String uid) {
+    _subscriptions.add(
+      _firestore.streamRecipes().listen(
+        (list) {
+          if (list.isNotEmpty) {
+            _recipes = list;
+            _firestoreConnected = true;
+            notifyListeners();
+          }
+        },
+        onError: (Object e) => debugPrint('recipes stream fallback: $e'),
+      ),
+    );
+
+    _subscriptions.add(
+      _firestore.streamSubstitutions().listen(
+        (list) {
+          if (list.isNotEmpty) {
+            _substitutionRules = list;
+            notifyListeners();
+          }
+        },
+        onError: (Object e) => debugPrint('substitutions stream fallback: $e'),
+      ),
+    );
+
+    _subscriptions.add(
+      _firestore.streamPantry(uid).listen(
+        (list) {
+          if (list.isNotEmpty) {
+            _pantryItems = list;
+            notifyListeners();
+          }
+        },
+        onError: (Object e) => debugPrint('pantry stream fallback: $e'),
+      ),
+    );
+
+    _subscriptions.add(
+      _firestore.streamUserProfile(uid).listen(
+        (profile) {
+          if (profile != null) {
+            _userProfile = profile;
+            notifyListeners();
+          }
+        },
+        onError: (Object e) => debugPrint('userProfile stream fallback: $e'),
+      ),
+    );
+
+    _subscriptions.add(
+      _firestore.streamDailyLogs(uid).listen(
+        (list) {
+          if (list.isNotEmpty) {
+            _dailyLogs = list;
+            notifyListeners();
+          }
+        },
+        onError: (Object e) => debugPrint('dailyLogs stream fallback: $e'),
+      ),
+    );
+
+    _subscriptions.add(
+      _firestore.streamShoppingList(uid).listen(
+        (list) {
+          _shoppingItems = list;
+          notifyListeners();
+        },
+        onError: (Object e) => debugPrint('shoppingList stream fallback: $e'),
+      ),
+    );
+  }
+
+  static String _inferMealTypeFromHour(int hour) {
+    if (hour < 11) return 'KAHVALTI';
+    if (hour < 15) return 'ÖĞLE';
+    if (hour < 18) return 'ARA ÖĞÜN';
+    return 'AKŞAM';
+  }
+
+  @override
+  void dispose() {
+    for (final sub in _subscriptions) {
+      sub.cancel();
+    }
+    super.dispose();
+  }
+}
