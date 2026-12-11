@@ -220,6 +220,73 @@ class FirestoreService {
     await batch.commit();
   }
 
+  /// Creates or updates a single shopping item without calling `.get()` first
+  /// and without mutating `createdAt`.
+  /// - Omits `sourceRecipeId` when null or empty (rule requires non-empty string).
+  /// - Clamps `amountNote` to max 80 chars and never sends null.
+  Future<void> upsertShoppingItem(ShoppingItem item) async {
+    final safeAmount = item.amountNote.trim().length > 80
+        ? item.amountNote.trim().substring(0, 80)
+        : item.amountNote.trim();
+    final safeSourceId = item.sourceRecipeId?.trim();
+    final data = <String, dynamic>{
+      'userId': item.userId,
+      'ingredientKey': item.ingredientKey,
+      'name': item.name,
+      'amountNote': safeAmount,
+      'isChecked': item.isChecked,
+      if (safeSourceId != null && safeSourceId.isNotEmpty)
+        'sourceRecipeId': safeSourceId,
+      'updatedAt': Timestamp.fromDate(DateTime.now()),
+    };
+    await _db
+        .collection(shoppingListCol)
+        .doc(item.id)
+        .set(data, SetOptions(merge: true));
+  }
+
+  /// Batch updates `isChecked` across multiple shopping items using
+  /// `SetOptions(merge: true)` without `.get()` or touching `createdAt`.
+  Future<void> setShoppingItemsChecked(List<ShoppingItem> items) async {
+    if (items.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final item in items) {
+      final safeAmount = item.amountNote.trim().length > 80
+          ? item.amountNote.trim().substring(0, 80)
+          : item.amountNote.trim();
+      final safeSourceId = item.sourceRecipeId?.trim();
+      batch.set(
+        _db.collection(shoppingListCol).doc(item.id),
+        {
+          'userId': item.userId,
+          'ingredientKey': item.ingredientKey,
+          'name': item.name,
+          'amountNote': safeAmount,
+          'isChecked': item.isChecked,
+          if (safeSourceId != null && safeSourceId.isNotEmpty)
+            'sourceRecipeId': safeSourceId,
+          'updatedAt': now,
+        },
+        SetOptions(merge: true),
+      );
+    }
+    await batch.commit();
+  }
+
+  Future<void> deleteShoppingItem(String itemId) async {
+    await _db.collection(shoppingListCol).doc(itemId).delete();
+  }
+
+  Future<void> deleteShoppingItems(List<String> itemIds) async {
+    if (itemIds.isEmpty) return;
+    final batch = _db.batch();
+    for (final id in itemIds) {
+      batch.delete(_db.collection(shoppingListCol).doc(id));
+    }
+    await batch.commit();
+  }
+
   Future<void> addDailyLog(DailyLog log) async {
     final docRef = log.id.isEmpty
         ? _db.collection(dailyLogsCol).doc()

@@ -266,6 +266,224 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
+  /// Adds or updates a manual shopping item with normalized `ingredientKey`.
+  Future<void> addManualShoppingItem({
+    required String ingredientKey,
+    required String name,
+    String amountNote = '',
+  }) async {
+    final normalizedKey = ingredientKey.trim().toLowerCase();
+    final trimmedName = name.trim();
+    if (normalizedKey.isEmpty || trimmedName.isEmpty) return;
+
+    final safeAmount = amountNote.trim().length > 80
+        ? amountNote.trim().substring(0, 80)
+        : amountNote.trim();
+    final docId = '${_userId}_$normalizedKey';
+    final now = DateTime.now();
+
+    final newItem = ShoppingItem(
+      id: docId,
+      userId: _userId,
+      ingredientKey: normalizedKey,
+      name: trimmedName,
+      amountNote: safeAmount,
+      isChecked: false,
+      sourceRecipeId: null,
+      createdAt: now,
+    );
+
+    final idx = _shoppingItems.indexWhere(
+      (i) => i.id == docId || i.ingredientKey == normalizedKey,
+    );
+    if (idx >= 0) {
+      _shoppingItems[idx] = newItem;
+    } else {
+      _shoppingItems.insert(0, newItem);
+    }
+    notifyListeners();
+
+    try {
+      await _firestore.upsertShoppingItem(newItem);
+    } catch (e) {
+      debugPrint('addManualShoppingItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Toggles checked state of a single shopping item.
+  Future<void> toggleShoppingItem(ShoppingItem item) async {
+    final updated = ShoppingItem(
+      id: item.id,
+      userId: _userId,
+      ingredientKey: item.ingredientKey,
+      name: item.name,
+      amountNote: item.amountNote,
+      isChecked: !item.isChecked,
+      sourceRecipeId:
+          (item.sourceRecipeId != null && item.sourceRecipeId!.trim().isNotEmpty)
+              ? item.sourceRecipeId!.trim()
+              : null,
+      createdAt: item.createdAt,
+    );
+
+    final idx = _shoppingItems.indexWhere((i) => i.id == item.id);
+    if (idx >= 0) {
+      _shoppingItems[idx] = updated;
+      notifyListeners();
+    }
+
+    try {
+      await _firestore.upsertShoppingItem(updated);
+    } catch (e) {
+      debugPrint('toggleShoppingItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Marks all shopping items as checked or unchecked.
+  Future<void> setAllShoppingItemsChecked(bool isChecked) async {
+    final updatedList = <ShoppingItem>[];
+    for (var i = 0; i < _shoppingItems.length; i++) {
+      final item = _shoppingItems[i];
+      if (item.isChecked == isChecked) continue;
+      final updated = ShoppingItem(
+        id: item.id,
+        userId: _userId,
+        ingredientKey: item.ingredientKey,
+        name: item.name,
+        amountNote: item.amountNote,
+        isChecked: isChecked,
+        sourceRecipeId: (item.sourceRecipeId != null &&
+                item.sourceRecipeId!.trim().isNotEmpty)
+            ? item.sourceRecipeId!.trim()
+            : null,
+        createdAt: item.createdAt,
+      );
+      _shoppingItems[i] = updated;
+      updatedList.add(updated);
+    }
+    if (updatedList.isEmpty) return;
+    notifyListeners();
+
+    try {
+      await _firestore.setShoppingItemsChecked(updatedList);
+    } catch (e) {
+      debugPrint('setAllShoppingItemsChecked Firestore sync deferred: $e');
+    }
+  }
+
+  /// Deletes a single shopping item from local state and Firestore.
+  Future<void> deleteShoppingItem(ShoppingItem item) async {
+    _shoppingItems.removeWhere((i) => i.id == item.id);
+    notifyListeners();
+
+    try {
+      await _firestore.deleteShoppingItem(item.id);
+    } catch (e) {
+      debugPrint('deleteShoppingItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Restores a previously deleted shopping item (used for Undo).
+  Future<void> restoreShoppingItem(ShoppingItem item) async {
+    final idx = _shoppingItems.indexWhere((i) => i.id == item.id);
+    if (idx >= 0) {
+      _shoppingItems[idx] = item;
+    } else {
+      _shoppingItems.insert(0, item);
+    }
+    notifyListeners();
+
+    try {
+      await _firestore.upsertShoppingItem(item);
+    } catch (e) {
+      debugPrint('restoreShoppingItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Clears either only checked items or the entire shopping list.
+  Future<void> clearShoppingList({required bool onlyChecked}) async {
+    final toRemove = onlyChecked
+        ? _shoppingItems.where((i) => i.isChecked).toList()
+        : List<ShoppingItem>.from(_shoppingItems);
+    if (toRemove.isEmpty) return;
+
+    final ids = toRemove.map((i) => i.id).toList();
+    _shoppingItems.removeWhere((i) => ids.contains(i.id));
+    notifyListeners();
+
+    try {
+      await _firestore.deleteShoppingItems(ids);
+    } catch (e) {
+      debugPrint('clearShoppingList Firestore sync deferred: $e');
+    }
+  }
+
+  /// Transfers all checked shopping items into `pantry` (`isAvailable: true`)
+  /// using `IngredientCatalog` for category, storageLocation, and `isBasic`,
+  /// then removes them from `shopping_list`. Returns count of transferred items.
+  Future<int> transferCheckedToPantry() async {
+    final checkedItems = _shoppingItems.where((i) => i.isChecked).toList();
+    if (checkedItems.isEmpty) return 0;
+
+    final now = DateTime.now();
+    final pantryUpserts = <PantryItem>[];
+    final existingByKey = pantryByKey;
+
+    for (final sItem in checkedItems) {
+      final catalogMatch = IngredientCatalog.findMatch(sItem.ingredientKey) ??
+          IngredientCatalog.findMatch(sItem.name);
+      final existingPantry = existingByKey[sItem.ingredientKey];
+
+      final isBasic = catalogMatch?.isBasic ?? existingPantry?.isBasic ?? false;
+      final category =
+          catalogMatch?.category ?? existingPantry?.category ?? 'Genel';
+      final storageLocation = catalogMatch?.defaultStorage ??
+          existingPantry?.storageLocation ??
+          'Kiler';
+
+      final pantryDocId = '${_userId}_${sItem.ingredientKey}';
+      final pantryItem = PantryItem(
+        id: pantryDocId,
+        userId: _userId,
+        ingredientKey: sItem.ingredientKey,
+        name: sItem.name,
+        category: category,
+        storageLocation: storageLocation,
+        isBasic: isBasic,
+        isAvailable: true,
+        updatedAt: now,
+      );
+
+      final idx = _pantryItems.indexWhere(
+        (p) => p.id == pantryDocId || p.ingredientKey == sItem.ingredientKey,
+      );
+      if (idx >= 0) {
+        _pantryItems[idx] = pantryItem;
+      } else {
+        _pantryItems.insert(0, pantryItem);
+      }
+      pantryUpserts.add(pantryItem);
+    }
+
+    final checkedIds = checkedItems.map((i) => i.id).toList();
+    _shoppingItems.removeWhere((i) => checkedIds.contains(i.id));
+    notifyListeners();
+
+    try {
+      await _firestore.upsertMultiplePantryItems(pantryUpserts);
+    } catch (e) {
+      debugPrint('transferCheckedToPantry pantry sync deferred: $e');
+    }
+
+    try {
+      await _firestore.deleteShoppingItems(checkedIds);
+    } catch (e) {
+      debugPrint('transferCheckedToPantry shopping delete deferred: $e');
+    }
+
+    return checkedItems.length;
+  }
+
   Future<void> logMealFromRecipe({
     required Recipe recipe,
     required int servings,
