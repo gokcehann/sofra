@@ -683,6 +683,8 @@ class SofraAppProvider extends ChangeNotifier {
   void startDemoOnboarding() {
     _isDemoMode = true;
     _isOnboardingAllergies = true;
+    _userId = SeedData.defaultUserId;
+    _pantryItems = SeedData.defaultPantryItems(SeedData.defaultUserId);
     notifyListeners();
   }
 
@@ -690,6 +692,8 @@ class SofraAppProvider extends ChangeNotifier {
   void enterDemoModeDirectly() {
     _isDemoMode = true;
     _isOnboardingAllergies = false;
+    _userId = SeedData.defaultUserId;
+    _pantryItems = SeedData.defaultPantryItems(SeedData.defaultUserId);
     notifyListeners();
   }
 
@@ -710,6 +714,8 @@ class SofraAppProvider extends ChangeNotifier {
     _isDemoMode = false;
     _isOnboardingAllergies = true;
     _userId = uid;
+    _pantryItems = [];
+    _shoppingItems = [];
     _userProfile = UserProfile(
       uid: uid,
       displayName: displayName.trim().isEmpty ? 'Mutfak Şefi' : displayName.trim(),
@@ -731,12 +737,13 @@ class SofraAppProvider extends ChangeNotifier {
   }
 
   /// Updates the user's allergen list both in local state and in Firestore.
-  /// Firestore permission errors are caught safely without crashing the app.
+  /// Clamps to max 30 entries per Firestore rules and catches errors safely.
   Future<void> updateUserAllergens(List<String> allergens) async {
     final cleaned = allergens
         .map((a) => a.trim().toLowerCase())
         .where((a) => a.isNotEmpty)
         .toSet()
+        .take(30)
         .toList();
     _userProfile = _userProfile.copyWith(allergens: cleaned);
     notifyListeners();
@@ -751,6 +758,66 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
+  /// Updates the user's display name (max 80 chars) in local state, Firebase Auth
+  /// (when signed in), and Firestore `users/{uid}` without touching `createdAt`.
+  Future<void> updateDisplayName(String displayName) async {
+    final trimmed = displayName.trim();
+    if (trimmed.isEmpty) return;
+    final safeName = trimmed.length > 80 ? trimmed.substring(0, 80) : trimmed;
+
+    _userProfile = _userProfile.copyWith(displayName: safeName);
+    notifyListeners();
+
+    try {
+      await _firestore.currentUser?.updateDisplayName(safeName);
+    } catch (_) {
+      // Non-critical if offline or in Demo mode.
+    }
+
+    try {
+      await _firestore.updateUserDisplayName(
+        userId: _userId,
+        displayName: safeName,
+      );
+    } catch (e) {
+      debugPrint('updateDisplayName Firestore sync deferred: $e');
+    }
+  }
+
+  /// Updates calorie & macro goals within Firestore rule bounds and refreshes
+  /// both Profile and Nutrition tabs live.
+  Future<void> updateNutritionGoals({
+    required int dailyCalorieGoal,
+    required int proteinGoalG,
+    required int carbGoalG,
+    required int fatGoalG,
+  }) async {
+    final safeCal = dailyCalorieGoal.clamp(500, 10000);
+    final safeProtein = proteinGoalG.clamp(0, 1000);
+    final safeCarb = carbGoalG.clamp(0, 2000);
+    final safeFat = fatGoalG.clamp(0, 500);
+
+    _userProfile = _userProfile.copyWith(
+      dailyCalorieGoal: safeCal,
+      proteinGoalG: safeProtein,
+      carbGoalG: safeCarb,
+      fatGoalG: safeFat,
+    );
+    notifyListeners();
+
+    try {
+      await _firestore.updateUserNutritionGoals(
+        userId: _userId,
+        dailyCalorieGoal: safeCal,
+        proteinGoalG: safeProtein,
+        carbGoalG: safeCarb,
+        fatGoalG: safeFat,
+      );
+    } catch (e) {
+      debugPrint('updateNutritionGoals Firestore sync deferred: $e');
+    }
+  }
+
   /// Completes the Allergy Selection step and enters [MainShellScreen].
   Future<void> completeAllergyOnboarding({
     required List<String> allergens,
@@ -760,11 +827,19 @@ class SofraAppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Signs out from Firebase Auth (or exits Demo mode) and resets navigation.
+  /// Signs out from Firebase Auth (or exits Demo mode) and resets local user
+  /// state cleanly so switching accounts never leaks previous user data.
   Future<void> signOut() async {
     _isDemoMode = false;
     _isOnboardingAllergies = false;
     _currentTabIndex = 0;
+    _userId = SeedData.defaultUserId;
+    _userProfile = SeedData.defaultUserProfile(SeedData.defaultUserId);
+    _pantryItems = SeedData.defaultPantryItems(SeedData.defaultUserId);
+    _dailyLogs = SeedData.defaultDailyLogs(SeedData.defaultUserId);
+    _shoppingItems = [];
+    _appliedSubstitutions.clear();
+    _filterCriteria = const RecipeFilterCriteria();
     notifyListeners();
 
     try {
@@ -829,7 +904,12 @@ class SofraAppProvider extends ChangeNotifier {
     notifyListeners();
 
     _userId = _firestore.currentUserId;
-    _firestoreConnected = await _firestore.seedIfEmpty(_userId);
+    if (isAuthenticated) {
+      // Real authenticated users start with their live Firestore pantry (not seed data).
+      _pantryItems = [];
+    } else {
+      _firestoreConnected = await _firestore.seedIfEmpty(_userId);
+    }
 
     _bindUserStreams(_userId);
 
@@ -856,6 +936,10 @@ class SofraAppProvider extends ChangeNotifier {
       }
       if (nextUid != _userId) {
         _userId = nextUid;
+        if (user != null) {
+          _pantryItems = [];
+          _shoppingItems = [];
+        }
         _rebindForNewUser(nextUid);
       }
       notifyListeners();
@@ -866,7 +950,9 @@ class SofraAppProvider extends ChangeNotifier {
   }
 
   Future<void> _rebindForNewUser(String uid) async {
-    await _firestore.seedIfEmpty(uid);
+    if (uid == SeedData.defaultUserId) {
+      await _firestore.seedIfEmpty(uid);
+    }
     for (final sub in _subscriptions) {
       await sub.cancel();
     }
@@ -903,7 +989,8 @@ class SofraAppProvider extends ChangeNotifier {
     _subscriptions.add(
       _firestore.streamPantry(uid).listen(
         (list) {
-          if (list.isNotEmpty) {
+          final isRealUser = !_isDemoMode && uid != SeedData.defaultUserId;
+          if (isRealUser || list.isNotEmpty) {
             _pantryItems = list;
             notifyListeners();
           }

@@ -408,9 +408,48 @@ class FirestoreService {
     required String userId,
     required List<String> allergens,
   }) async {
+    final safeAllergens = allergens.take(30).toList();
     await _db.collection(usersCol).doc(userId).set(
       {
-        'allergens': allergens,
+        'allergens': safeAllergens,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
+  }
+
+  /// Updates only `displayName` (0..80 chars) and `updatedAt` without touching
+  /// `createdAt` or adding disallowed fields.
+  Future<void> updateUserDisplayName({
+    required String userId,
+    required String displayName,
+  }) async {
+    final trimmed = displayName.trim();
+    final safeName = trimmed.length > 80 ? trimmed.substring(0, 80) : trimmed;
+    await _db.collection(usersCol).doc(userId).set(
+      {
+        'displayName': safeName,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
+  }
+
+  /// Updates daily calorie & macro goals within Firestore rule bounds,
+  /// without touching `createdAt`.
+  Future<void> updateUserNutritionGoals({
+    required String userId,
+    required int dailyCalorieGoal,
+    required int proteinGoalG,
+    required int carbGoalG,
+    required int fatGoalG,
+  }) async {
+    await _db.collection(usersCol).doc(userId).set(
+      {
+        'dailyCalorieGoal': dailyCalorieGoal.clamp(500, 10000),
+        'proteinGoalG': proteinGoalG.clamp(0, 1000),
+        'carbGoalG': carbGoalG.clamp(0, 2000),
+        'fatGoalG': fatGoalG.clamp(0, 500),
         'updatedAt': FieldValue.serverTimestamp(),
       },
       SetOptions(merge: true),
