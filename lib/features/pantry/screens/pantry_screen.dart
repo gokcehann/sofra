@@ -92,12 +92,20 @@ class _PantryScreenState extends State<PantryScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<SofraAppProvider>();
     final allItems = provider.pantryItems;
-    final allBasics = allItems.where((i) => i.isBasic).toList();
+    final allBasics = provider.basicPantryItems;
+    final basicKeys = allBasics.map((b) => b.ingredientKey).toSet();
     final filteredBasics = allBasics
-        .where((i) => _matchesFilters(i, ignoreCategory: _selectedCategory == 'Tümü'))
+        .where(
+          (i) => _matchesFilters(
+            i,
+            ignoreCategory: _selectedCategory == 'Tümü',
+          ),
+        )
         .toList();
 
-    final nonBasics = allItems.where((i) => !i.isBasic).toList();
+    final nonBasics = allItems
+        .where((i) => !i.isBasic && !basicKeys.contains(i.ingredientKey))
+        .toList();
     final filteredNonBasics = nonBasics.where(_matchesFilters).toList();
 
     // Dynamic category chips based on current pantry items
@@ -108,7 +116,9 @@ class _PantryScreenState extends State<PantryScreen> {
 
     final storageChips = <String>[
       'Tümü',
-      ...{for (final item in allItems) item.storageLocation},
+      ...{
+        for (final item in [...allBasics, ...nonBasics]) item.storageLocation,
+      },
     ];
 
     // Group filtered non-basic items by category
@@ -131,20 +141,18 @@ class _PantryScreenState extends State<PantryScreen> {
             // Header Title + Ready Counter Badge + Filter Toggle
             Row(
               children: [
-                const Flexible(
+                const Expanded(
                   child: Text(
                     'Sanal Kilerim',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 23,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
+                      letterSpacing: -0.4,
                       color: AppColors.textPrimary,
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 11,
@@ -163,7 +171,7 @@ class _PantryScreenState extends State<PantryScreen> {
                     ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 8),
                 InkWell(
                   onTap: () {
                     setState(() => _showStorageFilter = !_showStorageFilter);
@@ -656,69 +664,73 @@ class _PantryScreenState extends State<PantryScreen> {
                   ),
                 ],
               ),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.16),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.auto_awesome_rounded,
-                      color: AppColors.gold,
-                      size: 22,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Kiler Eşleşmesi',
-                          style: TextStyle(
-                            color: AppColors.goldSoft,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                          ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          shape: BoxShape.circle,
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'Bu malzemelerle $matchedRecipeCount tarif hazır!',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        child: const Icon(
+                          Icons.auto_awesome_rounded,
+                          color: AppColors.gold,
+                          size: 22,
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Kiler Eşleşmesi',
+                              style: TextStyle(
+                                color: AppColors.goldSoft,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Bu malzemelerle $matchedRecipeCount tarif hazır!',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                height: 1.3,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: () => provider.setTabIndex(0),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.gold,
                       foregroundColor: AppColors.primary,
-                      minimumSize: const Size(0, 40),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      minimumSize: const Size(double.infinity, 42),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
                     ),
                     child: const Row(
-                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           'Tarifleri Gör',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 13.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        SizedBox(width: 4),
-                        Icon(Icons.arrow_forward_rounded, size: 17),
+                        SizedBox(width: 6),
+                        Icon(Icons.arrow_forward_rounded, size: 18),
                       ],
                     ),
                   ),
@@ -770,6 +782,7 @@ class _BasicStapleRow extends StatelessWidget {
       'domates_salcasi' => '🥫',
       'un' => '🌾',
       'sirke' => '🍶',
+      'seker' => '🍬',
       _ => '🥄',
     };
   }

@@ -294,6 +294,30 @@ class FirestoreService {
     await batch.commit();
   }
 
+  /// Batch upserts multiple pantry items without `.get()` or mutating `createdAt`.
+  Future<void> upsertMultiplePantryItems(List<PantryItem> items) async {
+    if (items.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final item in items) {
+      batch.set(
+        _db.collection(pantryCol).doc(item.id),
+        {
+          'userId': item.userId,
+          'ingredientKey': item.ingredientKey,
+          'name': item.name,
+          'category': item.category,
+          'storageLocation': item.storageLocation,
+          'isBasic': item.isBasic,
+          'isAvailable': item.isAvailable,
+          'updatedAt': now,
+        },
+        SetOptions(merge: true),
+      );
+    }
+    await batch.commit();
+  }
+
   Future<void> saveUserProfile(UserProfile profile) async {
     final docRef = _db.collection(usersCol).doc(profile.uid);
     final data = <String, dynamic>{

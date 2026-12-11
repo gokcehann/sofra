@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../features/pantry/data/ingredient_catalog.dart';
 import '../../features/recipes/logic/recipe_matching_engine.dart';
 import '../models/daily_log.dart';
 import '../models/pantry_item.dart';
@@ -77,6 +78,44 @@ class SofraAppProvider extends ChangeNotifier {
   Map<String, PantryItem> get pantryByKey => {
         for (final item in _pantryItems) item.ingredientKey: item,
       };
+
+  /// Always returns the standard basic kitchen staples merged with the user's
+  /// Firestore pantry records (plus any custom `isBasic` items added by user).
+  /// Staples not yet saved in Firestore appear with `isAvailable: false` until toggled.
+  List<PantryItem> get basicPantryItems {
+    final byKey = pantryByKey;
+    final merged = <PantryItem>[];
+    final seenKeys = <String>{};
+
+    for (final staple in IngredientCatalog.basicStaples) {
+      seenKeys.add(staple.ingredientKey);
+      final existing = byKey[staple.ingredientKey];
+      if (existing != null) {
+        merged.add(existing);
+      } else {
+        merged.add(
+          PantryItem(
+            id: '${_userId}_${staple.ingredientKey}',
+            userId: _userId,
+            ingredientKey: staple.ingredientKey,
+            name: staple.name,
+            category: staple.category,
+            storageLocation: staple.defaultStorage,
+            isBasic: true,
+            isAvailable: false,
+          ),
+        );
+      }
+    }
+
+    for (final item in _pantryItems) {
+      if (item.isBasic && !seenKeys.contains(item.ingredientKey)) {
+        seenKeys.add(item.ingredientKey);
+        merged.add(item);
+      }
+    }
+    return merged;
+  }
 
   List<RecipeMatchResult> get matchedRecipes =>
       RecipeMatchingEngine.rankAndFilter(
@@ -289,16 +328,31 @@ class SofraAppProvider extends ChangeNotifier {
   }
 
   Future<void> togglePantryItem(PantryItem item) async {
-    final idx = _pantryItems.indexWhere((p) => p.id == item.id);
+    final nextAvailable = !item.isAvailable;
+    final updatedItem = PantryItem(
+      id: item.id.isNotEmpty ? item.id : '${_userId}_${item.ingredientKey}',
+      userId: _userId,
+      ingredientKey: item.ingredientKey,
+      name: item.name,
+      category: item.category,
+      storageLocation: item.storageLocation,
+      isBasic: item.isBasic,
+      isAvailable: nextAvailable,
+      updatedAt: DateTime.now(),
+    );
+
+    final idx = _pantryItems.indexWhere(
+      (p) => p.id == updatedItem.id || p.ingredientKey == updatedItem.ingredientKey,
+    );
     if (idx >= 0) {
-      _pantryItems[idx] = item.copyWith(isAvailable: !item.isAvailable);
-      notifyListeners();
+      _pantryItems[idx] = updatedItem;
+    } else {
+      _pantryItems.add(updatedItem);
     }
+    notifyListeners();
+
     try {
-      await _firestore.togglePantryItemAvailability(
-        itemId: item.id,
-        isAvailable: !item.isAvailable,
-      );
+      await _firestore.upsertPantryItem(updatedItem);
     } catch (e) {
       debugPrint('togglePantryItem Firestore sync deferred: $e');
     }
@@ -360,24 +414,45 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
-  /// Toggles all basic kitchen staples (`isBasic == true`) on or off together.
+  /// Toggles all basic kitchen staples (`isBasic == true`) on or off together,
+  /// creating Firestore documents for staples that were not yet stored.
   Future<void> setAllBasicPantryItems(bool isAvailable) async {
-    final affectedIds = <String>[];
-    for (var i = 0; i < _pantryItems.length; i++) {
-      final item = _pantryItems[i];
-      if (item.isBasic && item.isAvailable != isAvailable) {
-        _pantryItems[i] = item.copyWith(isAvailable: isAvailable);
-        affectedIds.add(item.id);
+    final staples = basicPantryItems;
+    final toUpsert = <PantryItem>[];
+    final now = DateTime.now();
+
+    for (final staple in staples) {
+      if (staple.isAvailable == isAvailable &&
+          _pantryItems.any((p) => p.ingredientKey == staple.ingredientKey)) {
+        continue;
       }
+      final updated = PantryItem(
+        id: '${_userId}_${staple.ingredientKey}',
+        userId: _userId,
+        ingredientKey: staple.ingredientKey,
+        name: staple.name,
+        category: staple.category,
+        storageLocation: staple.storageLocation,
+        isBasic: true,
+        isAvailable: isAvailable,
+        updatedAt: now,
+      );
+      final idx = _pantryItems.indexWhere(
+        (p) => p.id == updated.id || p.ingredientKey == updated.ingredientKey,
+      );
+      if (idx >= 0) {
+        _pantryItems[idx] = updated;
+      } else {
+        _pantryItems.add(updated);
+      }
+      toUpsert.add(updated);
     }
-    if (affectedIds.isEmpty) return;
+
+    if (toUpsert.isEmpty) return;
     notifyListeners();
 
     try {
-      await _firestore.setMultiplePantryAvailability(
-        itemIds: affectedIds,
-        isAvailable: isAvailable,
-      );
+      await _firestore.upsertMultiplePantryItems(toUpsert);
     } catch (e) {
       debugPrint('setAllBasicPantryItems Firestore sync deferred: $e');
     }

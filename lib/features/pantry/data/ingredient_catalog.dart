@@ -344,7 +344,17 @@ abstract final class IngredientCatalog {
       defaultStorage: 'Temel Malzeme',
       isBasic: true,
     ),
+    CatalogIngredient(
+      ingredientKey: 'seker',
+      name: 'Toz Şeker',
+      category: 'Temel Malzemeler',
+      defaultStorage: 'Temel Malzeme',
+      isBasic: true,
+    ),
   ];
+
+  static List<CatalogIngredient> get basicStaples =>
+      items.where((item) => item.isBasic).toList();
 
   /// Converts any user-typed Turkish ingredient name into an ASCII `snake_case`
   /// key compatible with `PantryItem.ingredientKey` and `RecipeIngredient.ingredientKey`.
