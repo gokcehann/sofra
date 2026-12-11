@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'data/providers/sofra_app_provider.dart';
 import 'data/services/firestore_service.dart';
-import 'features/shell/main_shell_screen.dart';
+import 'features/auth/widgets/auth_gate.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -28,7 +28,7 @@ class KilerSofraApp extends StatelessWidget {
         title: 'Kiler & Sofra',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        home: const MainShellScreen(),
+        home: const AuthGate(),
       ),
     );
   }

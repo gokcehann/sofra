@@ -32,10 +32,14 @@ class FirestoreService {
   static const String dailyLogsCol = 'daily_logs';
   static const String shoppingListCol = 'shopping_list';
 
+  User? get currentUser => _auth.currentUser;
+
   String get currentUserId =>
       _auth.currentUser?.uid ?? SeedData.defaultUserId;
 
   Stream<User?> authStateChanges() => _auth.authStateChanges();
+
+  Future<void> signOut() => _auth.signOut();
 
   /// Configures Firestore offline cache once at startup.
   static void configureOfflinePersistence() {
@@ -245,5 +249,22 @@ class FirestoreService {
       'isAvailable': isAvailable,
       'updatedAt': Timestamp.fromDate(DateTime.now()),
     });
+  }
+
+  Future<void> saveUserProfile(UserProfile profile) async {
+    await _db
+        .collection(usersCol)
+        .doc(profile.uid)
+        .set(profile.toFirestore(), SetOptions(merge: true));
+  }
+
+  Future<void> updateUserAllergens({
+    required String userId,
+    required List<String> allergens,
+  }) async {
+    await _db.collection(usersCol).doc(userId).set(
+      {'allergens': allergens},
+      SetOptions(merge: true),
+    );
   }
 }

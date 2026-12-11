@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../features/recipes/logic/recipe_matching_engine.dart';
@@ -25,6 +26,8 @@ class SofraAppProvider extends ChangeNotifier {
   int _currentTabIndex = 0;
   bool _isLoading = true;
   bool _firestoreConnected = false;
+  bool _isDemoMode = false;
+  bool _isOnboardingAllergies = false;
 
   late String _userId = _firestore.currentUserId;
   UserProfile _userProfile = SeedData.defaultUserProfile(SeedData.defaultUserId);
@@ -42,12 +45,18 @@ class SofraAppProvider extends ChangeNotifier {
   final Map<String, Map<String, SubstitutionRule>> _appliedSubstitutions = {};
 
   final List<StreamSubscription<dynamic>> _subscriptions = [];
+  StreamSubscription<User?>? _authSubscription;
 
   // -------------------- GETTERS --------------------
 
   int get currentTabIndex => _currentTabIndex;
   bool get isLoading => _isLoading;
   bool get firestoreConnected => _firestoreConnected;
+  bool get isDemoMode => _isDemoMode;
+  bool get isOnboardingAllergies => _isOnboardingAllergies;
+  bool get isAuthenticated => _firestore.currentUser != null;
+  bool get canEnterApp =>
+      (isAuthenticated || _isDemoMode) && !_isOnboardingAllergies;
   String get userId => _userId;
   UserProfile get userProfile => _userProfile;
   List<Recipe> get allRecipes => _recipes;
@@ -295,6 +304,104 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
+  // -------------------- AUTH & ALLERGEN SYNC (PERSON 1) --------------------
+
+  /// Enters Demo / Guest mode and opens the Allergy Selection screen so the user
+  /// can either pick allergens or tap "Şimdilik Atla" to reach the main app.
+  void startDemoOnboarding() {
+    _isDemoMode = true;
+    _isOnboardingAllergies = true;
+    notifyListeners();
+  }
+
+  /// Enters Demo / Guest mode and goes straight to [MainShellScreen].
+  void enterDemoModeDirectly() {
+    _isDemoMode = true;
+    _isOnboardingAllergies = false;
+    notifyListeners();
+  }
+
+  /// Cancels Demo onboarding and returns to the Login screen.
+  void cancelDemoOnboarding() {
+    _isDemoMode = false;
+    _isOnboardingAllergies = false;
+    notifyListeners();
+  }
+
+  /// Called right after a new Firebase Auth account is created so the user
+  /// completes Step 2 (Allergy Selection) before entering [MainShellScreen].
+  Future<void> beginPostRegisterOnboarding({
+    required String uid,
+    required String displayName,
+    required String email,
+  }) async {
+    _isDemoMode = false;
+    _isOnboardingAllergies = true;
+    _userId = uid;
+    _userProfile = UserProfile(
+      uid: uid,
+      displayName: displayName.trim().isEmpty ? 'Mutfak Şefi' : displayName.trim(),
+      email: email.trim(),
+      allergens: const [],
+      dailyCalorieGoal: _userProfile.dailyCalorieGoal,
+      proteinGoalG: _userProfile.proteinGoalG,
+      carbGoalG: _userProfile.carbGoalG,
+      fatGoalG: _userProfile.fatGoalG,
+      favoriteRecipeIds: const [],
+    );
+    notifyListeners();
+
+    try {
+      await _firestore.saveUserProfile(_userProfile);
+    } catch (e) {
+      debugPrint('saveUserProfile Firestore sync deferred: $e');
+    }
+  }
+
+  /// Updates the user's allergen list both in local state and in Firestore.
+  /// Firestore permission errors are caught safely without crashing the app.
+  Future<void> updateUserAllergens(List<String> allergens) async {
+    final cleaned = allergens
+        .map((a) => a.trim().toLowerCase())
+        .where((a) => a.isNotEmpty)
+        .toSet()
+        .toList();
+    _userProfile = _userProfile.copyWith(allergens: cleaned);
+    notifyListeners();
+
+    try {
+      await _firestore.updateUserAllergens(
+        userId: _userId,
+        allergens: cleaned,
+      );
+    } catch (e) {
+      debugPrint('updateUserAllergens Firestore sync deferred: $e');
+    }
+  }
+
+  /// Completes the Allergy Selection step and enters [MainShellScreen].
+  Future<void> completeAllergyOnboarding({
+    required List<String> allergens,
+  }) async {
+    await updateUserAllergens(allergens);
+    _isOnboardingAllergies = false;
+    notifyListeners();
+  }
+
+  /// Signs out from Firebase Auth (or exits Demo mode) and resets navigation.
+  Future<void> signOut() async {
+    _isDemoMode = false;
+    _isOnboardingAllergies = false;
+    _currentTabIndex = 0;
+    notifyListeners();
+
+    try {
+      await _firestore.signOut();
+    } catch (e) {
+      debugPrint('signOut warning: $e');
+    }
+  }
+
   // -------------------- NUTRITION STATS HELPERS --------------------
 
   List<DailyLog> logsForDate(DateTime date) {
@@ -354,15 +461,33 @@ class SofraAppProvider extends ChangeNotifier {
 
     _bindUserStreams(_userId);
 
-    _subscriptions.add(
-      _firestore.authStateChanges().listen((user) {
-        final nextUid = user?.uid ?? SeedData.defaultUserId;
-        if (nextUid != _userId) {
-          _userId = nextUid;
-          _rebindForNewUser(nextUid);
+    _authSubscription = _firestore.authStateChanges().listen((user) {
+      final nextUid = user?.uid ?? SeedData.defaultUserId;
+      if (user != null) {
+        _isDemoMode = false;
+        if (_userProfile.uid != user.uid) {
+          _userProfile = UserProfile(
+            uid: user.uid,
+            displayName: (user.displayName != null &&
+                    user.displayName!.trim().isNotEmpty)
+                ? user.displayName!.trim()
+                : _userProfile.displayName,
+            email: user.email ?? _userProfile.email,
+            allergens: _userProfile.allergens,
+            dailyCalorieGoal: _userProfile.dailyCalorieGoal,
+            proteinGoalG: _userProfile.proteinGoalG,
+            carbGoalG: _userProfile.carbGoalG,
+            fatGoalG: _userProfile.fatGoalG,
+            favoriteRecipeIds: _userProfile.favoriteRecipeIds,
+          );
         }
-      }),
-    );
+      }
+      if (nextUid != _userId) {
+        _userId = nextUid;
+        _rebindForNewUser(nextUid);
+      }
+      notifyListeners();
+    });
 
     _isLoading = false;
     notifyListeners();
@@ -370,10 +495,10 @@ class SofraAppProvider extends ChangeNotifier {
 
   Future<void> _rebindForNewUser(String uid) async {
     await _firestore.seedIfEmpty(uid);
-    for (final sub in _subscriptions.skip(1)) {
+    for (final sub in _subscriptions) {
       await sub.cancel();
     }
-    _subscriptions.removeRange(1, _subscriptions.length);
+    _subscriptions.clear();
     _bindUserStreams(uid);
   }
 
@@ -459,6 +584,7 @@ class SofraAppProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _authSubscription?.cancel();
     for (final sub in _subscriptions) {
       sub.cancel();
     }
