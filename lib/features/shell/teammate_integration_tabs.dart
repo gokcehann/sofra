@@ -4,122 +4,15 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/providers/sofra_app_provider.dart';
+import '../pantry/screens/pantry_screen.dart';
 
-/// Integration-ready stub for Person 1's "Sanal Kilerim & Temel Malzemeler" tab.
-/// Connected to the live shared `pantry` Firestore collection so Person 2 can
-/// toggle ingredients and verify real-time recipe match recalculation.
+/// Person 1's "Sanal Kilerim & Temel Malzemeler" tab.
 class PantryIntegrationTab extends StatelessWidget {
   const PantryIntegrationTab({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<SofraAppProvider>();
-    final basics = provider.pantryItems.where((i) => i.isBasic).toList();
-    final others = provider.pantryItems.where((i) => !i.isBasic).toList();
-
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text(
-          'Sanal Kilerim',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Chip(
-              label: Text(
-                '${provider.availablePantryCount} Hazır',
-                style: const TextStyle(
-                  color: AppColors.success,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                ),
-              ),
-              backgroundColor: AppColors.successSoft,
-              side: BorderSide.none,
-            ),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
-        children: [
-          _IntegrationBanner(
-            title: '1. Kişi Entegrasyon Noktası · Sanal Kiler & Fiş OCR',
-            description:
-                'Ortak Firestore `pantry` koleksiyonuna bağlıdır. Malzemeleri açıp kapatarak Tarifler sekmesindeki yüzdelik eşleşmeyi canlı test edebilirsin.',
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Temel Malzemeler (Evde Var / Yok)',
-            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Column(
-              children: basics.map((item) {
-                return SwitchListTile.adaptive(
-                  title: Text(
-                    item.name,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    item.storageLocation,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  value: item.isAvailable,
-                  activeTrackColor: AppColors.success,
-                  onChanged: (_) => provider.togglePantryItem(item),
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 18),
-          const Text(
-            'Dolaptaki Diğer Malzemeler',
-            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 10),
-          ...others.map((item) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: SwitchListTile.adaptive(
-                  title: Text(
-                    item.name,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    '${item.category} · ${item.storageLocation}',
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  value: item.isAvailable,
-                  activeTrackColor: AppColors.primary,
-                  onChanged: (_) => provider.togglePantryItem(item),
-                ),
-              ),
-            );
-          }),
-        ],
-      ),
-    );
+    return const PantryScreen();
   }
 }
 

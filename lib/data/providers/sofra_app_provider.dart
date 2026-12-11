@@ -304,6 +304,85 @@ class SofraAppProvider extends ChangeNotifier {
     }
   }
 
+  /// Adds a new pantry item or updates an existing one with the same
+  /// `ingredientKey`, syncing optimistically to local state and Firestore.
+  Future<void> addOrUpdatePantryItem({
+    required String ingredientKey,
+    required String name,
+    required String category,
+    required String storageLocation,
+    bool isBasic = false,
+    bool isAvailable = true,
+  }) async {
+    final normalizedKey = ingredientKey.trim().toLowerCase();
+    if (normalizedKey.isEmpty || name.trim().isEmpty) return;
+
+    final docId = '${_userId}_$normalizedKey';
+    final item = PantryItem(
+      id: docId,
+      userId: _userId,
+      ingredientKey: normalizedKey,
+      name: name.trim(),
+      category: category.trim().isEmpty ? 'Genel' : category.trim(),
+      storageLocation:
+          storageLocation.trim().isEmpty ? 'Kiler' : storageLocation.trim(),
+      isBasic: isBasic,
+      isAvailable: isAvailable,
+      updatedAt: DateTime.now(),
+    );
+
+    final idx = _pantryItems.indexWhere(
+      (p) => p.id == docId || p.ingredientKey == normalizedKey,
+    );
+    if (idx >= 0) {
+      _pantryItems[idx] = item;
+    } else {
+      _pantryItems.insert(0, item);
+    }
+    notifyListeners();
+
+    try {
+      await _firestore.upsertPantryItem(item);
+    } catch (e) {
+      debugPrint('addOrUpdatePantryItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Removes a pantry item from both local state and Firestore.
+  Future<void> deletePantryItem(PantryItem item) async {
+    _pantryItems.removeWhere((p) => p.id == item.id);
+    notifyListeners();
+
+    try {
+      await _firestore.deletePantryItem(item.id);
+    } catch (e) {
+      debugPrint('deletePantryItem Firestore sync deferred: $e');
+    }
+  }
+
+  /// Toggles all basic kitchen staples (`isBasic == true`) on or off together.
+  Future<void> setAllBasicPantryItems(bool isAvailable) async {
+    final affectedIds = <String>[];
+    for (var i = 0; i < _pantryItems.length; i++) {
+      final item = _pantryItems[i];
+      if (item.isBasic && item.isAvailable != isAvailable) {
+        _pantryItems[i] = item.copyWith(isAvailable: isAvailable);
+        affectedIds.add(item.id);
+      }
+    }
+    if (affectedIds.isEmpty) return;
+    notifyListeners();
+
+    try {
+      await _firestore.setMultiplePantryAvailability(
+        itemIds: affectedIds,
+        isAvailable: isAvailable,
+      );
+    } catch (e) {
+      debugPrint('setAllBasicPantryItems Firestore sync deferred: $e');
+    }
+  }
+
   // -------------------- AUTH & ALLERGEN SYNC (PERSON 1) --------------------
 
   /// Enters Demo / Guest mode and opens the Allergy Selection screen so the user

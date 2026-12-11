@@ -251,11 +251,66 @@ class FirestoreService {
     });
   }
 
-  Future<void> saveUserProfile(UserProfile profile) async {
+  /// Creates or updates a pantry item without calling `.get()` first so that
+  /// `resource.data.userId == request.auth.uid` read rules never trigger
+  /// PERMISSION_DENIED on non-existent docs, and `createdAt` is never mutated.
+  Future<void> upsertPantryItem(PantryItem item) async {
+    final data = <String, dynamic>{
+      'userId': item.userId,
+      'ingredientKey': item.ingredientKey,
+      'name': item.name,
+      'category': item.category,
+      'storageLocation': item.storageLocation,
+      'isBasic': item.isBasic,
+      'isAvailable': item.isAvailable,
+      'updatedAt': Timestamp.fromDate(item.updatedAt ?? DateTime.now()),
+    };
     await _db
-        .collection(usersCol)
-        .doc(profile.uid)
-        .set(profile.toFirestore(), SetOptions(merge: true));
+        .collection(pantryCol)
+        .doc(item.id)
+        .set(data, SetOptions(merge: true));
+  }
+
+  Future<void> deletePantryItem(String itemId) async {
+    await _db.collection(pantryCol).doc(itemId).delete();
+  }
+
+  Future<void> setMultiplePantryAvailability({
+    required List<String> itemIds,
+    required bool isAvailable,
+  }) async {
+    if (itemIds.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final itemId in itemIds) {
+      batch.update(
+        _db.collection(pantryCol).doc(itemId),
+        {
+          'isAvailable': isAvailable,
+          'updatedAt': now,
+        },
+      );
+    }
+    await batch.commit();
+  }
+
+  Future<void> saveUserProfile(UserProfile profile) async {
+    final docRef = _db.collection(usersCol).doc(profile.uid);
+    final data = <String, dynamic>{
+      ...profile.toFirestore(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+
+    try {
+      final snap = await docRef.get();
+      if (!snap.exists) {
+        data['createdAt'] = FieldValue.serverTimestamp();
+      }
+    } catch (_) {
+      // If read fails, avoid writing createdAt so createdAtImmutable cannot fail.
+    }
+
+    await docRef.set(data, SetOptions(merge: true));
   }
 
   Future<void> updateUserAllergens({
@@ -263,7 +318,10 @@ class FirestoreService {
     required List<String> allergens,
   }) async {
     await _db.collection(usersCol).doc(userId).set(
-      {'allergens': allergens},
+      {
+        'allergens': allergens,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
       SetOptions(merge: true),
     );
   }
