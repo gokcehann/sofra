@@ -109,47 +109,10 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
   }
 
   Future<void> _editItemName(ParsedReceiptItem item) async {
-    final controller = TextEditingController(text: item.name);
     final newName = await showDialog<String>(
       context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: AppColors.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-          ),
-          title: const Text(
-            'Malzeme Adını Düzenle',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              hintText: 'Örn: Yumurta, Domates',
-            ),
-            onSubmitted: (val) => Navigator.of(dialogContext).pop(val.trim()),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Vazgeç'),
-            ),
-            ElevatedButton(
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(controller.text.trim()),
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size(0, 40),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-              ),
-              child: const Text('Kaydet'),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _EditReceiptItemDialog(initialName: item.name),
     );
-    controller.dispose();
 
     if (newName == null || newName.isEmpty || !mounted) return;
     final catalogMatch = IngredientCatalog.findMatch(newName);
@@ -159,10 +122,20 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
 
     setState(() {
       final wasSelected = _selectedKeys.remove(item.ingredientKey);
-      final idx = _parsedItems
+      final currentIdx = _parsedItems
           .indexWhere((e) => e.ingredientKey == item.ingredientKey);
-      if (idx >= 0) {
-        _parsedItems[idx] = ParsedReceiptItem(
+      if (currentIdx < 0) return;
+
+      final duplicateIdx = _parsedItems.indexWhere(
+        (e) => e.ingredientKey == nextKey && e.ingredientKey != item.ingredientKey,
+      );
+
+      if (duplicateIdx >= 0) {
+        // Merge with existing item of the same normalized key to avoid duplicates
+        _parsedItems.removeAt(currentIdx);
+        _selectedKeys.add(nextKey);
+      } else {
+        _parsedItems[currentIdx] = ParsedReceiptItem(
           ingredientKey: nextKey,
           name: catalogMatch?.name ?? newName,
           category: catalogMatch?.category ?? item.category,
@@ -171,9 +144,9 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
           isCatalogMatched: catalogMatch != null || item.isCatalogMatched,
           rawLine: item.rawLine,
         );
-      }
-      if (wasSelected || catalogMatch != null) {
-        _selectedKeys.add(nextKey);
+        if (wasSelected || catalogMatch != null) {
+          _selectedKeys.add(nextKey);
+        }
       }
     });
   }
@@ -830,6 +803,68 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _EditReceiptItemDialog extends StatefulWidget {
+  const _EditReceiptItemDialog({required this.initialName});
+
+  final String initialName;
+
+  @override
+  State<_EditReceiptItemDialog> createState() => _EditReceiptItemDialogState();
+}
+
+class _EditReceiptItemDialogState extends State<_EditReceiptItemDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+      ),
+      title: const Text(
+        'Malzeme Adını Düzenle',
+        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+      ),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(
+          hintText: 'Örn: Yumurta, Domates',
+        ),
+        onSubmitted: (val) => Navigator.of(context).pop(val.trim()),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Vazgeç'),
+        ),
+        ElevatedButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+          ),
+          child: const Text('Kaydet'),
+        ),
+      ],
     );
   }
 }
