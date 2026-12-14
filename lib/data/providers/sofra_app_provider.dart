@@ -41,7 +41,8 @@ class SofraAppProvider extends ChangeNotifier {
   /// Active user-selected substitutions: `recipeId -> { missingIngredientKey -> SubstitutionRule }`.
   final Map<String, Map<String, SubstitutionRule>> _appliedSubstitutions = {};
 
-  final List<StreamSubscription<dynamic>> _subscriptions = [];
+  StreamSubscription<dynamic>? _authSubscription;
+  final List<StreamSubscription<dynamic>> _dataSubscriptions = [];
 
   // -------------------- GETTERS --------------------
 
@@ -165,6 +166,7 @@ class SofraAppProvider extends ChangeNotifier {
     _userProfile = _userProfile.copyWith(favoriteRecipeIds: updated);
     notifyListeners();
 
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.toggleFavoriteRecipe(
         userId: _userId,
@@ -206,6 +208,7 @@ class SofraAppProvider extends ChangeNotifier {
     }
     notifyListeners();
 
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.addShoppingItems(
         userId: _userId,
@@ -248,6 +251,7 @@ class SofraAppProvider extends ChangeNotifier {
     _dailyLogs.insert(0, log);
     notifyListeners();
 
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.addDailyLog(log);
     } catch (e) {
@@ -259,6 +263,7 @@ class SofraAppProvider extends ChangeNotifier {
     _dailyLogs.removeWhere((l) => l.id == logId);
     notifyListeners();
 
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.deleteDailyLog(logId);
     } catch (e) {
@@ -269,6 +274,7 @@ class SofraAppProvider extends ChangeNotifier {
   Future<void> updateDailyCalorieGoal(int goal) async {
     _userProfile = _userProfile.copyWith(dailyCalorieGoal: goal);
     notifyListeners();
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.updateUserCalorieGoal(
         userId: _userId,
@@ -285,6 +291,7 @@ class SofraAppProvider extends ChangeNotifier {
       _pantryItems[idx] = item.copyWith(isAvailable: !item.isAvailable);
       notifyListeners();
     }
+    if (!_firestore.isSignedIn) return;
     try {
       await _firestore.togglePantryItemAvailability(
         itemId: item.id,
@@ -350,35 +357,56 @@ class SofraAppProvider extends ChangeNotifier {
     notifyListeners();
 
     _userId = _firestore.currentUserId;
-    _firestoreConnected = await _firestore.seedIfEmpty(_userId);
 
-    _bindUserStreams(_userId);
+    // Only attach live Firestore streams once Firebase Auth has a signed-in user
+    // (firestore.rules strictly requires request.auth != null).
+    if (_firestore.isSignedIn) {
+      _firestoreConnected = await _firestore.seedIfEmpty(_userId);
+      _bindUserStreams(_userId);
+    }
 
-    _subscriptions.add(
-      _firestore.authStateChanges().listen((user) {
-        final nextUid = user?.uid ?? SeedData.defaultUserId;
-        if (nextUid != _userId) {
-          _userId = nextUid;
-          _rebindForNewUser(nextUid);
+    _authSubscription = _firestore.authStateChanges().listen((user) {
+      if (user == null) {
+        if (_dataSubscriptions.isNotEmpty || _firestoreConnected) {
+          _handleSignedOut();
         }
-      }),
-    );
+      } else if (user.uid != _userId || _dataSubscriptions.isEmpty) {
+        _userId = user.uid;
+        _rebindForSignedInUser(user.uid);
+      }
+    });
 
     _isLoading = false;
     notifyListeners();
   }
 
-  Future<void> _rebindForNewUser(String uid) async {
-    await _firestore.seedIfEmpty(uid);
-    for (final sub in _subscriptions.skip(1)) {
+  Future<void> _cancelDataSubscriptions() async {
+    for (final sub in _dataSubscriptions) {
       await sub.cancel();
     }
-    _subscriptions.removeRange(1, _subscriptions.length);
+    _dataSubscriptions.clear();
+  }
+
+  Future<void> _handleSignedOut() async {
+    await _cancelDataSubscriptions();
+    _userId = SeedData.defaultUserId;
+    _firestoreConnected = false;
+    _userProfile = SeedData.defaultUserProfile(SeedData.defaultUserId);
+    _pantryItems = SeedData.defaultPantryItems(SeedData.defaultUserId);
+    _dailyLogs = SeedData.defaultDailyLogs(SeedData.defaultUserId);
+    _shoppingItems = [];
+    notifyListeners();
+  }
+
+  Future<void> _rebindForSignedInUser(String uid) async {
+    await _cancelDataSubscriptions();
+    _firestoreConnected = await _firestore.seedIfEmpty(uid);
     _bindUserStreams(uid);
+    notifyListeners();
   }
 
   void _bindUserStreams(String uid) {
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamRecipes().listen(
         (list) {
           if (list.isNotEmpty) {
@@ -391,7 +419,7 @@ class SofraAppProvider extends ChangeNotifier {
       ),
     );
 
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamSubstitutions().listen(
         (list) {
           if (list.isNotEmpty) {
@@ -403,7 +431,7 @@ class SofraAppProvider extends ChangeNotifier {
       ),
     );
 
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamPantry(uid).listen(
         (list) {
           if (list.isNotEmpty) {
@@ -415,7 +443,7 @@ class SofraAppProvider extends ChangeNotifier {
       ),
     );
 
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamUserProfile(uid).listen(
         (profile) {
           if (profile != null) {
@@ -427,7 +455,7 @@ class SofraAppProvider extends ChangeNotifier {
       ),
     );
 
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamDailyLogs(uid).listen(
         (list) {
           if (list.isNotEmpty) {
@@ -439,7 +467,7 @@ class SofraAppProvider extends ChangeNotifier {
       ),
     );
 
-    _subscriptions.add(
+    _dataSubscriptions.add(
       _firestore.streamShoppingList(uid).listen(
         (list) {
           _shoppingItems = list;
@@ -459,7 +487,8 @@ class SofraAppProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    for (final sub in _subscriptions) {
+    _authSubscription?.cancel();
+    for (final sub in _dataSubscriptions) {
       sub.cancel();
     }
     super.dispose();

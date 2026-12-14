@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -92,175 +93,21 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
   }
 
   Future<void> _openManualLogSheet(SofraAppProvider provider) async {
-    final titleCtrl = TextEditingController();
-    final calCtrl = TextEditingController();
-    final protCtrl = TextEditingController(text: '15');
-    final carbCtrl = TextEditingController(text: '25');
-    final fatCtrl = TextEditingController(text: '8');
-    var selectedMealType = 'ÖĞLE';
-
-    await showModalBottomSheet<void>(
+    final created = await showModalBottomSheet<DailyLog>(
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setSheetState) {
-            return Padding(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                16,
-                20,
-                MediaQuery.of(ctx).viewInsets.bottom + 24,
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: AppColors.border,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Manuel Öğün / Kalori Ekle',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 8,
-                      children: ['KAHVALTI', 'ÖĞLE', 'ARA ÖĞÜN', 'AKŞAM']
-                          .map((type) {
-                        final active = selectedMealType == type;
-                        return ChoiceChip(
-                          label: Text(type),
-                          selected: active,
-                          selectedColor: AppColors.primary,
-                          labelStyle: TextStyle(
-                            color: active ? Colors.white : AppColors.textPrimary,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 12,
-                          ),
-                          onSelected: (_) =>
-                              setSheetState(() => selectedMealType = type),
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 14),
-                    TextField(
-                      controller: titleCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Öğün Adı',
-                        hintText: 'Örn. Izgara Köfte & Salata',
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: calCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Kalori (kcal)',
-                        hintText: 'Örn. 420',
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: protCtrl,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Protein (g)',
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: TextField(
-                            controller: carbCtrl,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Karb (g)',
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: TextField(
-                            controller: fatCtrl,
-                            keyboardType: TextInputType.number,
-                            decoration: const InputDecoration(
-                              labelText: 'Yağ (g)',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 18),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          final title = titleCtrl.text.trim();
-                          final cal = int.tryParse(calCtrl.text.trim()) ?? 0;
-                          if (title.isEmpty || cal <= 0) return;
-
-                          final now = DateTime.now();
-                          final logDate = DateTime(
-                            _selectedDate.year,
-                            _selectedDate.month,
-                            _selectedDate.day,
-                            now.hour,
-                            now.minute,
-                          );
-                          await provider.addDailyLog(
-                            DailyLog(
-                              id: '${provider.userId}_${now.millisecondsSinceEpoch}',
-                              userId: provider.userId,
-                              dateKey: DailyLog.formatDateKey(_selectedDate),
-                              loggedAt: logDate,
-                              mealType: selectedMealType,
-                              title: title,
-                              calories: cal,
-                              proteinG: int.tryParse(protCtrl.text.trim()) ?? 0,
-                              carbG: int.tryParse(carbCtrl.text.trim()) ?? 0,
-                              fatG: int.tryParse(fatCtrl.text.trim()) ?? 0,
-                            ),
-                          );
-                          if (ctx.mounted) Navigator.of(ctx).pop();
-                        },
-                        child: const Text('Günlüğe Kaydet'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
+      builder: (_) => _ManualMealLogSheet(
+        userId: provider.userId,
+        selectedDate: _selectedDate,
+      ),
     );
-
-    titleCtrl.dispose();
-    calCtrl.dispose();
-    protCtrl.dispose();
-    carbCtrl.dispose();
-    fatCtrl.dispose();
+    if (created != null) {
+      await provider.addDailyLog(created);
+    }
   }
 
   @override
@@ -389,49 +236,54 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
 
             // 7-Day Selector Strip
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: List.generate(week.length, (i) {
                 final entry = week[i];
                 final isSelected = entry.date == _selectedDate;
-                return GestureDetector(
-                  onTap: () => setState(() => _selectedDate = entry.date),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    width: 44,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    decoration: BoxDecoration(
-                      color:
-                          isSelected ? AppColors.primary : AppColors.surface,
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(
-                        color:
-                            isSelected ? AppColors.primary : AppColors.border,
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(right: i == week.length - 1 ? 0 : 4),
+                    child: GestureDetector(
+                      onTap: () => setState(() => _selectedDate = entry.date),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 150),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.surface,
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.border,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              _shortDays[i],
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                color: isSelected
+                                    ? Colors.white.withValues(alpha: 0.85)
+                                    : AppColors.textMuted,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${entry.date.day}',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.textPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(
-                          _shortDays[i],
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: isSelected
-                                ? Colors.white.withValues(alpha: 0.85)
-                                : AppColors.textMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${entry.date.day}',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: isSelected
-                                ? Colors.white
-                                : AppColors.textPrimary,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 );
@@ -600,26 +452,30 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'Tamamlanma',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: AppColors.textSecondary,
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'Tamamlanma',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: AppColors.textSecondary,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        '%$completionPct',
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w800,
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '%$completionPct',
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w800,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                   const Icon(
                                     Icons.trending_up_rounded,
@@ -804,10 +660,12 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
             // Logged Meals Section Header
             Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Bugün Kaydedilen Öğünler',
-                    style: TextStyle(
+                    _selectedDate == _dateOnly(DateTime.now())
+                        ? 'Bugün Kaydedilen Öğünler'
+                        : 'Seçili Gün Öğünleri',
+                    style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
                     ),
@@ -926,31 +784,39 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
                                     ),
                                     const SizedBox(width: 6),
                                     if (log.isPantryMatched)
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 7,
-                                          vertical: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primarySoft,
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                        ),
-                                        child: const Text(
-                                          'Kiler Eşleşmeli',
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primary,
+                                      Flexible(
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 7,
+                                            vertical: 2,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.primarySoft,
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                          ),
+                                          child: const Text(
+                                            'Kiler Eşleşmeli',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.primary,
+                                            ),
                                           ),
                                         ),
                                       )
                                     else
-                                      Text(
-                                        '· $timeStr',
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          color: AppColors.textMuted,
+                                      Flexible(
+                                        child: Text(
+                                          '· $timeStr',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            color: AppColors.textMuted,
+                                          ),
                                         ),
                                       ),
                                   ],
@@ -1005,6 +871,211 @@ class _CalorieNutritionScreenState extends State<CalorieNutritionScreen> {
                 onPressed: () => _openManualLogSheet(provider),
                 icon: const Icon(Icons.add_circle_outline_rounded),
                 label: const Text('+ Manuel Kalori / Öğün Ekle'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ManualMealLogSheet extends StatefulWidget {
+  const _ManualMealLogSheet({
+    required this.userId,
+    required this.selectedDate,
+  });
+
+  final String userId;
+  final DateTime selectedDate;
+
+  @override
+  State<_ManualMealLogSheet> createState() => _ManualMealLogSheetState();
+}
+
+class _ManualMealLogSheetState extends State<_ManualMealLogSheet> {
+  final TextEditingController _titleCtrl = TextEditingController();
+  final TextEditingController _calCtrl = TextEditingController();
+  final TextEditingController _protCtrl = TextEditingController(text: '15');
+  final TextEditingController _carbCtrl = TextEditingController(text: '25');
+  final TextEditingController _fatCtrl = TextEditingController(text: '8');
+
+  String _selectedMealType = 'ÖĞLE';
+  String? _validationError;
+
+  @override
+  void dispose() {
+    _titleCtrl.dispose();
+    _calCtrl.dispose();
+    _protCtrl.dispose();
+    _carbCtrl.dispose();
+    _fatCtrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final title = _titleCtrl.text.trim();
+    final cal = int.tryParse(_calCtrl.text.trim()) ?? 0;
+    if (title.isEmpty || cal <= 0) {
+      setState(() {
+        _validationError = 'Lütfen öğün adı ve 0\'dan büyük bir kalori girin.';
+      });
+      return;
+    }
+
+    final now = DateTime.now();
+    final logDate = DateTime(
+      widget.selectedDate.year,
+      widget.selectedDate.month,
+      widget.selectedDate.day,
+      now.hour,
+      now.minute,
+    );
+
+    final log = DailyLog(
+      id: '${widget.userId}_${now.millisecondsSinceEpoch}',
+      userId: widget.userId,
+      dateKey: DailyLog.formatDateKey(widget.selectedDate),
+      loggedAt: logDate,
+      mealType: _selectedMealType,
+      title: title,
+      calories: cal.clamp(1, 20000),
+      proteinG: (int.tryParse(_protCtrl.text.trim()) ?? 0).clamp(0, 2000),
+      carbG: (int.tryParse(_carbCtrl.text.trim()) ?? 0).clamp(0, 3000),
+      fatG: (int.tryParse(_fatCtrl.text.trim()) ?? 0).clamp(0, 1000),
+    );
+
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).pop(log);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final digitsOnly = [FilteringTextInputFormatter.digitsOnly];
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        16,
+        20,
+        MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.border,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Manuel Öğün / Kalori Ekle',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: ['KAHVALTI', 'ÖĞLE', 'ARA ÖĞÜN', 'AKŞAM'].map((type) {
+                final active = _selectedMealType == type;
+                return ChoiceChip(
+                  label: Text(type),
+                  selected: active,
+                  selectedColor: AppColors.primary,
+                  labelStyle: TextStyle(
+                    color: active ? Colors.white : AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                  onSelected: (_) => setState(() => _selectedMealType = type),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _titleCtrl,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: 'Öğün Adı',
+                hintText: 'Örn. Izgara Köfte & Salata',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _calCtrl,
+              keyboardType: TextInputType.number,
+              inputFormatters: digitsOnly,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: 'Kalori (kcal)',
+                hintText: 'Örn. 420',
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _protCtrl,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: digitsOnly,
+                    decoration: const InputDecoration(
+                      labelText: 'Protein (g)',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _carbCtrl,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: digitsOnly,
+                    decoration: const InputDecoration(
+                      labelText: 'Karb (g)',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _fatCtrl,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: digitsOnly,
+                    decoration: const InputDecoration(
+                      labelText: 'Yağ (g)',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (_validationError != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                _validationError!,
+                style: const TextStyle(
+                  color: AppColors.error,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                onPressed: _submit,
+                child: const Text('Günlüğe Kaydet'),
               ),
             ),
           ],

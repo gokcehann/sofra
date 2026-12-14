@@ -50,11 +50,13 @@ abstract final class VoiceCommandParser {
 
   static String _normalizeTurkish(String input) {
     return input
+        .replaceAll('İ', 'i')
+        .replaceAll('I', 'i')
         .toLowerCase()
+        .replaceAll('\u0307', '')
         .replaceAll('ç', 'c')
         .replaceAll('ğ', 'g')
         .replaceAll('ı', 'i')
-        .replaceAll('İ', 'i')
         .replaceAll('ö', 'o')
         .replaceAll('ş', 's')
         .replaceAll('ü', 'u')

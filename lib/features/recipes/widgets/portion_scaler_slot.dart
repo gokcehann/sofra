@@ -98,12 +98,14 @@ class PortionScalerSlot extends StatelessWidget {
                 color: AppColors.primary,
               ),
               const SizedBox(width: 6),
-              Text(
-                'Şu an $currentServings Kişilik porsiyon görüntüleniyor (Baz: $baseServings kişi)',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+              Expanded(
+                child: Text(
+                  'Şu an $currentServings Kişilik porsiyon görüntüleniyor (Baz: $baseServings kişi)',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],

@@ -1,0 +1,548 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Kiler & Sofra — soframobil-4cea8)
+// ===============================================================
+//
+// This security rules file assumes the following 6 top-level collections:
+//
+// 1. Collection: users
+//    Document ID: {userId} (Firebase Auth UID)
+//    Access: Owner-only read/write (contains PII: email, displayName, allergens)
+//    Fields (all optional on create/merge to support partial SetOptions(merge: true)
+//    writes such as toggleFavoriteRecipe, updateUserCalorieGoal, and multi-step sign-up,
+//    while strictly validating every present field and blocking extraneous fields):
+//      - displayName: string (optional, 0..80 chars)
+//      - email: string (optional, empty or valid email, <= 254 chars)
+//      - allergens: list (optional, max 30 entries)
+//      - dailyCalorieGoal: int (optional, 500..10000)
+//      - proteinGoalG: int (optional, 0..1000)
+//      - carbGoalG: int (optional, 0..2000)
+//      - fatGoalG: int (optional, 0..500)
+//      - favoriteRecipeIds: list (optional, max 200 entries)
+//      - createdAt: timestamp (optional, immutable once set)
+//      - updatedAt: timestamp (optional)
+//
+// 2. Collection: pantry
+//    Document ID: {itemId} (e.g., "{userId}_{ingredientKey}" or auto-ID)
+//    Access: Owner-only read/write via userId field
+//    Fields:
+//      - userId: string (required, == request.auth.uid, immutable, 1..128 chars)
+//      - ingredientKey: string (required, 1..100 chars)
+//      - name: string (required, 1..120 chars)
+//      - category: string (required, 1..80 chars)
+//      - storageLocation: string (optional, 0..80 chars)
+//      - isBasic: bool (optional)
+//      - isAvailable: bool (required)
+//      - updatedAt: timestamp (optional)
+//      - createdAt: timestamp (optional, immutable once set)
+//
+// 3. Collection: daily_logs
+//    Document ID: {logId} (e.g., "{userId}_{timestamp}" or auto-ID)
+//    Access: Owner-only read/write via userId field
+//    Fields:
+//      - userId: string (required, == request.auth.uid, immutable, 1..128 chars)
+//      - dateKey: string (required, format YYYY-MM-DD)
+//      - loggedAt: timestamp (required)
+//      - mealType: string (required, enum: 'KAHVALTI' | 'ÖĞLE' | 'ARA ÖĞÜN' | 'AKŞAM')
+//      - title: string (required, 1..200 chars)
+//      - recipeId: string or null (optional, 1..120 chars when string)
+//      - imageUrl: string (optional, empty or http(s) URL, <= 1000 chars)
+//      - isPantryMatched: bool (optional)
+//      - servings: int (optional, 1..50)
+//      - calories: int (required, 0..20000)
+//      - proteinG: int (required, 0..2000)
+//      - carbG: int (required, 0..3000)
+//      - fatG: int (required, 0..1000)
+//
+// 4. Collection: shopping_list
+//    Document ID: {itemId} (e.g., "{userId}_{ingredientKey}" or auto-ID)
+//    Access: Owner-only read/write via userId field
+//    Fields:
+//      - userId: string (required, == request.auth.uid, immutable, 1..128 chars)
+//      - ingredientKey: string (required, 1..100 chars)
+//      - name: string (required, 1..120 chars)
+//      - amountNote: string (optional, 0..80 chars)
+//      - isChecked: bool (required)
+//      - sourceRecipeId: string or null (optional, 1..120 chars when string)
+//      - createdAt: timestamp (optional; may refresh on merge-upsert in addShoppingItems)
+//      - updatedAt: timestamp (optional)
+//
+// 5. Collection: recipes (Global Catalog)
+//    Document ID: {recipeId}
+//    Access: Authenticated users can read; writes restricted to trusted admin claim
+//            (or Admin SDK / Firebase Console which bypass security rules).
+//    Fields:
+//      - title: string (required, 1..200 chars)
+//      - subtitle: string (required, 0..500 chars)
+//      - imageUrl: string (required, empty or http(s) URL, <= 1000 chars)
+//      - videoId: string (required, 0..64 chars)
+//      - videoDuration: string (optional, 0..20 chars)
+//      - rating: number (optional, 0..5)
+//      - ratingCount: string (optional, 0..30 chars)
+//      - prepMinutes: int (required, 0..1440)
+//      - cookMinutes: int (required, 0..1440)
+//      - baseServings: int (optional, 1..50)
+//      - difficulty: string (required, enum: 'easy' | 'medium' | 'hard')
+//      - mealTypes: list (required, max 10 entries)
+//      - equipment: list (required, max 20 entries)
+//      - equipmentLabel: string (required, 1..80 chars)
+//      - dietTags: list (optional, max 20 entries)
+//      - allergens: list (optional, max 30 entries)
+//      - quickTags: list (optional, max 20 entries)
+//      - caloriesPerServing: int (required, 0..10000)
+//      - proteinG: int (required, 0..1000)
+//      - carbG: int (required, 0..1000)
+//      - fatG: int (required, 0..1000)
+//      - ingredients: list (required, 1..100 entries)
+//      - steps: list (required, 1..50 entries)
+//
+// 6. Collection: substitutions (Global Catalog)
+//    Document ID: {ruleId}
+//    Access: Authenticated users can read; writes restricted to trusted admin claim
+//            (or Admin SDK / Firebase Console which bypass security rules).
+//    Fields:
+//      - missingIngredientKey: string (required, 1..100 chars)
+//      - missingIngredientName: string (required, 1..120 chars)
+//      - title: string (required, 1..150 chars)
+//      - substituteIngredientKeys: list (required, 1..10 entries)
+//      - ratioInstruction: string (required, 1..1000 chars)
+//      - benefitNote: string (required, 0..300 chars)
+//      - compatibilityPercent: int (required, 0..100)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Trusted RBAC admin check derived strictly from Firebase Auth custom claims
+    function isAdmin() {
+      return isAuthenticated() &&
+             ('admin' in request.auth.token) &&
+             request.auth.token.admin == true;
+    }
+
+    // Check if authenticated user owns the path-keyed document (e.g., users/{userId})
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if authenticated user owns an existing document via its userId field
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Verify userId matches authenticated user on create (prevents ownership hijacking)
+    function uidUnchanged() {
+      return ('userId' in request.resource.data) &&
+             request.resource.data.userId is string &&
+             request.resource.data.userId == request.auth.uid;
+    }
+
+    // Verify userId cannot be changed on update (prevents ownership hijacking)
+    function uidNotModified() {
+      return ('userId' in request.resource.data) &&
+             request.resource.data.userId is string &&
+             request.resource.data.userId == resource.data.userId;
+    }
+
+    // Validate that all required fields exist on the resulting document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only allowed schema fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds on a required field
+    function isValidString(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate optional string field (if present, must satisfy type and length bounds)
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate optional nullable string field (absent, null, or bounded string)
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             data[field] == null ||
+             isValidString(data[field], minLen, maxLen);
+    }
+
+    // Validate optional integer field within inclusive bounds
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             (data[field] is int &&
+              data[field] >= minVal &&
+              data[field] <= maxVal);
+    }
+
+    // Validate optional boolean field
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    // Validate optional timestamp field
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Validate list type and size bounds
+    function isValidList(listVal, minSize, maxSize) {
+      return listVal is list &&
+             listVal.size() >= minSize &&
+             listVal.size() <= maxSize;
+    }
+
+    // Validate optional list field
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || isValidList(data[field], 0, maxSize);
+    }
+
+    // Validate HTTP(S) URL format
+    function isValidUrl(url) {
+      return url is string &&
+             url.size() <= 1000 &&
+             (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate yyyy-MM-dd date key format
+    function isValidDateKey(dateStr) {
+      return dateStr is string &&
+             dateStr.matches("^\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    // Ensure createdAt cannot be altered or deleted once stored
+    function createdAtImmutable() {
+      return !('createdAt' in resource.data) ||
+             ('createdAt' in request.resource.data &&
+              request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUserProfile(data) {
+      return data.keys().size() > 0 &&
+             hasOnlyAllowedFields([
+               'displayName',
+               'email',
+               'allergens',
+               'dailyCalorieGoal',
+               'proteinGoalG',
+               'carbGoalG',
+               'fatGoalG',
+               'favoriteRecipeIds',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             isValidOptionalString(data, 'displayName', 0, 80) &&
+             (!('email' in data) ||
+              (data.email is string && (data.email == '' || isValidEmail(data.email)))) &&
+             isValidOptionalList(data, 'allergens', 30) &&
+             isValidOptionalInt(data, 'dailyCalorieGoal', 500, 10000) &&
+             isValidOptionalInt(data, 'proteinGoalG', 0, 1000) &&
+             isValidOptionalInt(data, 'carbGoalG', 0, 2000) &&
+             isValidOptionalInt(data, 'fatGoalG', 0, 500) &&
+             isValidOptionalList(data, 'favoriteRecipeIds', 200) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidPantryItem(data) {
+      return hasRequiredFields([
+               'userId',
+               'ingredientKey',
+               'name',
+               'category',
+               'isAvailable'
+             ]) &&
+             hasOnlyAllowedFields([
+               'userId',
+               'ingredientKey',
+               'name',
+               'category',
+               'storageLocation',
+               'isBasic',
+               'isAvailable',
+               'updatedAt',
+               'createdAt'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.ingredientKey, 1, 100) &&
+             isValidString(data.name, 1, 120) &&
+             isValidString(data.category, 1, 80) &&
+             isValidOptionalString(data, 'storageLocation', 0, 80) &&
+             isValidOptionalBool(data, 'isBasic') &&
+             data.isAvailable is bool &&
+             isValidOptionalTimestamp(data, 'updatedAt') &&
+             isValidOptionalTimestamp(data, 'createdAt');
+    }
+
+    function isValidDailyLog(data) {
+      return hasRequiredFields([
+               'userId',
+               'dateKey',
+               'loggedAt',
+               'mealType',
+               'title',
+               'calories',
+               'proteinG',
+               'carbG',
+               'fatG'
+             ]) &&
+             hasOnlyAllowedFields([
+               'userId',
+               'dateKey',
+               'loggedAt',
+               'mealType',
+               'title',
+               'recipeId',
+               'imageUrl',
+               'isPantryMatched',
+               'servings',
+               'calories',
+               'proteinG',
+               'carbG',
+               'fatG'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidDateKey(data.dateKey) &&
+             data.loggedAt is timestamp &&
+             data.mealType in ['KAHVALTI', 'ÖĞLE', 'ARA ÖĞÜN', 'AKŞAM'] &&
+             isValidString(data.title, 1, 200) &&
+             isValidOptionalNullableString(data, 'recipeId', 1, 120) &&
+             (!('imageUrl' in data) ||
+              (data.imageUrl is string &&
+               (data.imageUrl == '' || isValidUrl(data.imageUrl)))) &&
+             isValidOptionalBool(data, 'isPantryMatched') &&
+             isValidOptionalInt(data, 'servings', 1, 50) &&
+             data.calories is int && data.calories >= 0 && data.calories <= 20000 &&
+             data.proteinG is int && data.proteinG >= 0 && data.proteinG <= 2000 &&
+             data.carbG is int && data.carbG >= 0 && data.carbG <= 3000 &&
+             data.fatG is int && data.fatG >= 0 && data.fatG <= 1000;
+    }
+
+    function isValidShoppingItem(data) {
+      return hasRequiredFields([
+               'userId',
+               'ingredientKey',
+               'name',
+               'isChecked'
+             ]) &&
+             hasOnlyAllowedFields([
+               'userId',
+               'ingredientKey',
+               'name',
+               'amountNote',
+               'isChecked',
+               'sourceRecipeId',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             isValidString(data.userId, 1, 128) &&
+             isValidString(data.ingredientKey, 1, 100) &&
+             isValidString(data.name, 1, 120) &&
+             isValidOptionalString(data, 'amountNote', 0, 80) &&
+             data.isChecked is bool &&
+             isValidOptionalNullableString(data, 'sourceRecipeId', 1, 120) &&
+             isValidOptionalTimestamp(data, 'createdAt') &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidRecipe(data) {
+      return hasRequiredFields([
+               'title',
+               'subtitle',
+               'imageUrl',
+               'videoId',
+               'prepMinutes',
+               'cookMinutes',
+               'difficulty',
+               'mealTypes',
+               'equipment',
+               'equipmentLabel',
+               'caloriesPerServing',
+               'proteinG',
+               'carbG',
+               'fatG',
+               'ingredients',
+               'steps'
+             ]) &&
+             hasOnlyAllowedFields([
+               'title',
+               'subtitle',
+               'imageUrl',
+               'videoId',
+               'videoDuration',
+               'rating',
+               'ratingCount',
+               'prepMinutes',
+               'cookMinutes',
+               'baseServings',
+               'difficulty',
+               'mealTypes',
+               'equipment',
+               'equipmentLabel',
+               'dietTags',
+               'allergens',
+               'quickTags',
+               'caloriesPerServing',
+               'proteinG',
+               'carbG',
+               'fatG',
+               'ingredients',
+               'steps'
+             ]) &&
+             isValidString(data.title, 1, 200) &&
+             isValidString(data.subtitle, 0, 500) &&
+             (data.imageUrl is string && (data.imageUrl == '' || isValidUrl(data.imageUrl))) &&
+             isValidString(data.videoId, 0, 64) &&
+             isValidOptionalString(data, 'videoDuration', 0, 20) &&
+             (!('rating' in data) || (data.rating is number && data.rating >= 0 && data.rating <= 5)) &&
+             isValidOptionalString(data, 'ratingCount', 0, 30) &&
+             data.prepMinutes is int && data.prepMinutes >= 0 && data.prepMinutes <= 1440 &&
+             data.cookMinutes is int && data.cookMinutes >= 0 && data.cookMinutes <= 1440 &&
+             isValidOptionalInt(data, 'baseServings', 1, 50) &&
+             data.difficulty in ['easy', 'medium', 'hard'] &&
+             isValidList(data.mealTypes, 1, 10) &&
+             isValidList(data.equipment, 0, 20) &&
+             isValidString(data.equipmentLabel, 1, 80) &&
+             isValidOptionalList(data, 'dietTags', 20) &&
+             isValidOptionalList(data, 'allergens', 30) &&
+             isValidOptionalList(data, 'quickTags', 20) &&
+             data.caloriesPerServing is int && data.caloriesPerServing >= 0 && data.caloriesPerServing <= 10000 &&
+             data.proteinG is int && data.proteinG >= 0 && data.proteinG <= 1000 &&
+             data.carbG is int && data.carbG >= 0 && data.carbG <= 1000 &&
+             data.fatG is int && data.fatG >= 0 && data.fatG <= 1000 &&
+             isValidList(data.ingredients, 1, 100) &&
+             isValidList(data.steps, 1, 50);
+    }
+
+    function isValidSubstitutionRule(data) {
+      return hasRequiredFields([
+               'missingIngredientKey',
+               'missingIngredientName',
+               'title',
+               'substituteIngredientKeys',
+               'ratioInstruction',
+               'benefitNote',
+               'compatibilityPercent'
+             ]) &&
+             hasOnlyAllowedFields([
+               'missingIngredientKey',
+               'missingIngredientName',
+               'title',
+               'substituteIngredientKeys',
+               'ratioInstruction',
+               'benefitNote',
+               'compatibilityPercent'
+             ]) &&
+             isValidString(data.missingIngredientKey, 1, 100) &&
+             isValidString(data.missingIngredientName, 1, 120) &&
+             isValidString(data.title, 1, 150) &&
+             isValidList(data.substituteIngredientKeys, 1, 10) &&
+             isValidString(data.ratioInstruction, 1, 1000) &&
+             isValidString(data.benefitNote, 0, 300) &&
+             data.compatibilityPercent is int &&
+             data.compatibilityPercent >= 0 &&
+             data.compatibilityPercent <= 100;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. User Profiles (PII-protected: strictly owner-only)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) &&
+                       isValidUserProfile(request.resource.data) &&
+                       createdAtImmutable();
+      allow delete: if isOwner(userId);
+    }
+
+    // 2. Virtual Pantry Items (owner-scoped via userId field)
+    match /pantry/{itemId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidPantryItem(request.resource.data);
+      allow update: if isDocOwner() &&
+                       uidNotModified() &&
+                       isValidPantryItem(request.resource.data) &&
+                       createdAtImmutable();
+      allow delete: if isDocOwner();
+    }
+
+    // 3. Daily Nutrition & Calorie Logs (owner-scoped via userId field)
+    match /daily_logs/{logId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidDailyLog(request.resource.data);
+      allow update: if isDocOwner() &&
+                       uidNotModified() &&
+                       isValidDailyLog(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // 4. Shopping List Items (owner-scoped via userId field)
+    match /shopping_list/{itemId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidShoppingItem(request.resource.data);
+      allow update: if isDocOwner() &&
+                       uidNotModified() &&
+                       isValidShoppingItem(request.resource.data);
+      allow delete: if isDocOwner();
+    }
+
+    // 5. Global Recipes Catalog (authenticated read-only; admin claim or Admin SDK writes)
+    match /recipes/{recipeId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidRecipe(request.resource.data);
+      allow update: if isAdmin() && isValidRecipe(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 6. Global Smart Substitution Rules Catalog (authenticated read-only; admin claim or Admin SDK writes)
+    match /substitutions/{ruleId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin() && isValidSubstitutionRule(request.resource.data);
+      allow update: if isAdmin() && isValidSubstitutionRule(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Default Deny: block all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

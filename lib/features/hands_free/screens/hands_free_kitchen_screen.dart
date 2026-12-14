@@ -47,6 +47,10 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
 
   bool _sttAvailable = false;
   bool _isListening = false;
+  bool _isSpeaking = false;
+  bool _handledCurrentSession = false;
+  bool _autoResumeListening = true;
+  DateTime? _lastVoiceCommandAt;
   String _voiceStatusText = 'Dinlemek için mikrofona dokun veya komut seç';
   String? _lastRecognizedCommand;
 
@@ -69,11 +73,18 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
       await WakelockPlus.enable();
     } catch (_) {}
 
-    // Configure Turkish TTS
+    // Configure Turkish TTS with completion callback so STT never hears TTS
     try {
       await _tts.setLanguage('tr-TR');
       await _tts.setSpeechRate(0.48);
       await _tts.setPitch(1.0);
+      _tts.setCompletionHandler(_onTtsFinished);
+      _tts.setCancelHandler(() {
+        _isSpeaking = false;
+      });
+      _tts.setErrorHandler((_) {
+        _isSpeaking = false;
+      });
     } catch (_) {}
 
     // Initialize on-device Speech Recognition
@@ -97,12 +108,9 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
         setState(() {
           _sttAvailable = available;
           _voiceStatusText = available
-              ? 'Dinliyor... "Sonraki Adım" deyin'
+              ? 'Adım okunuyor... Bitince dinlemeye geçilecek'
               : 'Cihaz içi mikrofon izni gerekli (hızlı komutları kullanabilirsin)';
         });
-      }
-      if (available) {
-        await _startListening();
       }
     } catch (_) {
       if (mounted) {
@@ -113,8 +121,19 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
       }
     }
 
-    // Read the first active step aloud automatically
+    // Read the first active step aloud automatically (STT starts right after)
     await _speakCurrentStep();
+  }
+
+  void _onTtsFinished() {
+    _isSpeaking = false;
+    if (!mounted || !_sttAvailable || !_autoResumeListening) return;
+    Future<void>.delayed(const Duration(milliseconds: 200), () {
+      if (!mounted || _isSpeaking || _isListening || !_autoResumeListening) {
+        return;
+      }
+      _startListening();
+    });
   }
 
   void _syncTimerWithCurrentStep() {
@@ -125,11 +144,25 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
   }
 
   Future<void> _speak(String text) async {
-    if (_ttsMuted) return;
+    if (_ttsMuted) {
+      _isSpeaking = false;
+      if (_sttAvailable && _autoResumeListening && !_isListening) {
+        await _startListening();
+      }
+      return;
+    }
     try {
+      // Stop microphone while TTS speaks so the phone doesn't hear itself
+      if (_isListening) {
+        await _stt.stop();
+        if (mounted) setState(() => _isListening = false);
+      }
+      _isSpeaking = true;
       await _tts.stop();
       await _tts.speak(text);
-    } catch (_) {}
+    } catch (_) {
+      _isSpeaking = false;
+    }
   }
 
   Future<void> _speakCurrentStep() async {
@@ -138,27 +171,52 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
   }
 
   Future<void> _startListening() async {
-    if (!_sttAvailable || _isListening) return;
+    if (!_sttAvailable || _isListening || _isSpeaking) return;
     try {
+      _handledCurrentSession = false;
       setState(() {
         _isListening = true;
-        _voiceStatusText = 'Dinliyor... "Sonraki", "Önceki", "Tekrar Oku", "Sayaç Başlat"';
+        _voiceStatusText =
+            'Dinliyor... "Sonraki", "Önceki", "Tekrar Oku", "Sayaç Başlat"';
       });
       await _stt.listen(
         listenOptions: SpeechListenOptions(
           localeId: 'tr_TR',
           listenFor: const Duration(seconds: 30),
-          pauseFor: const Duration(seconds: 4),
+          pauseFor: const Duration(milliseconds: 1200),
           listenMode: ListenMode.confirmation,
           partialResults: true,
         ),
         onResult: (result) {
-          final words = result.recognizedWords;
+          if (!mounted || _isSpeaking || _handledCurrentSession) return;
+
+          final words = result.recognizedWords.trim();
           if (words.isEmpty) return;
+
           final command = VoiceCommandParser.parse(words);
-          if (command != null) {
-            _executeVoiceCommand(command, transcript: words);
+          if (command == null) return;
+
+          // On partial results, wait if user only said "sayaç" so "sayaç durdur"
+          // isn't prematurely captured as "sayaç başlat".
+          if (!result.finalResult &&
+              command == KitchenVoiceCommand.startTimer &&
+              !words.toLowerCase().contains('başlat') &&
+              !words.toLowerCase().contains('baslat')) {
+            return;
           }
+
+          final now = DateTime.now();
+          if (_lastVoiceCommandAt != null &&
+              now.difference(_lastVoiceCommandAt!) <
+                  const Duration(milliseconds: 1500)) {
+            return;
+          }
+
+          _handledCurrentSession = true;
+          _lastVoiceCommandAt = now;
+          _stt.stop();
+          if (mounted) setState(() => _isListening = false);
+          _executeVoiceCommand(command, transcript: words);
         },
       );
     } catch (_) {
@@ -166,7 +224,8 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
     }
   }
 
-  Future<void> _stopListening() async {
+  Future<void> _stopListening({bool manual = false}) async {
+    if (manual) _autoResumeListening = false;
     try {
       await _stt.stop();
     } catch (_) {}
@@ -182,6 +241,7 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
     KitchenVoiceCommand command, {
     String? transcript,
   }) async {
+    if (!mounted) return;
     setState(() => _lastRecognizedCommand = transcript);
     switch (command) {
       case KitchenVoiceCommand.nextStep:
@@ -209,12 +269,14 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
     } else {
       await _speak('Tebrikler! Tüm pişirme adımları tamamlandı. Afiyet olsun!');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Tüm pişirme adımları tamamlandı. Afiyet olsun!'),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            const SnackBar(
+              content: Text('Tüm pişirme adımları tamamlandı. Afiyet olsun!'),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
       }
     }
   }
@@ -318,7 +380,13 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
             tooltip: _ttsMuted ? 'Sesi Aç' : 'Sesi Kapat',
             onPressed: () {
               setState(() => _ttsMuted = !_ttsMuted);
-              if (_ttsMuted) _tts.stop();
+              if (_ttsMuted) {
+                _isSpeaking = false;
+                _tts.stop();
+                if (_sttAvailable && _autoResumeListening && !_isListening) {
+                  _startListening();
+                }
+              }
             },
             icon: Icon(
               _ttsMuted
@@ -658,6 +726,8 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                                   _isTimerRunning ? _pauseTimer : _startTimer,
                               style: ElevatedButton.styleFrom(
                                 minimumSize: const Size(0, 46),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                               ),
                               icon: Icon(
                                 _isTimerRunning
@@ -667,6 +737,8 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                               ),
                               label: Text(
                                 _isTimerRunning ? 'Durdur' : 'Başlat',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ),
@@ -674,9 +746,9 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                           OutlinedButton(
                             onPressed: _addOneMinute,
                             style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(76, 46),
+                              minimumSize: const Size(64, 46),
                               padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
+                                  const EdgeInsets.symmetric(horizontal: 10),
                             ),
                             child: const Text('+1 Dk'),
                           ),
@@ -686,7 +758,7 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(0, 46),
                               padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
+                                  const EdgeInsets.symmetric(horizontal: 10),
                             ),
                             icon: const Icon(Icons.refresh_rounded, size: 17),
                             label: const Text('Sıfırla'),
@@ -809,9 +881,16 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                           ),
                           const SizedBox(width: 8),
                           GestureDetector(
-                            onTap: () => _isListening
-                                ? _stopListening()
-                                : _startListening(),
+                            onTap: () {
+                              if (_isListening) {
+                                _stopListening(manual: true);
+                              } else {
+                                _autoResumeListening = true;
+                                _isSpeaking = false;
+                                _tts.stop();
+                                _startListening();
+                              }
+                            },
                             child: Container(
                               width: 44,
                               height: 44,
@@ -898,10 +977,17 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                     child: SizedBox(
                       height: 56,
                       child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
                         onPressed:
                             _currentStepIndex > 0 ? _goToPreviousStep : null,
                         icon: const Icon(Icons.arrow_back_rounded, size: 20),
-                        label: const Text('Önceki Adım'),
+                        label: const Text(
+                          'Önceki Adım',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
                   ),
@@ -910,14 +996,23 @@ class _HandsFreeKitchenScreenState extends State<HandsFreeKitchenScreen> {
                     child: SizedBox(
                       height: 56,
                       child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
                         onPressed: isLastStep
                             ? () => Navigator.of(context).pop()
                             : _goToNextStep,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(isLastStep ? 'Bitir' : 'Sonraki Adım'),
-                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                isLastStep ? 'Bitir' : 'Sonraki Adım',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
                             Icon(
                               isLastStep
                                   ? Icons.check_rounded

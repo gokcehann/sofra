@@ -90,12 +90,16 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
                           color: AppColors.error,
                         ),
                         const SizedBox(width: 7),
-                        Text(
-                          'Eksik Malzeme: ${widget.missingIngredient.name} ($formattedAmount)',
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: Text(
+                            'Eksik Malzeme: ${widget.missingIngredient.name} ($formattedAmount)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],
@@ -217,15 +221,19 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
 
                 // Suggestions Header
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Akıllı İkame Önerileri',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
+                    const Expanded(
+                      child: Text(
+                        'Akıllı İkame Önerileri',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 10,
@@ -296,13 +304,18 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
                                                 color: AppColors.gold,
                                               ),
                                               SizedBox(width: 4),
-                                              Text(
-                                                'EN İYİ EŞLEŞME',
-                                                style: TextStyle(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.w800,
-                                                  color: AppColors.goldDark,
-                                                  letterSpacing: 0.4,
+                                              Flexible(
+                                                child: Text(
+                                                  'EN İYİ EŞLEŞME',
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w800,
+                                                    color: AppColors.goldDark,
+                                                    letterSpacing: 0.4,
+                                                  ),
                                                 ),
                                               ),
                                             ],
@@ -462,7 +475,10 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
                   SizedBox(
                     width: double.infinity,
                     height: 54,
-                    child: ElevatedButton.icon(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                      ),
                       onPressed: selected == null
                           ? null
                           : () {
@@ -476,12 +492,30 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
                                 selected.rule,
                               );
                             },
-                      icon: const Icon(Icons.published_with_changes_rounded),
-                      label: const Text('Bu İkameyi Seç ve Tarifi Güncelle'),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.published_with_changes_rounded, size: 20),
+                          SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              'Bu İkameyi Seç ve Tarifi Güncelle',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  TextButton.icon(
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 6,
+                      ),
+                    ),
                     onPressed: () async {
                       await provider.addIngredientsToShoppingList(
                         ingredients: [widget.missingIngredient],
@@ -499,17 +533,27 @@ class _SmartSubstitutionScreenState extends State<SmartSubstitutionScreen> {
                       );
                       Navigator.of(context).pop();
                     },
-                    icon: const Icon(
-                      Icons.add_shopping_cart_rounded,
-                      size: 18,
-                      color: AppColors.textPrimary,
-                    ),
-                    label: const Text(
-                      'Orijinal Tarifte Kal (Alışveriş Listesine Ekle)',
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.add_shopping_cart_rounded,
+                          size: 18,
+                          color: AppColors.textPrimary,
+                        ),
+                        SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            'Orijinal Tarifte Kal (Alışveriş Listesine Ekle)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

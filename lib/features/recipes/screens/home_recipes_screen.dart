@@ -161,36 +161,43 @@ class _HomeRecipesScreenState extends State<HomeRecipesScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.successSoft,
-                            borderRadius:
-                                BorderRadius.circular(AppTheme.radiusPill),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.kitchen_rounded,
-                                size: 15,
-                                color: AppColors.success,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Kilerinde ${provider.availablePantryCount} malzeme hazır',
-                                style: const TextStyle(
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.successSoft,
+                              borderRadius:
+                                  BorderRadius.circular(AppTheme.radiusPill),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.kitchen_rounded,
+                                  size: 15,
                                   color: AppColors.success,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    'Kilerinde ${provider.availablePantryCount} malzeme hazır',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: AppColors.success,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
                         InkWell(
                           onTap: () => provider.setTabIndex(1),
                           borderRadius:
@@ -425,14 +432,19 @@ class _HomeRecipesScreenState extends State<HomeRecipesScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '$activeFilterCount detaylı filtre aktif · ${matches.length} tarif bulundu',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                      Expanded(
+                        child: Text(
+                          '$activeFilterCount detaylı filtre aktif · ${matches.length} tarif bulundu',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       GestureDetector(
                         onTap: () => provider.applyFilterCriteria(
                           provider.filterCriteria.clearDetailed(),
@@ -612,44 +624,51 @@ class _RecipeMatchCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         // Match Percentage Badge
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: highMatch
-                                ? AppColors.primary
-                                : AppColors.gold,
-                            borderRadius:
-                                BorderRadius.circular(AppTheme.radiusPill),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                highMatch
-                                    ? Icons.check_circle_rounded
-                                    : Icons.tune_rounded,
-                                size: 15,
-                                color: highMatch
-                                    ? Colors.white
-                                    : AppColors.textPrimary,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                '%${match.matchPercent} Uyumlu (${match.matchedCount}/${match.totalCount} Malzeme)',
-                                style: TextStyle(
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: highMatch
+                                  ? AppColors.primary
+                                  : AppColors.gold,
+                              borderRadius:
+                                  BorderRadius.circular(AppTheme.radiusPill),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  highMatch
+                                      ? Icons.check_circle_rounded
+                                      : Icons.tune_rounded,
+                                  size: 15,
                                   color: highMatch
                                       ? Colors.white
                                       : AppColors.textPrimary,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    '%${match.matchPercent} Uyumlu (${match.matchedCount}/${match.totalCount} Malzeme)',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: highMatch
+                                          ? Colors.white
+                                          : AppColors.textPrimary,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
                         // Favorite Button
                         GestureDetector(
                           onTap: onFavoriteTap,
@@ -905,8 +924,9 @@ class _RecipeMatchCard extends StatelessWidget {
                   const SizedBox(height: 12),
 
                   // Metadata Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 6,
                     children: [
                       _MetaBadge(
                         icon: Icons.schedule_rounded,

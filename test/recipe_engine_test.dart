@@ -103,12 +103,38 @@ void main() {
       expect(SeedData.substitutionRules.length, greaterThanOrEqualTo(20));
       expect(SeedData.substitutionRules.length, lessThanOrEqualTo(30));
     });
+
+    test('has 50 unique verified recipes whose ingredients all exist in pantry',
+        () {
+      expect(SeedData.recipes.length, 50);
+      final ids = SeedData.recipes.map((r) => r.id).toSet();
+      final videoIds = SeedData.recipes.map((r) => r.videoId).toSet();
+      expect(ids.length, 50);
+      expect(videoIds.length, 50);
+      expect(videoIds.every((v) => v.length == 11), isTrue);
+
+      final allPantryKeys = pantry.map((p) => p.ingredientKey).toSet();
+      for (final recipe in SeedData.recipes) {
+        for (final ing in recipe.ingredients) {
+          expect(
+            allPantryKeys.contains(ing.ingredientKey),
+            isTrue,
+            reason:
+                'Missing pantry key "${ing.ingredientKey}" for recipe "${recipe.id}"',
+          );
+        }
+      }
+    });
   });
 
   group('VoiceCommandParser', () {
     test('recognizes core Turkish hands-free commands', () {
       expect(
         VoiceCommandParser.parse('sonraki adım'),
+        KitchenVoiceCommand.nextStep,
+      );
+      expect(
+        VoiceCommandParser.parse('İleri'),
         KitchenVoiceCommand.nextStep,
       );
       expect(

@@ -259,30 +259,38 @@ class _DetailedFilterScreenState extends State<DetailedFilterScreen> {
                                   AppTheme.radiusPill,
                                 ),
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    opt.minutes == null
-                                        ? Icons.all_inclusive_rounded
-                                        : Icons.timer_outlined,
-                                    size: 16,
-                                    color: selected
-                                        ? Colors.white
-                                        : AppColors.textPrimary,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    opt.label,
-                                    style: TextStyle(
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      opt.minutes == null
+                                          ? Icons.all_inclusive_rounded
+                                          : Icons.timer_outlined,
+                                      size: 16,
                                       color: selected
                                           ? Colors.white
                                           : AppColors.textPrimary,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 6),
+                                    Flexible(
+                                      child: Text(
+                                        opt.label,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: selected
+                                              ? Colors.white
+                                              : AppColors.textPrimary,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           );
@@ -554,11 +562,20 @@ class _DetailedFilterScreenState extends State<DetailedFilterScreen> {
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                  ),
                   onPressed: () => Navigator.of(context).pop(_draft),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Tarifleri Göster (${previewMatches.length} Sonuç)'),
+                      Flexible(
+                        child: Text(
+                          'Tarifleri Göster (${previewMatches.length} Sonuç)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                       const SizedBox(width: 8),
                       const Icon(Icons.arrow_forward_rounded, size: 18),
                     ],

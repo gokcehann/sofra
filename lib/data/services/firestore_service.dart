@@ -32,6 +32,8 @@ class FirestoreService {
   static const String dailyLogsCol = 'daily_logs';
   static const String shoppingListCol = 'shopping_list';
 
+  bool get isSignedIn => _auth.currentUser != null;
+
   String get currentUserId =>
       _auth.currentUser?.uid ?? SeedData.defaultUserId;
 
@@ -45,34 +47,18 @@ class FirestoreService {
     );
   }
 
-  /// Ensures baseline global collections (`recipes`, `substitutions`) and
-  /// initial user demo documents exist if Firestore is empty.
+  /// Ensures user-owned starter documents exist once authenticated.
+  /// Global catalog (`recipes`, `substitutions`) writes require admin privileges,
+  /// so catalog seeding is isolated and falls back gracefully to local seed data.
   Future<bool> seedIfEmpty(String userId) async {
+    if (_auth.currentUser == null) {
+      return false;
+    }
+
+    var synced = false;
+
+    // 1. User-owned starter data (permitted by firestore.rules for signed-in owner)
     try {
-      final recipesSnap = await _db.collection(recipesCol).limit(1).get();
-      if (recipesSnap.docs.isEmpty) {
-        final batch = _db.batch();
-        for (final recipe in SeedData.recipes) {
-          batch.set(
-            _db.collection(recipesCol).doc(recipe.id),
-            recipe.toFirestore(),
-          );
-        }
-        await batch.commit();
-      }
-
-      final subsSnap = await _db.collection(substitutionsCol).limit(1).get();
-      if (subsSnap.docs.isEmpty) {
-        final batch = _db.batch();
-        for (final rule in SeedData.substitutionRules) {
-          batch.set(
-            _db.collection(substitutionsCol).doc(rule.id),
-            rule.toFirestore(),
-          );
-        }
-        await batch.commit();
-      }
-
       final userDoc = await _db.collection(usersCol).doc(userId).get();
       if (!userDoc.exists) {
         await _db
@@ -109,11 +95,41 @@ class FirestoreService {
         }
         await batch.commit();
       }
-      return true;
+      synced = true;
     } catch (e) {
-      debugPrint('Firestore seed skipped (using local cache fallback): $e');
-      return false;
+      debugPrint('User Firestore seed skipped (using local cache fallback): $e');
     }
+
+    // 2. Global catalog (recipes & substitutions) — only succeeds for admin accounts
+    try {
+      final recipesSnap = await _db.collection(recipesCol).limit(1).get();
+      if (recipesSnap.docs.isEmpty) {
+        final batch = _db.batch();
+        for (final recipe in SeedData.recipes) {
+          batch.set(
+            _db.collection(recipesCol).doc(recipe.id),
+            recipe.toFirestore(),
+          );
+        }
+        await batch.commit();
+      }
+
+      final subsSnap = await _db.collection(substitutionsCol).limit(1).get();
+      if (subsSnap.docs.isEmpty) {
+        final batch = _db.batch();
+        for (final rule in SeedData.substitutionRules) {
+          batch.set(
+            _db.collection(substitutionsCol).doc(rule.id),
+            rule.toFirestore(),
+          );
+        }
+        await batch.commit();
+      }
+    } catch (e) {
+      debugPrint('Global catalog seed skipped (read-only for standard users): $e');
+    }
+
+    return synced;
   }
 
   // -------------------- STREAMS --------------------

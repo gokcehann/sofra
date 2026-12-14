@@ -31,9 +31,21 @@ class RecipeVideoHeader extends StatefulWidget {
 class _RecipeVideoHeaderState extends State<RecipeVideoHeader> {
   YoutubePlayerController? _controller;
   bool _isPlayingVideo = false;
+  int? _errorCode;
+
+  void _onControllerUpdate() {
+    final ctrl = _controller;
+    if (!mounted || ctrl == null) return;
+    final nextError = ctrl.value.hasError ? ctrl.value.errorCode : null;
+    if (nextError != _errorCode) {
+      setState(() => _errorCode = nextError);
+    }
+  }
 
   void _startVideo() {
-    if (widget.videoId.trim().isEmpty) {
+    final raw = widget.videoId.trim();
+    final resolvedId = YoutubePlayer.convertUrlToId(raw) ?? raw;
+    if (resolvedId.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bu tarif için video kimliği henüz eklenmemiş.'),
@@ -43,25 +55,53 @@ class _RecipeVideoHeaderState extends State<RecipeVideoHeader> {
       return;
     }
 
-    _controller ??= YoutubePlayerController(
-      initialVideoId: widget.videoId.trim(),
-      flags: const YoutubePlayerFlags(
-        autoPlay: true,
-        mute: false,
-        enableCaption: false,
-        forceHD: false,
-      ),
-    );
-    setState(() => _isPlayingVideo = true);
+    if (_controller == null) {
+      _controller = YoutubePlayerController(
+        initialVideoId: resolvedId,
+        flags: const YoutubePlayerFlags(
+          autoPlay: true,
+          mute: false,
+          enableCaption: false,
+          forceHD: false,
+          useHybridComposition: true,
+        ),
+      )..addListener(_onControllerUpdate);
+    } else {
+      _controller!.play();
+    }
+    setState(() {
+      _errorCode = null;
+      _isPlayingVideo = true;
+    });
   }
 
   void _closeVideo() {
-    _controller?.pause();
-    setState(() => _isPlayingVideo = false);
+    if (_errorCode != null) {
+      _controller?.removeListener(_onControllerUpdate);
+      _controller?.dispose();
+      _controller = null;
+    } else {
+      _controller?.pause();
+    }
+    setState(() {
+      _isPlayingVideo = false;
+      _errorCode = null;
+    });
+  }
+
+  String _errorMessageForCode(int code) {
+    if (code == 101 || code == 150) {
+      return 'Bu videonun sahibi uygulama içi gömülü oynatmayı kapatmış (Kod: $code). Gömülü oynatmaya açık bir YouTube video ID\'si tanımlanmalı.';
+    }
+    if (code == 100) {
+      return 'Video YouTube\'da bulunamadı veya gizli (Kod: 100).';
+    }
+    return 'Video şu an yüklenemedi (YouTube Kod: $code).';
   }
 
   @override
   void dispose() {
+    _controller?.removeListener(_onControllerUpdate);
     _controller?.dispose();
     super.dispose();
   }
@@ -85,6 +125,47 @@ class _RecipeVideoHeaderState extends State<RecipeVideoHeader> {
                 ),
               ),
             ),
+            if (_errorCode != null)
+              Positioned.fill(
+                child: Container(
+                  color: const Color(0xEE1E1B1B),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.videocam_off_rounded,
+                        color: AppColors.gold,
+                        size: 34,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _errorMessageForCode(_errorCode!),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          height: 1.4,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: _closeVideo,
+                        style: TextButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                        ),
+                        child: const Text('Kapak Görseline Dön'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             Positioned(
               top: 8,
               right: 8,
@@ -223,26 +304,32 @@ class _RecipeVideoHeaderState extends State<RecipeVideoHeader> {
               right: 14,
               bottom: 12,
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Row(
-                    children: [
-                      Icon(
-                        Icons.play_circle_outline_rounded,
-                        color: AppColors.gold,
-                        size: 16,
-                      ),
-                      SizedBox(width: 6),
-                      Text(
-                        'Şefin Püf Noktalarıyla Adım Adım',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
+                  const Expanded(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.play_circle_outline_rounded,
+                          color: AppColors.gold,
+                          size: 16,
                         ),
-                      ),
-                    ],
+                        SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            'Şefin Püf Noktalarıyla Adım Adım',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 8,
