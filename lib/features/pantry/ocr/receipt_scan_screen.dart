@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -60,11 +61,28 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
         sourceLabel:
             source == ImageSource.camera ? 'Kamera Taraması' : 'Galeri Fişi',
       );
+    } on PlatformException catch (e) {
+      debugPrint('OCR scan PlatformException (${e.code}): ${e.message}');
+      if (!mounted) return;
+      final message = switch (e.code) {
+        'camera_access_denied' =>
+          'Kamera izni verilmedi. Cihaz Ayarları > Uygulamalar > Kiler & Sofra > İzinler > Kamera yolundan izni açabilirsiniz.',
+        'photo_access_denied' =>
+          'Galeri izni verilmedi. Cihaz Ayarları > Uygulamalar > Kiler & Sofra > İzinler bölümünden fotoğraf iznini açabilirsiniz.',
+        'no_available_camera' =>
+          'Bu cihazda kullanılabilir bir kamera bulunamadı. Galeri veya örnek fiş ile devam edebilirsiniz.',
+        _ =>
+          'Kamera/galeri açılamadı (${e.code}). Uygulamayı yeniden başlatıp tekrar deneyin veya örnek fiş metnini kullanın.',
+      };
+      setState(() {
+        _statusError = message;
+      });
     } catch (e) {
+      debugPrint('OCR scan error: $e');
       if (!mounted) return;
       setState(() {
         _statusError =
-            'Fiş okunurken bir sorun oluştu. Kamera/galeri iznini kontrol edebilir veya örnek fiş metniyle test edebilirsiniz.';
+            'Fiş okunurken bir sorun oluştu ($e). Kamera/galeri iznini kontrol edebilir veya örnek fiş metniyle test edebilirsiniz.';
       });
     } finally {
       if (mounted) {
