@@ -1,0 +1,6152 @@
+{
+  "recipes": {
+    "tek_tavada_menemen": {
+      "title": "Tek Tavada Domatesli Kaşarlı Menemen",
+      "subtitle": "12 dakikada hazır, az bulaşıklı ve bol lezzetli klasik kahvaltı.",
+      "imageUrl": "https://i.ytimg.com/vi/kUt0flbXXcw/hqdefault.jpg",
+      "videoId": "kUt0flbXXcw",
+      "videoDuration": "10:50",
+      "rating": 4.9,
+      "ratingCount": "2.1k",
+      "prepMinutes": 4,
+      "cookMinutes": 8,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ogle"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "glutensiz",
+        "ogrenci_dostu",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 310,
+      "proteinG": 19,
+      "carbG": 11,
+      "fatG": 21,
+      "ingredients": [
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Çırpılmadan kırılacak",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Kabuğu soyulmuş, küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "İnce halka doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 40.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Biberleri Soteleyin",
+          "instruction": "Geniş tavada 1 yemek kaşığı tereyağını eritin. İnce doğranmış yeşil biberleri ekleyip orta ateşte 3 dakika hafifçe yumuşayana dek soteleyin.",
+          "timerSeconds": 180,
+          "heatBadge": "Orta Ateş (Tek Tava)",
+          "chefTip": "Biberleri yakmadan hafifçe parlatmak menemenin aromasını ikiye katlar.",
+          "imageUrl": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Domatesleri Pişirin",
+          "instruction": "Küp doğranmış domatesleri ve tuzu ekleyin. Tavayı kapağı kapalı şekilde 5 dakika suyunu hafifçe çekip sos kıvamı alana kadar pişirin.",
+          "timerSeconds": 300,
+          "heatBadge": "Orta-Kısık Ateş",
+          "chefTip": "Domateslerin ekşiliğini kırmak için bir tutam tuz hemen eklenmelidir."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Yumurta & Kaşar Buluşması",
+          "instruction": "Yumurtaları kırıp beyazları pişmeye başlayınca nazikçe karıştırın. Rendelenmiş kaşar peynirini ve pul biberi serpip 1 dakika sonra ocaktan alın.",
+          "timerSeconds": 60,
+          "heatBadge": "Kısık Ateş",
+          "chefTip": "Yumurtaları fazla karıştırmadan sulu kıvamda ocaktan almak sırrıdır."
+        }
+      ]
+    },
+    "firinda_domatesli_tavuk": {
+      "title": "Fırında Domatesli & Fesleğenli Kaşarlı Tavuk Göğsü",
+      "subtitle": "Tek borcamda pişen, az bulaşıklı ve sulu kalan Akdeniz usulü tavuk.",
+      "imageUrl": "https://i.ytimg.com/vi/8OYUEJcU7IA/hqdefault.jpg",
+      "videoId": "8OYUEJcU7IA",
+      "videoDuration": "01:32",
+      "rating": 4.9,
+      "ratingCount": "1.2k",
+      "prepMinutes": 8,
+      "cookMinutes": 17,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Borcam",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 420,
+      "proteinG": 46,
+      "carbG": 9,
+      "fatG": 21,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 400.0,
+          "unit": "g",
+          "prepNote": "İnce fileto",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Halka dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 80.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "Ezilmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "kekik",
+          "name": "Kekik",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "karabiber",
+          "name": "Karabiber",
+          "amount": 0.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "taze_feslegen",
+          "name": "Taze Fesleğen",
+          "amount": 1.0,
+          "unit": "avuç",
+          "prepNote": "",
+          "roleTag": "Aroma",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavukları Marine Edin",
+          "instruction": "Tavuk göğüslerini zeytinyağı, ezilmiş sarımsak, kekik, tuz ve karabiberle harmanlayıp borcama dizin.",
+          "timerSeconds": 180,
+          "heatBadge": "Fırın 200°C Ön Isıtma",
+          "chefTip": "Tavukların üzerine bıçakla hafif çizikler atarsanız sos içine işler."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Domates & Fesleğen Katmanı",
+          "instruction": "Her tavuğun üzerine dilimlenmiş domatesleri ve taze fesleğen (veya kuru kekik+nane ikamesini) yerleştirin. 200 derece fırında 12 dakika pişirin.",
+          "timerSeconds": 720,
+          "heatBadge": "200°C Fanlı Fırın",
+          "chefTip": "Borcamı orta rafa koymak tavuğun kurumadan pişmesini sağlar."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Kaşarı Eritin",
+          "instruction": "Fırından alıp rendelenmiş kaşar peynirini tavukların üzerine serpin. Peynir altın rengini alana dek 5 dakika daha fırınlayın ve sıcak servis edin.",
+          "timerSeconds": 300,
+          "heatBadge": "200°C Üst Izgara",
+          "chefTip": "Fırından çıkınca 2 dakika dinlendirirseniz suyunu içinde tutar."
+        }
+      ]
+    },
+    "kremali_mantarli_penne": {
+      "title": "Kremalı Mantarlı Tavuklu Penne",
+      "subtitle": "Makarnayı ayrı haşlamadan tek tavada ipeksi soslu şef makarnası.",
+      "imageUrl": "https://i.ytimg.com/vi/HR8tib5kKG0/hqdefault.jpg",
+      "videoId": "HR8tib5kKG0",
+      "videoDuration": "02:41",
+      "rating": 4.9,
+      "ratingCount": "1.4k",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Geniş Tava",
+      "dietTags": [
+        "bol_protein"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein",
+        "tek_tava",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 480,
+      "proteinG": 38,
+      "carbG": 45,
+      "fatG": 16,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "Jülyen doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "makarna",
+          "name": "Penne Rigate",
+          "amount": 250.0,
+          "unit": "g",
+          "prepNote": "Durum buğdayı",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "mantar",
+          "name": "Kültür Mantarı",
+          "amount": 200.0,
+          "unit": "g",
+          "prepNote": "İnce dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "Ezilmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar / Parmesan",
+          "amount": 50.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sivi_krema",
+          "name": "Sıvı Krema",
+          "amount": 200.0,
+          "unit": "ml",
+          "prepNote": "",
+          "roleTag": "Temel Sos",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Makarnayı Haşlayın",
+          "instruction": "Geniş bir tencereye bol su koyup kaynatın. 1 tatlı kaşığı tuz ekleyip makarnayı ilave edin. 9–10 dakika dişe gelecek şekilde (al dente) haşlayın ve yarım bardak makarna suyunu saklayarak süzün.",
+          "timerSeconds": 600,
+          "heatBadge": "Yüksek Ateş",
+          "chefTip": "Nişastalı makarna suyu sosun makarnaya tutunmasını sağlar."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Tavukları Mühürleyin & Soteleyin",
+          "instruction": "Geniş tavada 2 yemek kaşığı zeytinyağını kızdırın. Jülyen tavukları ekleyip suyunu çekene kadar yüksek ateşte 6–7 dakika soteleyin. Tavukların kenarları altın sarısı olmalı.",
+          "timerSeconds": 420,
+          "heatBadge": "Yüksek Ateş (Wok / Döküm Tava)",
+          "chefTip": "Tavayı aşırı doldurmayın, tavuklar sulanmadan eşit kızarsın ve lezzeti içinde kalsın.",
+          "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Mantar, Sos & Buluşma",
+          "instruction": "Dilimlenmiş mantarları ve ezilmiş sarımsağı tavaya ekleyip 3–4 dakika daha çevirin. Hazırladığınız kremayı (veya süt-tereyağı ikamesini) dökün, kısık ateşte hafif koyulaşınca makarnaları ve rendelenmiş peyniri ekleyip harmanlayın.",
+          "timerSeconds": 240,
+          "heatBadge": "Kısık Ateş",
+          "chefTip": "Sos koyulaşırsa ayırdığınız makarna suyundan 2 yemek kaşığı ekleyin."
+        }
+      ]
+    },
+    "airfryer_kabak_mucver": {
+      "title": "Sebzeli Pratik Airfryer Mücver",
+      "subtitle": "Yağ çekmeden nar gibi kızaran, hafif ve çıtır fırın/airfryer mücveri.",
+      "imageUrl": "https://i.ytimg.com/vi/szNKdVpBXkM/hqdefault.jpg",
+      "videoId": "szNKdVpBXkM",
+      "videoDuration": "03:15",
+      "rating": 4.7,
+      "ratingCount": "512",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "airfryer",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Airfryer",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "airfryer",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 280,
+      "proteinG": 14,
+      "carbG": 22,
+      "fatG": 15,
+      "ingredients": [
+        {
+          "ingredientKey": "kabak",
+          "name": "Kabak",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Rendelenip suyu sıkılmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "beyaz_peynir",
+          "name": "Beyaz Peynir",
+          "amount": 80.0,
+          "unit": "g",
+          "prepNote": "Ufalanmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "dereotu",
+          "name": "Dereotu",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "Yeşillik",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "suzme_yogurt",
+          "name": "Süzme Yoğurt",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "Servis",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Kabakların Suyunu Sıkın",
+          "instruction": "Rendelenmiş kabakların suyunu avuç içinde veya temiz bezle iyice sıkın. Yumurta, beyaz peynir, un ve yeşillikleri ekleyip karıştırın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık",
+          "chefTip": "Kabakların suyunu iyi sıkmak mücverin dışı çıtır içi pamuk gibi olmasını sağlar."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Airfryer Pişirme",
+          "instruction": "Yağlı kağıt serili airfryer haznesine kaşıkla mücver harcından koyun, üzerine hafifçe zeytinyağı sürün. 190 derecede 10 dakika kızarana kadar pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "190°C Airfryer",
+          "chefTip": "5. dakikada çevirirseniz her iki yüzü de eşit kızarır."
+        }
+      ]
+    },
+    "mercimek_corbasi": {
+      "title": "Lokanta Usulü Süzme Kırmızı Mercimek Çorbası",
+      "subtitle": "Ekonomik, besleyici ve tek tencerede 20 dakikada hazırlanan klasik.",
+      "imageUrl": "https://i.ytimg.com/vi/kloOezbAikQ/hqdefault.jpg",
+      "videoId": "kloOezbAikQ",
+      "videoDuration": "02:01",
+      "rating": 4.9,
+      "ratingCount": "3.4k",
+      "prepMinutes": 5,
+      "cookMinutes": 18,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "duduklu",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere / Düdüklü",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu",
+        "vegan"
+      ],
+      "caloriesPerServing": 240,
+      "proteinG": 14,
+      "carbG": 36,
+      "fatG": 5,
+      "ingredients": [
+        {
+          "ingredientKey": "kirmizi_mercimek",
+          "name": "Kırmızı Mercimek",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "Bol suda yıkanmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "İri doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 0.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 6.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "limon",
+          "name": "Limon",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "Servis",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Soğan & Salçayı Kavurun",
+          "instruction": "Tencerede zeytinyağını ısıtıp doğranmış soğanları 3 dakika kavurun. Yarım yemek kaşığı salçayı ekleyip kokusu çıkana kadar çevirin.",
+          "timerSeconds": 180,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Mercimekleri Haşlayın",
+          "instruction": "Yıkanmış kırmızı mercimekleri ve 6 su bardağı sıcak suyu ekleyin. Orta-kısık ateşte 15 dakika mercimekler iyice yumuşayana dek kaynatın.",
+          "timerSeconds": 900,
+          "heatBadge": "Orta-Kısık Ateş",
+          "chefTip": "Üzerinde biriken beyaz köpükleri kaşıkla alırsanız çorba daha berrak olur."
+        },
+        {
+          "stepNumber": 3,
+          "title": "Blenderdan Geçirin",
+          "instruction": "Tuz ve pul biber ekleyip el blenderı ile pürüzsüz kıvam alana kadar çekin. Limon veya birkaç damla sirke ile sıcak servis edin.",
+          "timerSeconds": 60,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "yulafli_muzlu_kase": {
+      "title": "Proteinli Muzlu & Tarçınlı Yulaf Kasesi",
+      "subtitle": "Sadece 7 dakikada hazırlanan tok tutan, bütçe dostu fit kahvaltı.",
+      "imageUrl": "https://i.ytimg.com/vi/Gkpfz58tHeA/hqdefault.jpg",
+      "videoId": "Gkpfz58tHeA",
+      "videoDuration": "02:17",
+      "rating": 4.8,
+      "ratingCount": "920",
+      "prepMinutes": 2,
+      "cookMinutes": 5,
+      "baseServings": 1,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun",
+        "tatli"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Sos Tenceresi",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu",
+        "bol_protein"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "bol_protein",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 340,
+      "proteinG": 16,
+      "carbG": 52,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "yulaf",
+          "name": "Yulaf Ezmesi",
+          "amount": 5.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "muz",
+          "name": "Muz",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "Yarısı ezilmiş, yarısı dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Yulafı Pişirin",
+          "instruction": "Küçük tencerede süt, yulaf ezmesi ve yarım ezilmiş muzu orta ateşte sürekli karıştırarak 4 dakika kıvam alana dek pişirin.",
+          "timerSeconds": 240,
+          "heatBadge": "Orta-Kısık Ateş",
+          "chefTip": "Muzu pişerken ezmek ilave şeker kullanmadan doğal tatlılık verir."
+        },
+        {
+          "stepNumber": 2,
+          "title": "Kaseyi Hazırlayın",
+          "instruction": "Kaseye alıp üzerine 2 yemek kaşığı yoğurt ve kalan dilimlenmiş muzları yerleştirerek servis edin.",
+          "timerSeconds": 60,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "sebzeli_bulgur_pilavi": {
+      "title": "Domatesli & Biberli Meyhane Bulgur Pilavı",
+      "subtitle": "Tam vegan, doyurucu ve yüksek lifli Anadolu mutfağı klasiği.",
+      "imageUrl": "https://i.ytimg.com/vi/yTPfm-wHS5E/hqdefault.jpg",
+      "videoId": "yTPfm-wHS5E",
+      "videoDuration": "02:45",
+      "rating": 4.8,
+      "ratingCount": "780",
+      "prepMinutes": 6,
+      "cookMinutes": 14,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "quickTags": [
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu",
+        "vegan"
+      ],
+      "caloriesPerServing": 295,
+      "proteinG": 9,
+      "carbG": 51,
+      "fatG": 6,
+      "ingredients": [
+        {
+          "ingredientKey": "bulgur",
+          "name": "Pilavlık Bulgur",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "Yemeklik doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 3.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Karabiber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Sebzeleri Kavurun",
+          "instruction": "Zeytinyağında doğranmış soğan ve yeşil biberleri 4 dakika soteleyin. Salçayı ve küp domatesleri ekleyip 2 dakika daha çevirin.",
+          "timerSeconds": 360,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Bulguru Demleyin",
+          "instruction": "Bulguru ekleyip 1 dakika kavurun, sıcak su ve baharatları ilave edin. Kısık ateşte kapağı kapalı şekilde 12 dakika suyunu çekene kadar pişirip 5 dakika demlendirin.",
+          "timerSeconds": 720,
+          "heatBadge": "Kısık Ateş",
+          "chefTip": "Demlenme sırasında tencere kapağının altına kağıt havlu koyarsanız tane tane olur."
+        }
+      ]
+    },
+    "izgara_tavuk_salata": {
+      "title": "10 Dakikada Tavada Kekikli Tavuk & Yoğurt Sos",
+      "subtitle": "Spor sonrası hızlı protein deposu, düşük karbonhidratlı tek tava tabak.",
+      "imageUrl": "https://i.ytimg.com/vi/anMbpVPIkdE/hqdefault.jpg",
+      "videoId": "anMbpVPIkdE",
+      "videoDuration": "01:48",
+      "rating": 4.8,
+      "ratingCount": "640",
+      "prepMinutes": 3,
+      "cookMinutes": 9,
+      "baseServings": 1,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "bol_protein",
+        "tek_tava",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 365,
+      "proteinG": 44,
+      "carbG": 8,
+      "fatG": 17,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 200.0,
+          "unit": "g",
+          "prepNote": "Küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 1.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kekik",
+          "name": "Kekik & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 1.0,
+          "unit": "tutam",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavukları Soteleyin",
+          "instruction": "Kızgın tavada zeytinyağı ile küp tavukları yüksek ateşte 7 dakika kızarana kadar soteleyin. Kekik, pul biber ve tuz ekleyin.",
+          "timerSeconds": 420,
+          "heatBadge": "Yüksek Ateş (Tek Tava)"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Sarımsaklı Yoğurtla Servis",
+          "instruction": "Yoğurdu ezilmiş sarımsakla çırpın, tabağa yayıp sıcak tavukları ve kıyılmış maydanozu üzerine alarak servis edin.",
+          "timerSeconds": 60,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "firinda_tavuk_guvec": {
+      "title": "Fırında Sebzeli Tavuk Güveç",
+      "subtitle": "Biber, mantar ve domatesle lokum gibi pişen ev usulü tavuk güveç.",
+      "imageUrl": "https://i.ytimg.com/vi/3RlgJmpdIWk/hqdefault.jpg",
+      "videoId": "3RlgJmpdIWk",
+      "videoDuration": "02:42",
+      "rating": 4.9,
+      "ratingCount": "1.8k",
+      "prepMinutes": 12,
+      "cookMinutes": 30,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Güveç",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 390,
+      "proteinG": 36,
+      "carbG": 14,
+      "fatG": 20,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 500.0,
+          "unit": "g",
+          "prepNote": "Kuşbaşı",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "mantar",
+          "name": "Kültür Mantarı",
+          "amount": 200.0,
+          "unit": "g",
+          "prepNote": "Dilimlenmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 100.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Kekik",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavuk ve Sebzeleri Soteleyin",
+          "instruction": "Zeytinyağında doğranmış soğan, biber ve kuşbaşı tavukları yüksek ateşte 7 dakika soteleyin.",
+          "timerSeconds": 420,
+          "heatBadge": "Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Mantar ve Domatesi Ekleyin",
+          "instruction": "Dilimlenmiş mantar, domates, tuz ve kekiği ekleyip 5 dakika daha pişirin ve güveç kaplarına paylaştırın.",
+          "timerSeconds": 300,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Kaşarlı Fırınlama",
+          "instruction": "Üzerine rendelenmiş kaşar serpip 200 derece fırında peynir kızarana kadar 15 dakika pişirin.",
+          "timerSeconds": 900,
+          "heatBadge": "200°C Fırın"
+        }
+      ]
+    },
+    "besamelli_patatesli_tavuk": {
+      "title": "Beşamel Soslu Patatesli Tavuk",
+      "subtitle": "Altı yumuşacık patates, üstü kaşarlı beşamel soslu fırın klasiği.",
+      "imageUrl": "https://i.ytimg.com/vi/um0hbrBujMA/hqdefault.jpg",
+      "videoId": "um0hbrBujMA",
+      "videoDuration": "04:32",
+      "rating": 4.9,
+      "ratingCount": "2.3k",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Borcam",
+      "dietTags": [
+        "bol_protein"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 510,
+      "proteinG": 34,
+      "carbG": 38,
+      "fatG": 24,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 500.0,
+          "unit": "g",
+          "prepNote": "Küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Küp doğranmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 100.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Karabiber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Patates ve Tavukları Hazırlayın",
+          "instruction": "Küp doğranmış patatesleri az yağda hafifçe kızartıp borcama yayın. Tavukları ayrı tavada soteleyip üzerine ekleyin.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Beşamel Sosu Pişirin",
+          "instruction": "Tereyağında 2 yemek kaşığı unu kokusu çıkana kadar kavurun, sütü yavaşça ekleyip koyulaşana dek çırparak pişirin.",
+          "timerSeconds": 300,
+          "heatBadge": "Kısık Ateş"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Fırında Kızartın",
+          "instruction": "Beşamel sosu tavukların üzerine dökün, kaşar serpip 190 derece fırında 20 dakika nar gibi kızarana dek pişirin.",
+          "timerSeconds": 1200,
+          "heatBadge": "190°C Fırın"
+        }
+      ]
+    },
+    "patatesli_kabak_mucver": {
+      "title": "Patatesli Çıtır Kabak Mücver",
+      "subtitle": "Rendelenmiş patatesle ekstra çıtır kıvam alan pratik tava mücveri.",
+      "imageUrl": "https://i.ytimg.com/vi/8-LXIv4EUJ0/hqdefault.jpg",
+      "videoId": "8-LXIv4EUJ0",
+      "videoDuration": "03:21",
+      "rating": 4.8,
+      "ratingCount": "980",
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten"
+      ],
+      "quickTags": [
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 295,
+      "proteinG": 11,
+      "carbG": 34,
+      "fatG": 13,
+      "ingredients": [
+        {
+          "ingredientKey": "kabak",
+          "name": "Kabak",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Rendelenmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Rendelenmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Karabiber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Sebzelerin Suyunu Sıkın",
+          "instruction": "Rendelenmiş kabak ve patatesin suyunu iyice sıkıp yumurta, un, maydanoz ve baharatlarla karıştırın.",
+          "timerSeconds": 300,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "İki Yüzünü Kızartın",
+          "instruction": "Az yağlanmış tavada kaşıkla şekil vererek her iki yüzünü 3-4 dakika altın sarısı olana dek pişirin.",
+          "timerSeconds": 480,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "sekersiz_yulafli_kurabiye": {
+      "title": "Şekersiz Muzlu Yulaflı Fit Kurabiye",
+      "subtitle": "Sadece 15 dakikada pişen, rafine şekersiz ve çayın yanına birebir atıştırmalık.",
+      "imageUrl": "https://i.ytimg.com/vi/V-LQ3n8umoA/hqdefault.jpg",
+      "videoId": "V-LQ3n8umoA",
+      "videoDuration": "01:20",
+      "rating": 4.8,
+      "ratingCount": "1.3k",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun",
+        "tatli"
+      ],
+      "equipment": [
+        "airfryer",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın / Airfryer",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "15_dk_alti",
+        "airfryer",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 165,
+      "proteinG": 5,
+      "carbG": 30,
+      "fatG": 3,
+      "ingredients": [
+        {
+          "ingredientKey": "muz",
+          "name": "Olgun Muz",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Çatalla ezilmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yulaf",
+          "name": "Yulaf Ezmesi",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "pekmez",
+          "name": "Üzüm Pekmezi",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kakao",
+          "name": "Kakao",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Kurabiye Harcını Yoğurun",
+          "instruction": "Ezilmiş muz, yulaf ezmesi, pekmez ve kakaoyu bir kapta homojen olana kadar karıştırın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Fırın / Airfryer Pişirme",
+          "instruction": "Yağlı kağıt üzerine yassı kurabiye şekli verip 180 derece fırında veya airfryerda 10 dakika pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "180°C Fırın"
+        }
+      ]
+    },
+    "kremasiz_soslu_tavuk_gogsu": {
+      "title": "Kremasız Özel Soslu Tavuk Göğsü",
+      "subtitle": "Krema kullanmadan yoğurt ve baharatla yumuşacık kalan tavada tavuk.",
+      "imageUrl": "https://i.ytimg.com/vi/z7RXnQy_Swg/hqdefault.jpg",
+      "videoId": "z7RXnQy_Swg",
+      "videoDuration": "03:52",
+      "rating": 4.9,
+      "ratingCount": "2.1k",
+      "prepMinutes": 8,
+      "cookMinutes": 14,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein",
+        "tek_tava",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 360,
+      "proteinG": 43,
+      "carbG": 7,
+      "fatG": 17,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 400.0,
+          "unit": "g",
+          "prepNote": "İnce dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "kekik",
+          "name": "Kekik & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Sosu Hazırlayın",
+          "instruction": "Yoğurt, salça, ezilmiş sarımsak, zeytinyağı ve baharatları çırpıp tavuk dilimlerini iyice bulayın.",
+          "timerSeconds": 240,
+          "heatBadge": "Marine"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Tavada Mühürleyin",
+          "instruction": "Kızgın tavada arkalı önlü toplam 12-14 dakika nar gibi kızarana kadar pişirin.",
+          "timerSeconds": 780,
+          "heatBadge": "Orta-Yüksek Ateş"
+        }
+      ]
+    },
+    "refika_tavuk_sote": {
+      "title": "Refika Usulü Sulu Kalan Tavuk Sote",
+      "subtitle": "Biber, domates ve sarımsakla tek tavada lokum kıvamında klasik tavuk sote.",
+      "imageUrl": "https://i.ytimg.com/vi/W4wcZxsMLdQ/hqdefault.jpg",
+      "videoId": "W4wcZxsMLdQ",
+      "videoDuration": "12:09",
+      "rating": 4.9,
+      "ratingCount": "3.1k",
+      "prepMinutes": 8,
+      "cookMinutes": 16,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "laktozsuz",
+        "dusuk_karb"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "bol_protein",
+        "tek_tava",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 330,
+      "proteinG": 38,
+      "carbG": 11,
+      "fatG": 14,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 500.0,
+          "unit": "g",
+          "prepNote": "Kuşbaşı",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kapya_biber",
+          "name": "Kapya Biber",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "kekik",
+          "name": "Kekik & Karabiber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavukları Yüksek Ateşte Mühürleyin",
+          "instruction": "Geniş tavayı iyice ısıtıp zeytinyağı ve tavukları ekleyin, suyunu salmadan 6 dakika kavurun.",
+          "timerSeconds": 360,
+          "heatBadge": "Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Sebzeleri Ekleyin",
+          "instruction": "Soğan, yeşil biber ve kapya biberi ekleyip 5 dakika soteleyin. Küp domates ve baharatlarla 5 dakika daha pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "arda_karniyarik": {
+      "title": "Arda Usulü Fırında Klasik Karnıyarık",
+      "subtitle": "Kıymalı domatesli harcıyla Türk mutfağının baş tacı fırın karnıyarık.",
+      "imageUrl": "https://i.ytimg.com/vi/axW02bzVyW8/hqdefault.jpg",
+      "videoId": "axW02bzVyW8",
+      "videoDuration": "03:58",
+      "rating": 4.9,
+      "ratingCount": "2.7k",
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Tava",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "laktozsuz",
+        "dusuk_karb"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 380,
+      "proteinG": 26,
+      "carbG": 16,
+      "fatG": 23,
+      "ingredients": [
+        {
+          "ingredientKey": "patlican",
+          "name": "Kemer Patlıcan",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "Alacalı soyulmuş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Patlıcanları Yumuşatın",
+          "instruction": "Alacalı soyulmuş patlıcanları zeytinyağı sürüp 200 derece fırında 20 dakika yumuşatın.",
+          "timerSeconds": 1200,
+          "heatBadge": "200°C Fırın"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Kıymalı Harcı Pişirin",
+          "instruction": "Soğan, sarımsak ve kıymayı kavurun; biber, küp domates ve salçayı ekleyip 8 dakika pişirin.",
+          "timerSeconds": 480,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Doldurup Fırınlayın",
+          "instruction": "Patlıcanların ortasını yarıp harçla doldurun, salçalı su gezdirip 190 derecede 15 dakika pişirin.",
+          "timerSeconds": 900,
+          "heatBadge": "190°C Fırın"
+        }
+      ]
+    },
+    "izmir_kofte": {
+      "title": "Salçalı Soslu Fırında İzmir Köfte",
+      "subtitle": "Elma dilim patates ve domates sosuyla fırında pişen efsane anne yemeği.",
+      "imageUrl": "https://i.ytimg.com/vi/W8f6E3ryHvQ/hqdefault.jpg",
+      "videoId": "W8f6E3ryHvQ",
+      "videoDuration": "04:15",
+      "rating": 4.9,
+      "ratingCount": "2.9k",
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Borcam",
+      "dietTags": [
+        "bol_protein",
+        "laktozsuz"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten"
+      ],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 460,
+      "proteinG": 29,
+      "carbG": 34,
+      "fatG": 22,
+      "ingredients": [
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 400.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "Elma dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "galeta_unu",
+          "name": "Galeta Unu",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "Bağlayıcı",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Köfte Harcını Yoğurun",
+          "instruction": "Kıyma, rendelenmiş soğan, yumurta, galeta unu (veya yulaf ikamesi) ve baharatları yoğurup parmak köfteler yapın.",
+          "timerSeconds": 360,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Tepsiye Dizin ve Fırınlayın",
+          "instruction": "Elma dilim patates, köfte, biber ve domatesleri dizin. Salçalı sıcak su döküp 200 derecede 35 dakika pişirin.",
+          "timerSeconds": 2100,
+          "heatBadge": "200°C Fırın"
+        }
+      ]
+    },
+    "etsiz_kuru_fasulye": {
+      "title": "Lokanta Usulü Zeytinyağlı Kuru Fasulye",
+      "subtitle": "Bütçe dostu, yüksek bitkisel proteinli ve tam kıvamında klasik kuru fasulye.",
+      "imageUrl": "https://i.ytimg.com/vi/K9pgqK6RjGs/hqdefault.jpg",
+      "videoId": "K9pgqK6RjGs",
+      "videoDuration": "01:56",
+      "rating": 4.9,
+      "ratingCount": "2.4k",
+      "prepMinutes": 10,
+      "cookMinutes": 35,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "duduklu",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Düdüklü Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu",
+        "vegan"
+      ],
+      "caloriesPerServing": 310,
+      "proteinG": 16,
+      "carbG": 46,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "kuru_fasulye",
+          "name": "Kuru Fasulye",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "Islatılmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 5.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Soğan ve Salçayı Kavurun",
+          "instruction": "Düdüklü tencerede zeytinyağı ile doğranmış soğanları 3 dakika kavurun, salçayı ekleyip kokusu çıkana kadar çevirin.",
+          "timerSeconds": 240,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Düdüklüde Pişirin",
+          "instruction": "Süzülmüş fasulyeleri ve 5 bardak sıcak suyu ekleyin, düdüklüde 25-30 dakika lokum kıvamına gelene dek pişirin.",
+          "timerSeconds": 1800,
+          "heatBadge": "Düdüklü Kısık Ateş"
+        }
+      ]
+    },
+    "etsiz_nohut_yemegi": {
+      "title": "Tam Kıvamında Etsiz Nohut Yemeği",
+      "subtitle": "Suyu özlü, taneleri dağılmayan ekonomik ve doyurucu nohut yemeği.",
+      "imageUrl": "https://i.ytimg.com/vi/d_4LNzKTbzE/hqdefault.jpg",
+      "videoId": "d_4LNzKTbzE",
+      "videoDuration": "03:06",
+      "rating": 4.8,
+      "ratingCount": "1.7k",
+      "prepMinutes": 8,
+      "cookMinutes": 25,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "duduklu",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere / Düdüklü",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu",
+        "vegan"
+      ],
+      "caloriesPerServing": 305,
+      "proteinG": 15,
+      "carbG": 44,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "nohut",
+          "name": "Haşlanmış Nohut",
+          "amount": 3.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 4.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Salçalı Taban",
+          "instruction": "Zeytinyağında yemeklik soğanı pembeleştirip salçayı 2 dakika kavurun.",
+          "timerSeconds": 240,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Nohutları Özleştirin",
+          "instruction": "Nohutları ve sıcak suyu ekleyip kısık ateşte 20 dakika suyu özleşene kadar pişirin.",
+          "timerSeconds": 1200,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "nohut_tava": {
+      "title": "12 Dakikada Baharatlı Çıtır Nohut Tava",
+      "subtitle": "Biber, domates ve baharatla tavada hazırlanan pratik vegan protein tabağı.",
+      "imageUrl": "https://i.ytimg.com/vi/Pp_Mc1i6IOo/hqdefault.jpg",
+      "videoId": "Pp_Mc1i6IOo",
+      "videoDuration": "02:23",
+      "rating": 4.8,
+      "ratingCount": "1.1k",
+      "prepMinutes": 4,
+      "cookMinutes": 10,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 290,
+      "proteinG": 14,
+      "carbG": 39,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "nohut",
+          "name": "Haşlanmış Nohut",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber & Kekik",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Nohutları Soteleyin",
+          "instruction": "Zeytinyağında doğranmış biber ve sarımsağı 3 dakika çevirin, haşlanmış nohutları ekleyip 4 dakika kızartın.",
+          "timerSeconds": 420,
+          "heatBadge": "Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Domates ve Baharat",
+          "instruction": "Küp domates ve baharatları ekleyip 3 dakika daha pişirip sıcak servis edin.",
+          "timerSeconds": 180,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "naneli_salcali_makarna": {
+      "title": "Naneli Salçalı Pratik Öğrenci Makarnası",
+      "subtitle": "12 dakikada pişen, evde her zaman bulunan 5 malzemeyle ekonomik klasik.",
+      "imageUrl": "https://i.ytimg.com/vi/ZAQrBegETVU/hqdefault.jpg",
+      "videoId": "ZAQrBegETVU",
+      "videoDuration": "02:18",
+      "rating": 4.8,
+      "ratingCount": "2.5k",
+      "prepMinutes": 3,
+      "cookMinutes": 11,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu",
+        "vegan"
+      ],
+      "caloriesPerServing": 380,
+      "proteinG": 12,
+      "carbG": 66,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "makarna",
+          "name": "Makarna",
+          "amount": 250.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "nane",
+          "name": "Kuru Nane",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 1.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Makarnayı Haşlayın",
+          "instruction": "Tuzlu suda makarnayı 9 dakika haşlayıp yarım çay bardağı suyunu ayırarak süzün.",
+          "timerSeconds": 540,
+          "heatBadge": "Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Naneli Salça Sosu",
+          "instruction": "Zeytinyağında sarımsak, salça ve naneyi 2 dakika kavurun; makarna suyuyla açıp makarnayı harmanlayın.",
+          "timerSeconds": 180,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "yayla_corbasi_yemekcom": {
+      "title": "Naneli Terbiyeli Yayla Çorbası",
+      "subtitle": "Kesilmeden pürüzsüz pişen, tereyağlı nane soslu klasik yoğurt çorbası.",
+      "imageUrl": "https://i.ytimg.com/vi/FXBkGqMmchA/hqdefault.jpg",
+      "videoId": "FXBkGqMmchA",
+      "videoDuration": "01:55",
+      "rating": 4.9,
+      "ratingCount": "2.6k",
+      "prepMinutes": 5,
+      "cookMinutes": 18,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "laktoz",
+        "yumurta",
+        "gluten"
+      ],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 195,
+      "proteinG": 8,
+      "carbG": 24,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "pirinc",
+          "name": "Pirinç",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta Sarısı",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "nane",
+          "name": "Kuru Nane",
+          "amount": 1.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Su",
+          "amount": 6.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Pirinçleri Haşlayın",
+          "instruction": "6 su bardağı suda pirinçleri 12 dakika yumuşayana kadar kaynatın.",
+          "timerSeconds": 720,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Terbiyeyi Alıştırın",
+          "instruction": "Yoğurt, un ve yumurta sarısını çırpın; sıcak çorba suyundan 1 kepçe ekleyip ılıtarak tencereye dökün ve 5 dk kaynatın.",
+          "timerSeconds": 300,
+          "heatBadge": "Kısık Ateş"
+        },
+        {
+          "stepNumber": 3,
+          "title": "Tereyağlı Nane Sosu",
+          "instruction": "Eritilmiş tereyağında kuru naneyi yakmadan çevirip çorbanın üzerine gezdirin.",
+          "timerSeconds": 60,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "patates_oturtma": {
+      "title": "Kıymalı Ev Usulü Patates Oturtma",
+      "subtitle": "Halka patates dilimleri ve baharatlı kıymalı sosun enfes tencere uyumu.",
+      "imageUrl": "https://i.ytimg.com/vi/xheI5632v_A/hqdefault.jpg",
+      "videoId": "xheI5632v_A",
+      "videoDuration": "03:44",
+      "rating": 4.9,
+      "ratingCount": "1.9k",
+      "prepMinutes": 12,
+      "cookMinutes": 25,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz"
+      ],
+      "equipmentLabel": "Yayvan Tencere",
+      "dietTags": [
+        "bol_protein",
+        "glutensiz",
+        "laktozsuz"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "bol_protein",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 420,
+      "proteinG": 24,
+      "carbG": 36,
+      "fatG": 19,
+      "ingredients": [
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "Halka dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yesil_biber",
+          "name": "Yeşil Biber",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Kıymalı Harcı Kavurun",
+          "instruction": "Soğan, biber ve kıymayı 7 dakika kavurun; salça ve küp domatesi ekleyip 3 dakika pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Patateslerle Pişirin",
+          "instruction": "Halka patatesleri yayvan tencereye dizip kıymalı harcı üzerine yayın, 1.5 bardak sıcak su ekleyip 20 dakika pişirin.",
+          "timerSeconds": 1200,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "pirincli_ispanak_yemegi": {
+      "title": "Zeytinyağlı Pirinçli Ispanak Yemeği",
+      "subtitle": "Demir deposu, hafif ve tek tencerede 20 dakikada hazır sebze yemeği.",
+      "imageUrl": "https://i.ytimg.com/vi/OHIiqbvQVjg/hqdefault.jpg",
+      "videoId": "OHIiqbvQVjg",
+      "videoDuration": "03:32",
+      "rating": 4.8,
+      "ratingCount": "1.5k",
+      "prepMinutes": 8,
+      "cookMinutes": 15,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 215,
+      "proteinG": 8,
+      "carbG": 28,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "ispanak",
+          "name": "Ispanak",
+          "amount": 500.0,
+          "unit": "g",
+          "prepNote": "İyi yıkanmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "pirinc",
+          "name": "Pirinç",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Soğan ve Salça",
+          "instruction": "Zeytinyağında soğanı kavurup salçayı ekleyin, doğranmış ıspanakları ilave edip sönene kadar 3 dakika çevirin.",
+          "timerSeconds": 240,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Pirinçle Pişirin",
+          "instruction": "Yıkanmış pirinci, tuzu ve 1 bardak sıcak suyu ekleyip kısık ateşte 12 dakika pişirin.",
+          "timerSeconds": 720,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "yogurtlu_ispanak": {
+      "title": "Sarımsaklı Yoğurtlu Ispanak Kavurma",
+      "subtitle": "12 dakikada hazır, düşük karbonhidratlı ve hafif meze / akşam yemeği.",
+      "imageUrl": "https://i.ytimg.com/vi/SfmggLycw0Q/hqdefault.jpg",
+      "videoId": "SfmggLycw0Q",
+      "videoDuration": "03:23",
+      "rating": 4.8,
+      "ratingCount": "1.1k",
+      "prepMinutes": 5,
+      "cookMinutes": 9,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "glutensiz",
+        "dusuk_karb",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 210,
+      "proteinG": 12,
+      "carbG": 11,
+      "fatG": 13,
+      "ingredients": [
+        {
+          "ingredientKey": "ispanak",
+          "name": "Ispanak",
+          "amount": 400.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Ispanağı Kavurun",
+          "instruction": "Zeytinyağında doğranmış soğan ve ıspanağı yüksek ateşte 7 dakika soteleyip soğumaya alın.",
+          "timerSeconds": 420,
+          "heatBadge": "Orta-Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Sarımsaklı Yoğurtla Buluşturun",
+          "instruction": "Sarımsaklı yoğurdu üzerine yayıp zeytinyağında kızdırılmış pul biber gezdirin.",
+          "timerSeconds": 120,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "tel_sehriyeli_pirinc_pilavi": {
+      "title": "Tane Tane Tel Şehriyeli Pirinç Pilavı",
+      "subtitle": "Ölçüsü asla şaşmayan, tereyağı kokulu klasik Türk pirinç pilavı.",
+      "imageUrl": "https://i.ytimg.com/vi/Pg2unUzWNrQ/hqdefault.jpg",
+      "videoId": "Pg2unUzWNrQ",
+      "videoDuration": "02:00",
+      "rating": 4.9,
+      "ratingCount": "3.6k",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 285,
+      "proteinG": 6,
+      "carbG": 49,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "pirinc",
+          "name": "Baldo Pirinç",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sehriye",
+          "name": "Tel Şehriye",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 2.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Şehriye ve Pirinci Kavurun",
+          "instruction": "Yağda şehriyeyi altın rengi olana kadar kavurun, süzülmüş pirinci ekleyip 3 dakika şeffaflaşana dek çevirin.",
+          "timerSeconds": 240,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Kısık Ateşte Demleyin",
+          "instruction": "Sıcak su ve tuzu ekleyip kapağı kapalı kısık ateşte 12 dakika pişirin, 10 dakika demlendirip servis edin.",
+          "timerSeconds": 720,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "iki_peynirli_omlet": {
+      "title": "5 Dakikada İki Peynirli Kabaran Omlet",
+      "subtitle": "Kaşar ve beyaz peynirle puf puf kabaran bol proteinli hızlı kahvaltı.",
+      "imageUrl": "https://i.ytimg.com/vi/ThK5gpT5Un0/hqdefault.jpg",
+      "videoId": "ThK5gpT5Un0",
+      "videoDuration": "01:23",
+      "rating": 4.9,
+      "ratingCount": "1.6k",
+      "prepMinutes": 3,
+      "cookMinutes": 5,
+      "baseServings": 1,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "bol_protein",
+        "glutensiz",
+        "dusuk_karb",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "bol_protein",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 335,
+      "proteinG": 24,
+      "carbG": 3,
+      "fatG": 25,
+      "ingredients": [
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "beyaz_peynir",
+          "name": "Beyaz Peynir",
+          "amount": 40.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 30.0,
+          "unit": "g",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "tk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 1.0,
+          "unit": "tutam",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Karabiber",
+          "amount": 0.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Yumurtaları Çırpın",
+          "instruction": "Yumurtaları tuz, karabiber ve kıyılmış maydanozla köpürene kadar çırpın.",
+          "timerSeconds": 60,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Peynirle Pişirin",
+          "instruction": "Tereyağlı tavaya döküp altı tutunca peynirleri ekleyin, katlayıp 2 dakika daha pişirin.",
+          "timerSeconds": 240,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "altin_pankek": {
+      "title": "Puf Puf Altın Kahvaltılık Pankek",
+      "subtitle": "Sünger gibi yumuşacık, 15 dakikada kahvaltı sofrasına hazır klasik pankek.",
+      "imageUrl": "https://i.ytimg.com/vi/O2xWJcobcSY/hqdefault.jpg",
+      "videoId": "O2xWJcobcSY",
+      "videoDuration": "03:20",
+      "rating": 4.9,
+      "ratingCount": "4.1k",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "tatli"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 315,
+      "proteinG": 10,
+      "carbG": 50,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "seker",
+          "name": "Toz Şeker",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "bal",
+          "name": "Bal (Servis)",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Pankek Hamurunu Çırpın",
+          "instruction": "Yumurta ve şekeri çırpıp süt, yağ ve unu ekleyerek pürüzsüz akışkan bir hamur hazırlayın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Göz Göz Olunca Çevirin",
+          "instruction": "Yapışmaz tavada orta-kısık ateşte üzeri göz göz kabarınca çevirip 1 dakika daha pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta-Kısık Ateş"
+        }
+      ]
+    },
+    "firinda_baharatli_patates": {
+      "title": "Fırında & Airfryer Baharatlı Patates",
+      "subtitle": "Az yağla dışı çıtır içi yumuşacık kekikli elma dilim patates.",
+      "imageUrl": "https://i.ytimg.com/vi/xqWRqYIgS30/hqdefault.jpg",
+      "videoId": "xqWRqYIgS30",
+      "videoDuration": "00:53",
+      "rating": 4.9,
+      "ratingCount": "2.8k",
+      "prepMinutes": 6,
+      "cookMinutes": 20,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "airfryer",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Airfryer / Fırın",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "airfryer",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 245,
+      "proteinG": 5,
+      "carbG": 41,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "Elma dilim",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "kekik",
+          "name": "Kekik",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber & Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 1.0,
+          "unit": "diş",
+          "prepNote": "Ezilmiş",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Baharatla Harmanlayın",
+          "instruction": "Elma dilim doğranmış patatesleri zeytinyağı, sarımsak, kekik, pul biber ve tuzla iyice karıştırın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Çıtırlaştırın",
+          "instruction": "200 derece fırında 22 dakika veya airfryerda 190 derecede 16 dakika altın rengi olana dek pişirin.",
+          "timerSeconds": 960,
+          "heatBadge": "190°C Airfryer"
+        }
+      ]
+    },
+    "bol_soslu_islak_kek": {
+      "title": "Sufle Tadında Bol Soslu Kakaolu Islak Kek",
+      "subtitle": "Çay saatlerinin yıldızı, çikolata sosunu sünger gibi çeken tam ölçülü kek.",
+      "imageUrl": "https://i.ytimg.com/vi/y3GQoKHTfd0/hqdefault.jpg",
+      "videoId": "y3GQoKHTfd0",
+      "videoDuration": "03:53",
+      "rating": 4.9,
+      "ratingCount": "5.4k",
+      "prepMinutes": 10,
+      "cookMinutes": 28,
+      "baseServings": 8,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ara_ogun",
+        "tatli"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Borcam",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 320,
+      "proteinG": 6,
+      "carbG": 46,
+      "fatG": 12,
+      "ingredients": [
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "seker",
+          "name": "Toz Şeker",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kakao",
+          "name": "Kakao",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Sıvı Yağ / Zeytinyağı",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Kek Hamurunu Hazırlayın",
+          "instruction": "Yumurta ve şekeri 3 dakika köpürene kadar çırpın; süt, yağ, kakao ve unu ekleyip yağlanmış borcama dökün.",
+          "timerSeconds": 240,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Fırınlayın ve Soslayın",
+          "instruction": "180 derece fırında 25-28 dakika pişirin. Fırından çıkınca dilimleyip kakaolu süt sosunu sıcak kekin üzerine dökün.",
+          "timerSeconds": 1680,
+          "heatBadge": "180°C Fırın"
+        }
+      ]
+    },
+    "peynirli_su_boregi": {
+      "title": "Su Böreği Tadında Peynirli Fırın Böreği",
+      "subtitle": "Yufkaları haşlamadan soda ve süt sosuyla kat kat kabaran peynirli börek.",
+      "imageUrl": "https://i.ytimg.com/vi/YuIlbK1yys8/hqdefault.jpg",
+      "videoId": "YuIlbK1yys8",
+      "videoDuration": "03:17",
+      "rating": 4.9,
+      "ratingCount": "3.2k",
+      "prepMinutes": 12,
+      "cookMinutes": 30,
+      "baseServings": 6,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun",
+        "ogle"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın Tepsisi",
+      "dietTags": [
+        "vejetaryen"
+      ],
+      "allergens": [
+        "gluten",
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [],
+      "caloriesPerServing": 345,
+      "proteinG": 14,
+      "carbG": 35,
+      "fatG": 16,
+      "ingredients": [
+        {
+          "ingredientKey": "yufka",
+          "name": "Yufka",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "beyaz_peynir",
+          "name": "Beyaz Peynir",
+          "amount": 250.0,
+          "unit": "g",
+          "prepNote": "Ufalanmış",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Sosu ve Katmanları Hazırlayın",
+          "instruction": "Süt, yumurta ve eritilmiş tereyağını çırpın. Yufkaları soslayarak tepsiye serin, ortasına peynir-maydanoz harcını yayın.",
+          "timerSeconds": 420,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Fırında Kızartın",
+          "instruction": "Kalan sosu üzerine döküp 190 derece fırında 30 dakika üzeri nar gibi kızarana dek pişirin.",
+          "timerSeconds": 1800,
+          "heatBadge": "190°C Fırın"
+        }
+      ]
+    },
+    "on_dakikada_tava_boregi": {
+      "title": "10 Dakikada Fırınsız Pratik Tava Böreği",
+      "subtitle": "Fırın açmadan tek tavada arkalı önlü çıtır çıtır pişen kahvaltılık börek.",
+      "imageUrl": "https://i.ytimg.com/vi/K3vQ4HOpXJQ/hqdefault.jpg",
+      "videoId": "K3vQ4HOpXJQ",
+      "videoDuration": "02:47",
+      "rating": 4.9,
+      "ratingCount": "2.9k",
+      "prepMinutes": 4,
+      "cookMinutes": 10,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten",
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 310,
+      "proteinG": 13,
+      "carbG": 32,
+      "fatG": 14,
+      "ingredients": [
+        {
+          "ingredientKey": "yufka",
+          "name": "Yufka",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "beyaz_peynir",
+          "name": "Beyaz Peynir",
+          "amount": 150.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 60.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavaya Döşeyin",
+          "instruction": "Yağlanmış tavaya yufkayı serip süt-yumurta sosu sürün, peynirleri yayıp kenarlarını kapatın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "İki Yüzünü Pişirin",
+          "instruction": "Kısık-orta ateşte kapağı kapalı her iki yüzünü 5 dakika altın rengi olana kadar pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta-Kısık Ateş"
+        }
+      ]
+    },
+    "arda_tavuk_suyuna_corba": {
+      "title": "Arda Usulü Şifalı Tavuk Suyuna Çorba",
+      "subtitle": "Limonlu terbiyesi ve tel şehriyesiyle bağışıklık dostu sıcacık çorba.",
+      "imageUrl": "https://i.ytimg.com/vi/qxjcCsZlP3w/hqdefault.jpg",
+      "videoId": "qxjcCsZlP3w",
+      "videoDuration": "03:32",
+      "rating": 4.9,
+      "ratingCount": "1.9k",
+      "prepMinutes": 8,
+      "cookMinutes": 25,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "bol_protein"
+      ],
+      "allergens": [
+        "gluten",
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 230,
+      "proteinG": 22,
+      "carbG": 18,
+      "fatG": 7,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "Haşlanıp didiklenmiş",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sehriye",
+          "name": "Tel Şehriye",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "havuc",
+          "name": "Havuç",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "limon",
+          "name": "Limon Suyu",
+          "amount": 0.5,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Tavuk Suyu / Su",
+          "amount": 6.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tavuğu Haşlayın ve Didikleyin",
+          "instruction": "Tavuk göğsünü 6 bardak suda 18 dakika haşlayıp suyunu süzün, etini ince didikleyin.",
+          "timerSeconds": 1080,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Şehriye ve Terbiyeyi Ekleyin",
+          "instruction": "Tavuk suyuna havuç, şehriye ve tavukları ekleyin. Yoğurt, un ve limon terbiyesini ılıtarak katıp 7 dakika kaynatın.",
+          "timerSeconds": 420,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "refika_kiymali_firin_makarna": {
+      "title": "Refika Usulü Kıymalı Fırın Makarna",
+      "subtitle": "Üstü çıtır kaşarlı, içi sulu bol kıymalı kalabalık sofra makarnası.",
+      "imageUrl": "https://i.ytimg.com/vi/sWlyfuVuXk8/hqdefault.jpg",
+      "videoId": "sWlyfuVuXk8",
+      "videoDuration": "08:44",
+      "rating": 4.9,
+      "ratingCount": "2.5k",
+      "prepMinutes": 12,
+      "cookMinutes": 25,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Borcam",
+      "dietTags": [
+        "bol_protein"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "bol_protein"
+      ],
+      "caloriesPerServing": 530,
+      "proteinG": 31,
+      "carbG": 54,
+      "fatG": 20,
+      "ingredients": [
+        {
+          "ingredientKey": "makarna",
+          "name": "Makarna",
+          "amount": 350.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 120.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Kıymalı Sosu Pişirin",
+          "instruction": "Soğan ve kıymayı kavurun, salça ve rendelenmiş domatesi ekleyip 8 dakika pişirin.",
+          "timerSeconds": 480,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Fırında Kızartın",
+          "instruction": "Haşlanmış makarna, süt ve kıymalı sosu borcamda karıştırın; kaşar serpip 200 derecede 18 dakika kızartın.",
+          "timerSeconds": 1080,
+          "heatBadge": "200°C Fırın"
+        }
+      ]
+    },
+    "domates_corbasi": {
+      "title": "Kaşarlı İpeksi Domates Çorbası",
+      "subtitle": "Sütlü pürüzsüz kıvamı ve üzerinde eriyen kaşarıyla 20 dakikada hazır.",
+      "imageUrl": "https://i.ytimg.com/vi/UHN4nC0vncs/hqdefault.jpg",
+      "videoId": "UHN4nC0vncs",
+      "videoDuration": "02:13",
+      "rating": 4.9,
+      "ratingCount": "2.7k",
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 185,
+      "proteinG": 7,
+      "carbG": 19,
+      "fatG": 9,
+      "ingredients": [
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 5.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kasar_peyniri",
+          "name": "Kaşar Peyniri",
+          "amount": 60.0,
+          "unit": "g",
+          "prepNote": "Servis için",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 4.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Un ve Domatesi Kavurun",
+          "instruction": "Tereyağında unu 2 dakika kavurup salça ve rendelenmiş domatesleri ekleyin, 5 dakika pişirin.",
+          "timerSeconds": 420,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Süt Ekleyip Çekin",
+          "instruction": "Sıcak suyu döküp 10 dakika kaynatın; blenderdan geçirip sütü ekleyin ve kaşar serperek servis edin.",
+          "timerSeconds": 600,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "refika_kisir": {
+      "title": "Refika Usulü Tane Tane Bol Yeşillikli Kısır",
+      "subtitle": "Hiç lapa olmadan 15 dakikada hazırlanan ferah, tam vegan Anadolu salatası.",
+      "imageUrl": "https://i.ytimg.com/vi/ULxWyup7Te8/hqdefault.jpg",
+      "videoId": "ULxWyup7Te8",
+      "videoDuration": "12:14",
+      "rating": 4.9,
+      "ratingCount": "2.8k",
+      "prepMinutes": 10,
+      "cookMinutes": 5,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırınsız Tek Kap",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "firinsiz",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 270,
+      "proteinG": 7,
+      "carbG": 42,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "bulgur",
+          "name": "İnce Kısırlık Bulgur",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "taze_sogan",
+          "name": "Taze Soğan",
+          "amount": 4.0,
+          "unit": "dal",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "limon",
+          "name": "Limon Suyu",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Kaynar Su",
+          "amount": 2.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Bulguru Demleyin",
+          "instruction": "İnce bulguru kaynar su ve tuzla ıslatıp kapağı kapalı 10 dakika şişmeye bırakın.",
+          "timerSeconds": 600,
+          "heatBadge": "Demleme"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Salça ve Yeşilliklerle Yoğurun",
+          "instruction": "Salça, zeytinyağı, limon suyu ve ince kıyılmış yeşilliklerle tane tane olana kadar karıştırın.",
+          "timerSeconds": 240,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "arda_domatesli_sehriye_corbasi": {
+      "title": "Arda Usulü Domatesli Şehriye Çorbası",
+      "subtitle": "15 dakikada pişen, naneli ve hafif akşam başlangıç çorbası.",
+      "imageUrl": "https://i.ytimg.com/vi/fKkBHlSa4W0/hqdefault.jpg",
+      "videoId": "fKkBHlSa4W0",
+      "videoDuration": "02:56",
+      "rating": 4.8,
+      "ratingCount": "1.3k",
+      "prepMinutes": 3,
+      "cookMinutes": 12,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "firinsiz",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 155,
+      "proteinG": 4,
+      "carbG": 24,
+      "fatG": 5,
+      "ingredients": [
+        {
+          "ingredientKey": "sehriye",
+          "name": "Arpa / Tel Şehriye",
+          "amount": 1.0,
+          "unit": "çay bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "nane",
+          "name": "Kuru Nane",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Sıcak Su",
+          "amount": 5.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Domates ve Salçayı Kavurun",
+          "instruction": "Zeytinyağında salça ve rendelenmiş domatesi 3 dakika kavurun, sıcak suyu ekleyin.",
+          "timerSeconds": 180,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Şehriyeleri Pişirin",
+          "instruction": "Kaynayan suya şehriye, tuz ve kuru naneyi ekleyip 10 dakika şehriyeler yumuşayana dek pişirin.",
+          "timerSeconds": 600,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "arda_fellah_kofte": {
+      "title": "Arda Usulü Sarımsaklı Domates Soslu Fellah Köftesi",
+      "subtitle": "Bulgur ve irmikle yapılan, sarımsaklı salça soslu enfes yöresel lezzet.",
+      "imageUrl": "https://i.ytimg.com/vi/e6WwTro_7xc/hqdefault.jpg",
+      "videoId": "e6WwTro_7xc",
+      "videoDuration": "04:27",
+      "rating": 4.9,
+      "ratingCount": "2.1k",
+      "prepMinutes": 20,
+      "cookMinutes": 15,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz"
+      ],
+      "equipmentLabel": "Tencere & Tava",
+      "dietTags": [
+        "vejetaryen",
+        "laktozsuz"
+      ],
+      "allergens": [
+        "gluten",
+        "yumurta"
+      ],
+      "quickTags": [
+        "firinsiz"
+      ],
+      "caloriesPerServing": 360,
+      "proteinG": 12,
+      "carbG": 58,
+      "fatG": 9,
+      "ingredients": [
+        {
+          "ingredientKey": "bulgur",
+          "name": "İnce Bulgur",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "irmik",
+          "name": "İrmik",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 3.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.5,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Köfteleri Yoğurup Şekillendirin",
+          "instruction": "Sıcak suyla şişirdiğiniz bulgur ve irmiği yumurta, un ve yarım kaşık salçayla yoğurup küçük düğme şekli verin.",
+          "timerSeconds": 600,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Haşlayıp Sosla Harmanlayın",
+          "instruction": "Kaynar suda 10 dakika haşlayıp süzün; zeytinyağında kavrulmuş sarımsaklı domates sosu ve maydanozla karıştırın.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "arda_brownie": {
+      "title": "Arda Usulü Tam Kıvamında Ev Yapımı Brownie",
+      "subtitle": "Üstü ince kabuklu, içi yoğun kakaolu ve nemli nefis tatlı klasiği.",
+      "imageUrl": "https://i.ytimg.com/vi/4iSS3iU6U1A/hqdefault.jpg",
+      "videoId": "4iSS3iU6U1A",
+      "videoDuration": "03:49",
+      "rating": 4.9,
+      "ratingCount": "3.0k",
+      "prepMinutes": 10,
+      "cookMinutes": 25,
+      "baseServings": 8,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ara_ogun",
+        "tatli"
+      ],
+      "equipment": [
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Fırın & Kare Kalıp",
+      "dietTags": [
+        "vejetaryen"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [],
+      "caloriesPerServing": 340,
+      "proteinG": 6,
+      "carbG": 42,
+      "fatG": 17,
+      "ingredients": [
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 120.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kakao",
+          "name": "Kakao",
+          "amount": 5.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "seker",
+          "name": "Toz Şeker",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Bir Çimdik Tuz",
+          "amount": 0.2,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Brownie Harcını Çırpın",
+          "instruction": "Eritilmiş tereyağına kakaoyu karıştırın. Ayrı kapta yumurta ve şekeri çırpıp kakaolu tereyağı ve unu spatulayla yedirin.",
+          "timerSeconds": 300,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Kıvamında Pişirin",
+          "instruction": "Yağlı kağıt serili kalıba döküp 175 derece fırında 22-25 dakika içi hafif nemli kalacak şekilde pişirin.",
+          "timerSeconds": 1440,
+          "heatBadge": "175°C Fırın"
+        }
+      ]
+    },
+    "tarhana_corbasi": {
+      "title": "Mis Gibi Sarımsaklı Ev Tarhanası Çorbası",
+      "subtitle": "12 dakikada pişen, şifalı, probiyotik ve geleneksel Türk başlangıç çorbası.",
+      "imageUrl": "https://i.ytimg.com/vi/nncdWyHP2F4/hqdefault.jpg",
+      "videoId": "nncdWyHP2F4",
+      "videoDuration": "00:51",
+      "rating": 4.9,
+      "ratingCount": "2.4k",
+      "prepMinutes": 3,
+      "cookMinutes": 12,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 165,
+      "proteinG": 6,
+      "carbG": 24,
+      "fatG": 5,
+      "ingredients": [
+        {
+          "ingredientKey": "tarhana",
+          "name": "Toz Tarhana",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "nane",
+          "name": "Kuru Nane",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Su",
+          "amount": 5.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Tarhanayı Açın",
+          "instruction": "Tereyağında salça, sarımsak ve naneyi 1 dakika kavurun. Soğuk suyla açtığınız tarhanayı ekleyip karıştırarak kaynatın.",
+          "timerSeconds": 600,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Kıvamını Alın",
+          "instruction": "Kaynadıktan sonra kısık ateşte 5 dakika daha pişirip sıcak servis edin.",
+          "timerSeconds": 300,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "biber_dolmasi": {
+      "title": "Zeytinyağlı Klasik Biber Dolması",
+      "subtitle": "Bol naneli, soğanlı pirinç harcıyla sıcak veya soğuk yenebilen ev klasiği.",
+      "imageUrl": "https://i.ytimg.com/vi/P1L-qcfslEI/hqdefault.jpg",
+      "videoId": "P1L-qcfslEI",
+      "videoDuration": "01:29",
+      "rating": 4.9,
+      "ratingCount": "2.6k",
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "baseServings": 4,
+      "difficulty": "medium",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "vegan"
+      ],
+      "caloriesPerServing": 275,
+      "proteinG": 6,
+      "carbG": 42,
+      "fatG": 9,
+      "ingredients": [
+        {
+          "ingredientKey": "dolmalik_biber",
+          "name": "Dolmalık Biber",
+          "amount": 8.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "pirinc",
+          "name": "Pirinç",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "nane",
+          "name": "Kuru Nane",
+          "amount": 1.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 4.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "İç Harcı Hazırlayın",
+          "instruction": "Zeytinyağında soğanı kavurup salça, yıkanmış pirinç, küp domates, nane ve maydanozu karıştırın.",
+          "timerSeconds": 360,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Biberleri Doldurup Pişirin",
+          "instruction": "Dolmalık biberleri doldurup domatesle kapatın; tencereye dizip yarısına kadar sıcak su ekleyerek 30 dakika kısık ateşte pişirin.",
+          "timerSeconds": 1800,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "yumurtali_ekmek": {
+      "title": "7 Dakikada Çıtır Yumurtalı Ekmek",
+      "subtitle": "Bayat ekmekleri değerlendiren, sütlü yumurtalı efsane hafta sonu kahvaltısı.",
+      "imageUrl": "https://i.ytimg.com/vi/N251yQ-f-fA/hqdefault.jpg",
+      "videoId": "N251yQ-f-fA",
+      "videoDuration": "01:17",
+      "rating": 4.9,
+      "ratingCount": "2.3k",
+      "prepMinutes": 2,
+      "cookMinutes": 6,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 295,
+      "proteinG": 13,
+      "carbG": 32,
+      "fatG": 12,
+      "ingredients": [
+        {
+          "ingredientKey": "ekmek",
+          "name": "Dilim Ekmek",
+          "amount": 4.0,
+          "unit": "dilim",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz & Pul Biber",
+          "amount": 0.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Yumurtalı Karışım",
+          "instruction": "Yumurta, süt ve tuzu geniş tabakta çırpın; ekmek dilimlerinin her iki yüzünü bulayın.",
+          "timerSeconds": 90,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Tavada Kızartın",
+          "instruction": "Az yağlı kızgın tavada arkalı önlü 2-3 dakika altın sarısı olana dek pişirin.",
+          "timerSeconds": 300,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "patatesli_yumurta": {
+      "title": "Tek Tavada Klasik Patatesli Yumurta",
+      "subtitle": "Doyurucu, ekonomik ve 15 dakikada kahvaltı masasına gelen vazgeçilmez.",
+      "imageUrl": "https://i.ytimg.com/vi/fQIsImjaxA4/hqdefault.jpg",
+      "videoId": "fQIsImjaxA4",
+      "videoDuration": "02:48",
+      "rating": 4.9,
+      "ratingCount": "2.5k",
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ogle"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "glutensiz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 345,
+      "proteinG": 15,
+      "carbG": 30,
+      "fatG": 18,
+      "ingredients": [
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "Küçük küp",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber & Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Patatesleri Kızartın",
+          "instruction": "Küçük küp doğranmış patatesleri yağda 8 dakika altın rengi olana dek kızartın.",
+          "timerSeconds": 480,
+          "heatBadge": "Orta-Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Yumurtaları Ekleyin",
+          "instruction": "Çırpılmış yumurtaları üzerine dökün, pul biber serpip 2 dakika pişirerek servis edin.",
+          "timerSeconds": 120,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "bolonez_kiymali_makarna": {
+      "title": "Orijinal İtalyan Bolonez Soslu Makarna",
+      "subtitle": "Havuç, soğan ve domatesle ağır ağır özleşen yüksek proteinli kıymalı makarna.",
+      "imageUrl": "https://i.ytimg.com/vi/aatnR5SHJ7k/hqdefault.jpg",
+      "videoId": "aatnR5SHJ7k",
+      "videoDuration": "01:39",
+      "rating": 4.9,
+      "ratingCount": "2.1k",
+      "prepMinutes": 8,
+      "cookMinutes": 20,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz"
+      ],
+      "equipmentLabel": "Tencere & Tava",
+      "dietTags": [
+        "bol_protein",
+        "laktozsuz"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "quickTags": [
+        "bol_protein",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 490,
+      "proteinG": 28,
+      "carbG": 56,
+      "fatG": 16,
+      "ingredients": [
+        {
+          "ingredientKey": "makarna",
+          "name": "Spagetti / Penne Makarna",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 300.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates",
+          "name": "Domates",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "havuc",
+          "name": "Havuç",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "İnce rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "domates_salcasi",
+          "name": "Domates Salçası",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Bolonez Sosu Pişirin",
+          "instruction": "Zeytinyağında soğan, rendelenmiş havuç ve sarımsağı 4 dakika soteleyin; kıymayı ekleyip kavurun, salça ve domatesle 12 dakika kaynatın.",
+          "timerSeconds": 960,
+          "heatBadge": "Orta-Kısık Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Makarnayla Buluşturun",
+          "instruction": "Haşlanmış makarnayı sıcak bolonez sosla karıştırıp servis edin.",
+          "timerSeconds": 120,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "havuc_tarator": {
+      "title": "10 Dakikada Sarımsaklı Havuç Tarator",
+      "subtitle": "Her ana yemeğin yanına yakışan, ferah ve hafif yoğurtlu havuç mezesi.",
+      "imageUrl": "https://i.ytimg.com/vi/KG3DURCBiWk/hqdefault.jpg",
+      "videoId": "KG3DURCBiWk",
+      "videoDuration": "02:12",
+      "rating": 4.9,
+      "ratingCount": "1.9k",
+      "prepMinutes": 4,
+      "cookMinutes": 7,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "glutensiz",
+        "dusuk_karb",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 145,
+      "proteinG": 5,
+      "carbG": 14,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "havuc",
+          "name": "Havuç",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yogurt",
+          "name": "Yoğurt",
+          "amount": 5.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz",
+          "amount": 0.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Havuçları Soteleyin",
+          "instruction": "Rendelenmiş havuçları zeytinyağında 6 dakika yumuşayana kadar soteleyip soğutun.",
+          "timerSeconds": 360,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Yoğurtla Karıştırın",
+          "instruction": "Soğuyan havuçları ezilmiş sarımsak, tuz ve yoğurtla karıştırıp servis tabağına alın.",
+          "timerSeconds": 90,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "irmik_helvasi": {
+      "title": "Tam Ölçülü Anne Eli İrmik Helvası",
+      "subtitle": "15 dakikada tek tencerede mis gibi kokan, sütlü ve tam kıvamında tatlı.",
+      "imageUrl": "https://i.ytimg.com/vi/1ymYTYZm50s/hqdefault.jpg",
+      "videoId": "1ymYTYZm50s",
+      "videoDuration": "01:03",
+      "rating": 4.9,
+      "ratingCount": "3.9k",
+      "prepMinutes": 3,
+      "cookMinutes": 12,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ara_ogun",
+        "tatli"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 365,
+      "proteinG": 7,
+      "carbG": 54,
+      "fatG": 13,
+      "ingredients": [
+        {
+          "ingredientKey": "irmik",
+          "name": "İrmik",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "tereyagi",
+          "name": "Tereyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Su",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "seker",
+          "name": "Toz Şeker",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "İrmiği Kavurun",
+          "instruction": "Tereyağında irmiği kısık-orta ateşte sürekli karıştırarak 8 dakika koyu altın rengi alana dek kavurun.",
+          "timerSeconds": 480,
+          "heatBadge": "Orta-Kısık Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Şerbeti Çektirin",
+          "instruction": "Şekerle karıştırdığınız süt ve suyu dikkatlice döküp kapağı kapalı 4 dakika demlendirerek servis edin.",
+          "timerSeconds": 240,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    },
+    "kahvaltilik_krep": {
+      "title": "12 Dakikada Tam Ölçülü Kahvaltılık Krep",
+      "subtitle": "Tavaya yapışmayan, hem peynirli hem ballı tüketilebilen incecik krep.",
+      "imageUrl": "https://i.ytimg.com/vi/Mo5s6_UQ2Lg/hqdefault.jpg",
+      "videoId": "Mo5s6_UQ2Lg",
+      "videoDuration": "01:35",
+      "rating": 4.9,
+      "ratingCount": "4.5k",
+      "prepMinutes": 4,
+      "cookMinutes": 10,
+      "baseServings": 3,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ara_ogun"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten",
+        "laktoz"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 265,
+      "proteinG": 10,
+      "carbG": 36,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 2.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sut",
+          "name": "Süt",
+          "amount": 1.0,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "su",
+          "name": "Su",
+          "amount": 0.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "un",
+          "name": "Un",
+          "amount": 1.5,
+          "unit": "su bardağı",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "tuz",
+          "name": "Tuz",
+          "amount": 0.5,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 1.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Akışkan Krep Hamuru",
+          "instruction": "Yumurta, süt, su, tuz ve unu topak kalmayana kadar çırpın.",
+          "timerSeconds": 180,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "İncecik Pişirin",
+          "instruction": "Hafif yağlanmış kızgın tavaya bir kepçe döküp yayarak her iki yüzünü 1-2 dakika pişirin.",
+          "timerSeconds": 540,
+          "heatBadge": "Orta Ateş"
+        }
+      ]
+    },
+    "patates_salatasi": {
+      "title": "Bol Yeşillikli Limonlu Patates Salatası",
+      "subtitle": "Taze soğan, maydanoz ve zeytinyağı sosuyla doyurucu ve tam vegan salata.",
+      "imageUrl": "https://i.ytimg.com/vi/Z8bEY2pFa3A/hqdefault.jpg",
+      "videoId": "Z8bEY2pFa3A",
+      "videoDuration": "01:37",
+      "rating": 4.9,
+      "ratingCount": "2.2k",
+      "prepMinutes": 8,
+      "cookMinutes": 18,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "ara_ogun",
+        "aksam"
+      ],
+      "equipment": [
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tencere",
+      "dietTags": [
+        "vegan",
+        "vejetaryen",
+        "glutensiz",
+        "laktozsuz",
+        "ogrenci_dostu"
+      ],
+      "allergens": [],
+      "quickTags": [
+        "firinsiz",
+        "vegan",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 235,
+      "proteinG": 5,
+      "carbG": 36,
+      "fatG": 8,
+      "ingredients": [
+        {
+          "ingredientKey": "patates",
+          "name": "Patates",
+          "amount": 4.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "taze_sogan",
+          "name": "Taze Soğan",
+          "amount": 4.0,
+          "unit": "dal",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "limon",
+          "name": "Limon",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber & Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Patatesleri Haşlayın",
+          "instruction": "Patatesleri kabuklu veya küp doğranmış olarak 18 dakika yumuşayana kadar haşlayın.",
+          "timerSeconds": 1080,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Yeşillik ve Sosla Harmanlayın",
+          "instruction": "Ilıyan patatesleri ince kıyılmış taze soğan, maydanoz, limon suyu, zeytinyağı ve pul biberle nazikçe karıştırın.",
+          "timerSeconds": 180,
+          "heatBadge": "Servis"
+        }
+      ]
+    },
+    "yemekcom_ev_koftesi": {
+      "title": "Yemek.com Usulü Sulu Anne Köftesi",
+      "subtitle": "İçi sulu kalan, baharatı tam kararında tek tava ızgara ev köftesi.",
+      "imageUrl": "https://i.ytimg.com/vi/10NTkGcW-HE/hqdefault.jpg",
+      "videoId": "10NTkGcW-HE",
+      "videoDuration": "10:53",
+      "rating": 4.9,
+      "ratingCount": "2.4k",
+      "prepMinutes": 10,
+      "cookMinutes": 12,
+      "baseServings": 4,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "airfryer",
+        "firinsiz"
+      ],
+      "equipmentLabel": "Döküm Tava / Airfryer",
+      "dietTags": [
+        "bol_protein",
+        "laktozsuz"
+      ],
+      "allergens": [
+        "yumurta",
+        "gluten"
+      ],
+      "quickTags": [
+        "bol_protein",
+        "tek_tava",
+        "airfryer",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 375,
+      "proteinG": 28,
+      "carbG": 14,
+      "fatG": 23,
+      "ingredients": [
+        {
+          "ingredientKey": "dana_kiyma",
+          "name": "Dana Kıyma",
+          "amount": 450.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "Rende",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "galeta_unu",
+          "name": "Galeta Unu",
+          "amount": 3.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "Bağlayıcı",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "maydanoz",
+          "name": "Maydanoz",
+          "amount": 0.5,
+          "unit": "demet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "karabiber",
+          "name": "Karabiber & Kekik",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Köfteyi Yoğurun",
+          "instruction": "Kıyma, rendelenmiş soğan, sarımsak, yumurta, galeta unu ve maydanozu 5 dakika iyice yoğurup şekil verin.",
+          "timerSeconds": 300,
+          "heatBadge": "Hazırlık"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Mühürleyerek Pişirin",
+          "instruction": "Kızgın döküm tavada veya 190°C airfryerda toplam 10-12 dakika pişirin.",
+          "timerSeconds": 660,
+          "heatBadge": "Yüksek Ateş"
+        }
+      ]
+    },
+    "soya_soslu_tavuk_mantar": {
+      "title": "Soya Soslu Mantarlı & Biberli Wok Tavuk",
+      "subtitle": "14 dakikada yüksek ateş wok tavasında pişen bol proteinli sporcu öğünü.",
+      "imageUrl": "https://i.ytimg.com/vi/v5g0G7bL9fo/hqdefault.jpg",
+      "videoId": "v5g0G7bL9fo",
+      "videoDuration": "01:38",
+      "rating": 4.8,
+      "ratingCount": "1.5k",
+      "prepMinutes": 5,
+      "cookMinutes": 9,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Wok Tava",
+      "dietTags": [
+        "bol_protein",
+        "laktozsuz",
+        "dusuk_karb"
+      ],
+      "allergens": [
+        "soya"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "bol_protein",
+        "tek_tava",
+        "firinsiz"
+      ],
+      "caloriesPerServing": 345,
+      "proteinG": 40,
+      "carbG": 12,
+      "fatG": 14,
+      "ingredients": [
+        {
+          "ingredientKey": "tavuk_gogsu",
+          "name": "Tavuk Göğsü",
+          "amount": 350.0,
+          "unit": "g",
+          "prepNote": "Jülyen",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "mantar",
+          "name": "Kültür Mantarı",
+          "amount": 150.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kapya_biber",
+          "name": "Kapya Biber",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "soya_sosu",
+          "name": "Soya Sosu",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "Sos",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "sarimsak",
+          "name": "Sarımsak",
+          "amount": 2.0,
+          "unit": "diş",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Yüksek Ateşte Soteleyin",
+          "instruction": "Kızgın tavada zeytinyağı ile jülyen tavukları 5 dakika mühürleyin.",
+          "timerSeconds": 300,
+          "heatBadge": "Yüksek Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Sebze ve Soya Sosu",
+          "instruction": "Mantar, kapya biber, sarımsak ve soya sosunu (veya pekmez+sirke+tuz ikamesini) ekleyip 4 dakika harmanlayın.",
+          "timerSeconds": 240,
+          "heatBadge": "Yüksek Ateş"
+        }
+      ]
+    },
+    "yumurtali_ispanak_tava": {
+      "title": "12 Dakikada Yumurtalı Ispanak Tava",
+      "subtitle": "Demir ve protein dolu, tek tavada hem kahvaltıya hem akşama yakışan tarif.",
+      "imageUrl": "https://i.ytimg.com/vi/iI1T-vNMuHM/hqdefault.jpg",
+      "videoId": "iI1T-vNMuHM",
+      "videoDuration": "00:53",
+      "rating": 4.8,
+      "ratingCount": "1.6k",
+      "prepMinutes": 4,
+      "cookMinutes": 9,
+      "baseServings": 2,
+      "difficulty": "easy",
+      "mealTypes": [
+        "kahvalti",
+        "ogle",
+        "aksam"
+      ],
+      "equipment": [
+        "tek_tava",
+        "firinsiz",
+        "minimum_bulasik"
+      ],
+      "equipmentLabel": "Tek Tava",
+      "dietTags": [
+        "vejetaryen",
+        "bol_protein",
+        "glutensiz",
+        "laktozsuz",
+        "dusuk_karb",
+        "ogrenci_dostu"
+      ],
+      "allergens": [
+        "yumurta"
+      ],
+      "quickTags": [
+        "15_dk_alti",
+        "bol_protein",
+        "tek_tava",
+        "firinsiz",
+        "ogrenci_dostu"
+      ],
+      "caloriesPerServing": 245,
+      "proteinG": 17,
+      "carbG": 9,
+      "fatG": 15,
+      "ingredients": [
+        {
+          "ingredientKey": "ispanak",
+          "name": "Ispanak",
+          "amount": 350.0,
+          "unit": "g",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "yumurta",
+          "name": "Yumurta",
+          "amount": 3.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "kuru_sogan",
+          "name": "Kuru Soğan",
+          "amount": 1.0,
+          "unit": "adet",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": false
+        },
+        {
+          "ingredientKey": "zeytinyagi",
+          "name": "Zeytinyağı",
+          "amount": 2.0,
+          "unit": "yk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        },
+        {
+          "ingredientKey": "pul_biber",
+          "name": "Pul Biber & Tuz",
+          "amount": 1.0,
+          "unit": "çk",
+          "prepNote": "",
+          "roleTag": "",
+          "isBasic": true
+        }
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "title": "Soğan ve Ispanağı Kavurun",
+          "instruction": "Zeytinyağında soğanı 3 dakika kavurup ıspanakları ekleyin, suyunu çekene kadar 4 dakika pişirin.",
+          "timerSeconds": 420,
+          "heatBadge": "Orta Ateş"
+        },
+        {
+          "stepNumber": 2,
+          "title": "Yumurtaları Kırın",
+          "instruction": "Ispanaklarda yuvalar açıp yumurtaları kırın, kapağı kapalı 3 dakika beyazları pişene dek bekleyin.",
+          "timerSeconds": 180,
+          "heatBadge": "Kısık Ateş"
+        }
+      ]
+    }
+  },
+  "substitutions": {
+    "sub_krema_1": {
+      "missingIngredientKey": "sivi_krema",
+      "missingIngredientName": "Sıvı Krema",
+      "title": "Süt + Tereyağı",
+      "substituteIngredientKeys": [
+        "sut",
+        "tereyagi"
+      ],
+      "ratioInstruction": "200 ml krema yerine 3/4 su bardağı süt + 1 yemek kaşığı eritilmiş tereyağını çırparak kullanabilirsin.",
+      "benefitNote": "Kıvam ve lezzet korunur",
+      "compatibilityPercent": 95
+    },
+    "sub_krema_2": {
+      "missingIngredientKey": "sivi_krema",
+      "missingIngredientName": "Sıvı Krema",
+      "title": "Süzme Yoğurt + Süt",
+      "substituteIngredientKeys": [
+        "suzme_yogurt",
+        "sut"
+      ],
+      "ratioInstruction": "1/2 su bardağı süzme yoğurdu 1/2 su bardağı sütle çırparak krema kıvamı elde edebilirsin.",
+      "benefitNote": "Daha hafif ve proteinli alternatif",
+      "compatibilityPercent": 88
+    },
+    "sub_feslegen_1": {
+      "missingIngredientKey": "taze_feslegen",
+      "missingIngredientName": "Taze Fesleğen",
+      "title": "Kuru Kekik + Nane",
+      "substituteIngredientKeys": [
+        "kekik",
+        "nane"
+      ],
+      "ratioInstruction": "1 avuç taze fesleğen yerine 1 çay kaşığı kuru kekik ve yarım çay kaşığı kuru nane ekle.",
+      "benefitNote": "Akdeniz aromasını yakalar",
+      "compatibilityPercent": 90
+    },
+    "sub_dereotu_1": {
+      "missingIngredientKey": "dereotu",
+      "missingIngredientName": "Dereotu",
+      "title": "Maydanoz + Kuru Nane",
+      "substituteIngredientKeys": [
+        "maydanoz",
+        "nane"
+      ],
+      "ratioInstruction": "Yarım demet dereotu yerine ince kıyılmış maydanoz ve bir tutam kuru nane kullan.",
+      "benefitNote": "Ferah yeşillik dengesi",
+      "compatibilityPercent": 86
+    },
+    "sub_suzme_yogurt_1": {
+      "missingIngredientKey": "suzme_yogurt",
+      "missingIngredientName": "Süzme Yoğurt",
+      "title": "Normal Yoğurt",
+      "substituteIngredientKeys": [
+        "yogurt"
+      ],
+      "ratioInstruction": "Süzme yoğurt yerine normal yoğurdun koyu kısmından aynı ölçüde kullanabilirsin.",
+      "benefitNote": "Aynı tat, biraz daha akışkan kıvam",
+      "compatibilityPercent": 94
+    },
+    "sub_tereyagi_1": {
+      "missingIngredientKey": "tereyagi",
+      "missingIngredientName": "Tereyağı",
+      "title": "Zeytinyağı",
+      "substituteIngredientKeys": [
+        "zeytinyagi"
+      ],
+      "ratioInstruction": "1 yemek kaşığı tereyağı yerine 3/4 yemek kaşığı sızma zeytinyağı kullan.",
+      "benefitNote": "Daha hafif ve laktozsuz",
+      "compatibilityPercent": 92
+    },
+    "sub_parmesan_1": {
+      "missingIngredientKey": "parmesan",
+      "missingIngredientName": "Parmesan",
+      "title": "Eski Kaşar / Kaşar Peyniri",
+      "substituteIngredientKeys": [
+        "kasar_peyniri"
+      ],
+      "ratioInstruction": "Aynı gramajda ince rendelenmiş kaşar peyniri + bir tutam tuz ile benzer umami tadı yakala.",
+      "benefitNote": "Ekonomik ve kolay erişilir",
+      "compatibilityPercent": 93
+    },
+    "sub_limon_1": {
+      "missingIngredientKey": "limon",
+      "missingIngredientName": "Limon Suyu",
+      "title": "Elma / Üzüm Sirkesi",
+      "substituteIngredientKeys": [
+        "sirke"
+      ],
+      "ratioInstruction": "1 yemek kaşığı limon suyu yerine yarım yemek kaşığı elma veya üzüm sirkesi kullan.",
+      "benefitNote": "Asidite dengesini korur",
+      "compatibilityPercent": 89
+    },
+    "sub_galeta_unu_1": {
+      "missingIngredientKey": "galeta_unu",
+      "missingIngredientName": "Galeta Unu",
+      "title": "Yulaf Ezmesi (Çekilmiş)",
+      "substituteIngredientKeys": [
+        "yulaf"
+      ],
+      "ratioInstruction": "1 su bardağı galeta unu yerine robottan çekilmiş 1 su bardağı yulaf ezmesi kullan.",
+      "benefitNote": "Lif oranı yüksek çıtır doku",
+      "compatibilityPercent": 91
+    },
+    "sub_galeta_unu_2": {
+      "missingIngredientKey": "galeta_unu",
+      "missingIngredientName": "Galeta Unu",
+      "title": "Buğday Unu",
+      "substituteIngredientKeys": [
+        "un"
+      ],
+      "ratioInstruction": "Köfte veya mücver bağlayıcı olarak yarım ölçü normal buğday unu ekleyebilirsin.",
+      "benefitNote": "Hızlı bağlayıcı çözüm",
+      "compatibilityPercent": 84
+    },
+    "sub_yumurta_1": {
+      "missingIngredientKey": "yumurta",
+      "missingIngredientName": "Yumurta",
+      "title": "Yoğurt (Bağlayıcı)",
+      "substituteIngredientKeys": [
+        "yogurt"
+      ],
+      "ratioInstruction": "Hamur ve harçlarda 1 yumurta yerine 2 yemek kaşığı yoğurt kullanabilirsin.",
+      "benefitNote": "Yumuşak doku sağlar",
+      "compatibilityPercent": 85
+    },
+    "sub_yumurta_2": {
+      "missingIngredientKey": "yumurta",
+      "missingIngredientName": "Yumurta",
+      "title": "Ezilmiş Muz (Tatlılar için)",
+      "substituteIngredientKeys": [
+        "muz"
+      ],
+      "ratioInstruction": "Pankek ve tatlı tariflerinde 1 yumurta yerine yarım olgun ezilmiş muz ekle.",
+      "benefitNote": "Doğal tatlılık ve bağlayıcılık",
+      "compatibilityPercent": 88
+    },
+    "sub_domates_salcasi_1": {
+      "missingIngredientKey": "domates_salcasi",
+      "missingIngredientName": "Domates Salçası",
+      "title": "Rendelenmiş Domates",
+      "substituteIngredientKeys": [
+        "domates"
+      ],
+      "ratioInstruction": "1 yemek kaşığı salça yerine 1 adet rendelenmiş domatesi suyunu çektirerek kavur.",
+      "benefitNote": "Taze ve hafif sos tabanı",
+      "compatibilityPercent": 90
+    },
+    "sub_bal_1": {
+      "missingIngredientKey": "bal",
+      "missingIngredientName": "Bal",
+      "title": "Üzüm Pekmezi",
+      "substituteIngredientKeys": [
+        "pekmez"
+      ],
+      "ratioInstruction": "1 yemek kaşığı bal yerine 1 yemek kaşığı üzüm veya dut pekmezi kullan.",
+      "benefitNote": "Doğal şeker ve demir kaynağı",
+      "compatibilityPercent": 92
+    },
+    "sub_pirinc_1": {
+      "missingIngredientKey": "pirinc",
+      "missingIngredientName": "Pirinç",
+      "title": "Pilavlık Bulgur",
+      "substituteIngredientKeys": [
+        "bulgur"
+      ],
+      "ratioInstruction": "1 su bardağı pirinç yerine 1 su bardağı pilavlık bulgur ve 2 su bardağı sıcak su kullan.",
+      "benefitNote": "Daha düşük glisemik indeks",
+      "compatibilityPercent": 94
+    },
+    "sub_badem_sutu_1": {
+      "missingIngredientKey": "badem_sutu",
+      "missingIngredientName": "Badem Sütü",
+      "title": "İnek Sütü",
+      "substituteIngredientKeys": [
+        "sut"
+      ],
+      "ratioInstruction": "1:1 oranında normal süt kullanabilirsin (laktoz hassasiyetin yoksa).",
+      "benefitNote": "Birebir ölçü uyumu",
+      "compatibilityPercent": 96
+    },
+    "sub_taze_sogan_1": {
+      "missingIngredientKey": "taze_sogan",
+      "missingIngredientName": "Taze Soğan",
+      "title": "Kuru Soğan + Maydanoz",
+      "substituteIngredientKeys": [
+        "kuru_sogan",
+        "maydanoz"
+      ],
+      "ratioInstruction": "Çok ince doğranmış küçük bir kuru soğan ve kıyılmış maydanozla taze soğan aroması ver.",
+      "benefitNote": "Mutfaktaki temel ürünlerle çözüm",
+      "compatibilityPercent": 87
+    },
+    "sub_sarimsak_1": {
+      "missingIngredientKey": "sarimsak",
+      "missingIngredientName": "Sarımsak",
+      "title": "Kuru Soğan + Karabiber",
+      "substituteIngredientKeys": [
+        "kuru_sogan",
+        "karabiber"
+      ],
+      "ratioInstruction": "2 diş sarımsak yerine 1 yemek kaşığı ince rendelenmiş soğan ve taze çekilmiş karabiber kullan.",
+      "benefitNote": "Aromatik derinliği korur",
+      "compatibilityPercent": 80
+    },
+    "sub_labne_1": {
+      "missingIngredientKey": "labne",
+      "missingIngredientName": "Labne Peyniri",
+      "title": "Süzme Yoğurt + Zeytinyağı",
+      "substituteIngredientKeys": [
+        "suzme_yogurt",
+        "zeytinyagi"
+      ],
+      "ratioInstruction": "3 yemek kaşığı süzme yoğurdu 1 tatlı kaşığı zeytinyağı ile çırp.",
+      "benefitNote": "Sürülebilir pürüzsüz kıvam",
+      "compatibilityPercent": 91
+    },
+    "sub_kapya_biber_1": {
+      "missingIngredientKey": "kapya_biber",
+      "missingIngredientName": "Kapya Biber",
+      "title": "Yeşil Biber + Kırmızı Toz Biber",
+      "substituteIngredientKeys": [
+        "yesil_biber",
+        "pul_biber"
+      ],
+      "ratioInstruction": "1 kapya biber yerine 1 yeşil biber doğra ve 1 çay kaşığı tatlı toz/pul biber ekle.",
+      "benefitNote": "Renk ve hafif tatlı biber aroması",
+      "compatibilityPercent": 88
+    },
+    "sub_mantar_1": {
+      "missingIngredientKey": "mantar",
+      "missingIngredientName": "Kültür Mantarı",
+      "title": "Kabak (İnce Dilim)",
+      "substituteIngredientKeys": [
+        "kabak"
+      ],
+      "ratioInstruction": "Aynı miktarda ince dilimlenmiş kabakları yüksek ateşte soteleyerek ekle.",
+      "benefitNote": "Hafif sebze alternatifi",
+      "compatibilityPercent": 79
+    },
+    "sub_soya_sosu_1": {
+      "missingIngredientKey": "soya_sosu",
+      "missingIngredientName": "Soya Sosu",
+      "title": "Tuz + Pekmez + Sirke",
+      "substituteIngredientKeys": [
+        "tuz",
+        "pekmez",
+        "sirke"
+      ],
+      "ratioInstruction": "1 yemek kaşığı soya sosu yerine 1 tatlı kaşığı pekmez, yarım tatlı kaşığı sirke ve yarım çay kaşığı tuz karıştır.",
+      "benefitNote": "Tuzlu-umami sos dengesi",
+      "compatibilityPercent": 83
+    },
+    "sub_kasar_1": {
+      "missingIngredientKey": "kasar_peyniri",
+      "missingIngredientName": "Kaşar Peyniri",
+      "title": "Beyaz Peynir",
+      "substituteIngredientKeys": [
+        "beyaz_peynir"
+      ],
+      "ratioInstruction": "Aynı miktarda ufalanmış beyaz peynir kullan; fırın tariflerinde üzerine hafif zeytinyağı gezdir.",
+      "benefitNote": "Hafif tuzlu ve tok kıvam",
+      "compatibilityPercent": 84
+    },
+    "sub_ispanak_1": {
+      "missingIngredientKey": "ispanak",
+      "missingIngredientName": "Ispanak",
+      "title": "Maydanoz + Kabak",
+      "substituteIngredientKeys": [
+        "maydanoz",
+        "kabak"
+      ],
+      "ratioInstruction": "Yarım demet kıyılmış maydanoz ve ince rendelenmiş kabakla yeşil doku oluştur.",
+      "benefitNote": "Taze sebze dengesi",
+      "compatibilityPercent": 78
+    },
+    "sub_nohut_1": {
+      "missingIngredientKey": "nohut",
+      "missingIngredientName": "Haşlanmış Nohut",
+      "title": "Kırmızı Mercimek",
+      "substituteIngredientKeys": [
+        "kirmizi_mercimek"
+      ],
+      "ratioInstruction": "1 su bardağı haşlanmış nohut yerine 1/2 su bardağı yıkanmış kırmızı mercimeği 12 dk haşlayarak kullan.",
+      "benefitNote": "Yüksek bitkisel protein",
+      "compatibilityPercent": 86
+    },
+    "sub_sut_1": {
+      "missingIngredientKey": "sut",
+      "missingIngredientName": "Süt",
+      "title": "Yoğurt + Su",
+      "substituteIngredientKeys": [
+        "yogurt",
+        "su"
+      ],
+      "ratioInstruction": "1 su bardağı süt yerine yarım su bardağı yoğurdu yarım su bardağı su ile çırparak kullan.",
+      "benefitNote": "Hamur ve soslarda tam uyum",
+      "compatibilityPercent": 93
+    }
+  }
+}
