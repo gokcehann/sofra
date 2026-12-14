@@ -32,12 +32,16 @@ class FirestoreService {
   static const String dailyLogsCol = 'daily_logs';
   static const String shoppingListCol = 'shopping_list';
 
+  User? get currentUser => _auth.currentUser;
+
   bool get isSignedIn => _auth.currentUser != null;
 
   String get currentUserId =>
       _auth.currentUser?.uid ?? SeedData.defaultUserId;
 
   Stream<User?> authStateChanges() => _auth.authStateChanges();
+
+  Future<void> signOut() => _auth.signOut();
 
   /// Configures Firestore offline cache once at startup.
   static void configureOfflinePersistence() {
@@ -232,6 +236,73 @@ class FirestoreService {
     await batch.commit();
   }
 
+  /// Creates or updates a single shopping item without calling `.get()` first
+  /// and without mutating `createdAt`.
+  /// - Omits `sourceRecipeId` when null or empty (rule requires non-empty string).
+  /// - Clamps `amountNote` to max 80 chars and never sends null.
+  Future<void> upsertShoppingItem(ShoppingItem item) async {
+    final safeAmount = item.amountNote.trim().length > 80
+        ? item.amountNote.trim().substring(0, 80)
+        : item.amountNote.trim();
+    final safeSourceId = item.sourceRecipeId?.trim();
+    final data = <String, dynamic>{
+      'userId': item.userId,
+      'ingredientKey': item.ingredientKey,
+      'name': item.name,
+      'amountNote': safeAmount,
+      'isChecked': item.isChecked,
+      if (safeSourceId != null && safeSourceId.isNotEmpty)
+        'sourceRecipeId': safeSourceId,
+      'updatedAt': Timestamp.fromDate(DateTime.now()),
+    };
+    await _db
+        .collection(shoppingListCol)
+        .doc(item.id)
+        .set(data, SetOptions(merge: true));
+  }
+
+  /// Batch updates `isChecked` across multiple shopping items using
+  /// `SetOptions(merge: true)` without `.get()` or touching `createdAt`.
+  Future<void> setShoppingItemsChecked(List<ShoppingItem> items) async {
+    if (items.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final item in items) {
+      final safeAmount = item.amountNote.trim().length > 80
+          ? item.amountNote.trim().substring(0, 80)
+          : item.amountNote.trim();
+      final safeSourceId = item.sourceRecipeId?.trim();
+      batch.set(
+        _db.collection(shoppingListCol).doc(item.id),
+        {
+          'userId': item.userId,
+          'ingredientKey': item.ingredientKey,
+          'name': item.name,
+          'amountNote': safeAmount,
+          'isChecked': item.isChecked,
+          if (safeSourceId != null && safeSourceId.isNotEmpty)
+            'sourceRecipeId': safeSourceId,
+          'updatedAt': now,
+        },
+        SetOptions(merge: true),
+      );
+    }
+    await batch.commit();
+  }
+
+  Future<void> deleteShoppingItem(String itemId) async {
+    await _db.collection(shoppingListCol).doc(itemId).delete();
+  }
+
+  Future<void> deleteShoppingItems(List<String> itemIds) async {
+    if (itemIds.isEmpty) return;
+    final batch = _db.batch();
+    for (final id in itemIds) {
+      batch.delete(_db.collection(shoppingListCol).doc(id));
+    }
+    await batch.commit();
+  }
+
   Future<void> addDailyLog(DailyLog log) async {
     final docRef = log.id.isEmpty
         ? _db.collection(dailyLogsCol).doc()
@@ -261,5 +332,143 @@ class FirestoreService {
       'isAvailable': isAvailable,
       'updatedAt': Timestamp.fromDate(DateTime.now()),
     });
+  }
+
+  /// Creates or updates a pantry item without calling `.get()` first so that
+  /// `resource.data.userId == request.auth.uid` read rules never trigger
+  /// PERMISSION_DENIED on non-existent docs, and `createdAt` is never mutated.
+  Future<void> upsertPantryItem(PantryItem item) async {
+    final data = <String, dynamic>{
+      'userId': item.userId,
+      'ingredientKey': item.ingredientKey,
+      'name': item.name,
+      'category': item.category,
+      'storageLocation': item.storageLocation,
+      'isBasic': item.isBasic,
+      'isAvailable': item.isAvailable,
+      'updatedAt': Timestamp.fromDate(item.updatedAt ?? DateTime.now()),
+    };
+    await _db
+        .collection(pantryCol)
+        .doc(item.id)
+        .set(data, SetOptions(merge: true));
+  }
+
+  Future<void> deletePantryItem(String itemId) async {
+    await _db.collection(pantryCol).doc(itemId).delete();
+  }
+
+  Future<void> setMultiplePantryAvailability({
+    required List<String> itemIds,
+    required bool isAvailable,
+  }) async {
+    if (itemIds.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final itemId in itemIds) {
+      batch.update(
+        _db.collection(pantryCol).doc(itemId),
+        {
+          'isAvailable': isAvailable,
+          'updatedAt': now,
+        },
+      );
+    }
+    await batch.commit();
+  }
+
+  /// Batch upserts multiple pantry items without `.get()` or mutating `createdAt`.
+  Future<void> upsertMultiplePantryItems(List<PantryItem> items) async {
+    if (items.isEmpty) return;
+    final batch = _db.batch();
+    final now = Timestamp.fromDate(DateTime.now());
+    for (final item in items) {
+      batch.set(
+        _db.collection(pantryCol).doc(item.id),
+        {
+          'userId': item.userId,
+          'ingredientKey': item.ingredientKey,
+          'name': item.name,
+          'category': item.category,
+          'storageLocation': item.storageLocation,
+          'isBasic': item.isBasic,
+          'isAvailable': item.isAvailable,
+          'updatedAt': now,
+        },
+        SetOptions(merge: true),
+      );
+    }
+    await batch.commit();
+  }
+
+  Future<void> saveUserProfile(UserProfile profile) async {
+    final docRef = _db.collection(usersCol).doc(profile.uid);
+    final data = <String, dynamic>{
+      ...profile.toFirestore(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+
+    try {
+      final snap = await docRef.get();
+      if (!snap.exists) {
+        data['createdAt'] = FieldValue.serverTimestamp();
+      }
+    } catch (_) {
+      // If read fails, avoid writing createdAt so createdAtImmutable cannot fail.
+    }
+
+    await docRef.set(data, SetOptions(merge: true));
+  }
+
+  Future<void> updateUserAllergens({
+    required String userId,
+    required List<String> allergens,
+  }) async {
+    final safeAllergens = allergens.take(30).toList();
+    await _db.collection(usersCol).doc(userId).set(
+      {
+        'allergens': safeAllergens,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
+  }
+
+  /// Updates only `displayName` (0..80 chars) and `updatedAt` without touching
+  /// `createdAt` or adding disallowed fields.
+  Future<void> updateUserDisplayName({
+    required String userId,
+    required String displayName,
+  }) async {
+    final trimmed = displayName.trim();
+    final safeName = trimmed.length > 80 ? trimmed.substring(0, 80) : trimmed;
+    await _db.collection(usersCol).doc(userId).set(
+      {
+        'displayName': safeName,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
+  }
+
+  /// Updates daily calorie & macro goals within Firestore rule bounds,
+  /// without touching `createdAt`.
+  Future<void> updateUserNutritionGoals({
+    required String userId,
+    required int dailyCalorieGoal,
+    required int proteinGoalG,
+    required int carbGoalG,
+    required int fatGoalG,
+  }) async {
+    await _db.collection(usersCol).doc(userId).set(
+      {
+        'dailyCalorieGoal': dailyCalorieGoal.clamp(500, 10000),
+        'proteinGoalG': proteinGoalG.clamp(0, 1000),
+        'carbGoalG': carbGoalG.clamp(0, 2000),
+        'fatGoalG': fatGoalG.clamp(0, 500),
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
   }
 }

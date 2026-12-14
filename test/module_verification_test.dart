@@ -21,6 +21,9 @@ import 'package:sofra_mobil/features/recipes/screens/smart_substitution_screen.d
 
 class _FakeFirestoreService implements FirestoreService {
   @override
+  User? get currentUser => null;
+
+  @override
   bool get isSignedIn => false;
 
   @override
@@ -28,6 +31,9 @@ class _FakeFirestoreService implements FirestoreService {
 
   @override
   Stream<User?> authStateChanges() => const Stream.empty();
+
+  @override
+  Future<void> signOut() async {}
 
   @override
   Future<bool> seedIfEmpty(String userId) async => false;
@@ -67,6 +73,18 @@ class _FakeFirestoreService implements FirestoreService {
   }) async {}
 
   @override
+  Future<void> upsertShoppingItem(ShoppingItem item) async {}
+
+  @override
+  Future<void> setShoppingItemsChecked(List<ShoppingItem> items) async {}
+
+  @override
+  Future<void> deleteShoppingItem(String itemId) async {}
+
+  @override
+  Future<void> deleteShoppingItems(List<String> itemIds) async {}
+
+  @override
   Future<void> addDailyLog(DailyLog log) async {}
 
   @override
@@ -82,6 +100,45 @@ class _FakeFirestoreService implements FirestoreService {
   Future<void> togglePantryItemAvailability({
     required String itemId,
     required bool isAvailable,
+  }) async {}
+
+  @override
+  Future<void> upsertPantryItem(PantryItem item) async {}
+
+  @override
+  Future<void> deletePantryItem(String itemId) async {}
+
+  @override
+  Future<void> setMultiplePantryAvailability({
+    required List<String> itemIds,
+    required bool isAvailable,
+  }) async {}
+
+  @override
+  Future<void> upsertMultiplePantryItems(List<PantryItem> items) async {}
+
+  @override
+  Future<void> saveUserProfile(UserProfile profile) async {}
+
+  @override
+  Future<void> updateUserAllergens({
+    required String userId,
+    required List<String> allergens,
+  }) async {}
+
+  @override
+  Future<void> updateUserDisplayName({
+    required String userId,
+    required String displayName,
+  }) async {}
+
+  @override
+  Future<void> updateUserNutritionGoals({
+    required String userId,
+    required int dailyCalorieGoal,
+    required int proteinGoalG,
+    required int carbGoalG,
+    required int fatGoalG,
   }) async {}
 }
 
