@@ -259,13 +259,16 @@ class _AllergySelectionScreenState extends State<AllergySelectionScreen> {
                         const SizedBox(height: 20),
 
                         // 2-Column Allergen Grid (7 standard + "Alerjim Yok")
-                        GridView.count(
-                          crossAxisCount: 2,
+                        GridView(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            mainAxisExtent: 120,
+                          ),
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 1.55,
                           children: [
                             ...AllergenOption.defaults.map((opt) {
                               final selected = _selectedKeys.contains(opt.key);
@@ -534,7 +537,7 @@ class _AllergenCard extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
@@ -580,7 +583,8 @@ class _AllergenCard extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 14.5,
+                fontSize: 14,
+                height: 1.2,
                 fontWeight: FontWeight.w700,
                 color: isSelected ? Colors.white : AppColors.textPrimary,
               ),
@@ -607,7 +611,7 @@ class _NoAllergyCard extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.goldSoft : AppColors.surfaceMuted,
           borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
@@ -645,8 +649,11 @@ class _NoAllergyCard extends StatelessWidget {
               children: [
                 Text(
                   'Alerjim Yok',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 14,
+                    height: 1.2,
                     fontWeight: FontWeight.w700,
                     color:
                         isSelected ? AppColors.goldDark : AppColors.textPrimary,
@@ -654,6 +661,8 @@ class _NoAllergyCard extends StatelessWidget {
                 ),
                 Text(
                   'Her şeyi yerim',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,

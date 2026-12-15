@@ -60,7 +60,7 @@ class _PantryScreenState extends State<PantryScreen> {
                 category: item.category,
                 storageLocation: item.storageLocation,
                 isBasic: item.isBasic,
-                isAvailable: item.isAvailable,
+                isAvailable: true,
               );
             },
           ),
@@ -885,56 +885,74 @@ class _PantryItemChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final available = item.isAvailable;
 
-    return GestureDetector(
-      onTap: onToggle,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.fromLTRB(11, 7, 6, 7),
-        decoration: BoxDecoration(
-          color: available ? AppColors.surfaceMuted : AppColors.errorSoft,
-          borderRadius: BorderRadius.circular(AppTheme.radiusPill),
-          border: Border.all(
-            color: available ? AppColors.border : AppColors.errorBorder,
-          ),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 160),
+      decoration: BoxDecoration(
+        color: available ? AppColors.surfaceMuted : AppColors.errorSoft,
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
+        border: Border.all(
+          color: available ? AppColors.border : AppColors.errorBorder,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 7,
-              height: 7,
-              decoration: BoxDecoration(
-                color: available ? AppColors.success : AppColors.error,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 7),
-            Flexible(
-              child: Text(
-                item.name,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: available ? AppColors.textPrimary : AppColors.error,
-                  decoration: available ? null : TextDecoration.lineThrough,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onToggle,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(11, 7, 4, 7),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: available ? AppColors.success : AppColors.error,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 7),
+                    Flexible(
+                      child: Text(
+                        item.name,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: available
+                              ? AppColors.textPrimary
+                              : AppColors.error,
+                          decoration:
+                              available ? null : TextDecoration.lineThrough,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      available ? '(${item.storageLocation})' : '(Tükendi)',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color:
+                            available ? AppColors.textMuted : AppColors.error,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(width: 5),
-            Text(
-              available ? '(${item.storageLocation})' : '(Tükendi)',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: available ? AppColors.textMuted : AppColors.error,
-              ),
-            ),
-            const SizedBox(width: 6),
-            GestureDetector(
-              onTap: onDelete,
+          ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onDelete,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 5, 6, 5),
               child: Container(
-                width: 22,
-                height: 22,
+                width: 24,
+                height: 24,
                 decoration: BoxDecoration(
                   color: available
                       ? AppColors.surfaceRecessed
@@ -948,8 +966,8 @@ class _PantryItemChip extends StatelessWidget {
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

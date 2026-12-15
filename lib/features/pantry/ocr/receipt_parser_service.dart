@@ -528,7 +528,8 @@ TEŞEKKÜR EDERİZ İYİ GÜNLER
   }
 
   /// Parses raw OCR or pasted receipt text into deduplicated kitchen items,
-  /// prioritizing catalog-matched ingredients at the top.
+  /// strictly whitelisting items that match the recipe ingredient catalog or
+  /// the Turkish kitchen/food alias dictionary.
   static List<ParsedReceiptItem> parseReceiptText(String rawText) {
     final lines = rawText
         .split(RegExp(r'\r?\n'))
@@ -537,7 +538,6 @@ TEŞEKKÜR EDERİZ İYİ GÜNLER
         .toList();
 
     final matchedResults = <ParsedReceiptItem>[];
-    final otherResults = <ParsedReceiptItem>[];
     final seenKeys = <String>{};
 
     final primaryCatalog = List<CatalogIngredient>.from(IngredientCatalog.items)
@@ -601,37 +601,11 @@ TEŞEKKÜR EDERİZ İYİ GÜNLER
         continue;
       }
 
-      // 3. For non-catalog lines, keep only plausible short grocery item names
-      // (1-3 words, no province/address words, no excessive abbreviations).
-      if (words.length > 3) continue;
-      if (words.every((w) => w.length <= 2)) continue;
-      final foldedTokens =
-          words.map((w) => _foldTurkish(w).toLowerCase()).toSet();
-      if (foldedTokens.any(_turkishProvinces.contains)) continue;
-      if (foldedTokens.any(_noiseTokens.contains)) continue;
-
-      final lettersOnly = cleanedName.replaceAll(
-        RegExp(r'[^a-zA-ZçÇğĞıİöÖşŞüÜ]'),
-        '',
-      );
-      if (lettersOnly.length < 4) continue;
-
-      if (seenKeys.add(normalizedLine)) {
-        otherResults.add(
-          ParsedReceiptItem(
-            ingredientKey: normalizedLine,
-            name: _toTitleCase(cleanedName),
-            category: 'Genel',
-            storageLocation: 'Kiler',
-            isBasic: false,
-            isCatalogMatched: false,
-            rawLine: rawLine,
-          ),
-        );
-      }
+      // Unmatched lines (store headers, addresses, invoice lines, non-food
+      // items) are strictly ignored so receipt noise never leaks into pantry.
     }
 
-    return [...matchedResults, ...otherResults];
+    return matchedResults;
   }
 
   static bool _isNoiseLine(String rawLine) {
@@ -836,16 +810,5 @@ TEŞEKKÜR EDERİZ İYİ GÜNLER
         .replaceAll('ö', 'o')
         .replaceAll('Ç', 'c')
         .replaceAll('ç', 'c');
-  }
-
-  static String _toTitleCase(String input) {
-    return input
-        .split(' ')
-        .where((w) => w.isNotEmpty)
-        .map((w) {
-          final lower = w.toLowerCase();
-          return '${lower[0].toUpperCase()}${lower.substring(1)}';
-        })
-        .join(' ');
   }
 }
