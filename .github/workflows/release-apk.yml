@@ -1,0 +1,64 @@
+name: Build & Publish Sofra Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.2)'
+        required: true
+        default: 'v1.0.2'
+
+permissions:
+  contents: write
+
+jobs:
+  release-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Prepare versioned APK
+        env:
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk "Sofra-${TAG_NAME}.apk"
+          ls -lh "Sofra-${TAG_NAME}.apk"
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "Sofra-${TAG_NAME}.apk" --clobber
+          else
+            gh release create "${TAG_NAME}" "Sofra-${TAG_NAME}.apk" \
+              --title "Sofra ${TAG_NAME}" \
+              --notes "## Sofra ${TAG_NAME}
+          - Yeni kapak görseli ve uygulama ikonu (Android Adaptive Icon & iOS AppIcon)
+          - Android açılış ekranı (Splash Screen) güncellendi
+          - Uygulama adı **Sofra** olarak güncellendi
+          - Release APK derlemesi (\`Sofra-${TAG_NAME}.apk\`)"
+          fi
