@@ -1,8 +1,12 @@
-# Kiler & Sofra — Akıllı Kiler, Tarif Keşif ve Mutfak Asistanı
+<p align="center">
+  <img src="assets/icon/app_icon.png" alt="Sofra Uygulama İkonu" width="120" />
+</p>
+
+# Sofra — Akıllı Kiler, Tarif Keşif ve Mutfak Asistanı
 
 **Ders:** Mobil Programlama Dersi Dönem Projesi (2026-2027 Güz Dönemi)  
 **Kurum:** Atatürk Üniversitesi, Bilgisayar Mühendisliği Bölümü  
-**Çalışan Uygulama (APK):** [Sofra v1.0.1 — APK İndir](https://github.com/gokcehann/sofra/releases/tag/v1.0.1)
+**Çalışan Uygulama (APK):** [Sofra v1.0.2 — APK İndir](https://github.com/gokcehann/sofra/releases/tag/v1.0.2)
 
 ---
 
