@@ -205,7 +205,7 @@ class ProfileScreen extends StatelessWidget {
                               Text(
                                 profile.email.isNotEmpty
                                     ? profile.email
-                                    : 'Kiler & Sofra Üyesi',
+                                    : 'Sofra Üyesi',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

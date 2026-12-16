@@ -78,17 +78,13 @@ class _HomeRecipesScreenState extends State<HomeRecipesScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
                 child: Row(
                   children: [
-                    Container(
-                      width: 38,
-                      height: 38,
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.soup_kitchen_rounded,
-                        color: AppColors.gold,
-                        size: 22,
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(11),
+                      child: Image.asset(
+                        'assets/icon/app_icon.png',
+                        width: 38,
+                        height: 38,
+                        fit: BoxFit.cover,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -97,7 +93,7 @@ class _HomeRecipesScreenState extends State<HomeRecipesScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Kiler & Sofra',
+                            'Sofra',
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           Text(

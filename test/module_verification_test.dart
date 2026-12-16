@@ -171,7 +171,7 @@ void main() {
     await tester.pumpWidget(_wrapWithProvider(provider, const HomeRecipesScreen()));
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('Kiler & Sofra'), findsOneWidget);
+    expect(find.text('Sofra'), findsOneWidget);
     expect(find.text('Dolabındakilerle ne pişirelim?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

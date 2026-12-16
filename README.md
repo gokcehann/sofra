@@ -2,7 +2,7 @@
 
 **Ders:** Mobil Programlama Dersi Dönem Projesi (2026-2027 Güz Dönemi)  
 **Kurum:** Atatürk Üniversitesi, Bilgisayar Mühendisliği Bölümü  
-**Çalışan Uygulama (APK):** [Sofra v1.0.0 — APK İndir](https://github.com/gokcehann/sofra/releases/tag/v1.0.0)
+**Çalışan Uygulama (APK):** [Sofra v1.0.1 — APK İndir](https://github.com/gokcehann/sofra/releases/tag/v1.0.1)
 
 ---
 

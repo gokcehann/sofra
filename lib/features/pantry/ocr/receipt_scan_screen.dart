@@ -66,9 +66,9 @@ class _ReceiptScanScreenState extends State<ReceiptScanScreen> {
       if (!mounted) return;
       final message = switch (e.code) {
         'camera_access_denied' =>
-          'Kamera izni verilmedi. Cihaz Ayarları > Uygulamalar > Kiler & Sofra > İzinler > Kamera yolundan izni açabilirsiniz.',
+          'Kamera izni verilmedi. Cihaz Ayarları > Uygulamalar > Sofra > İzinler > Kamera yolundan izni açabilirsiniz.',
         'photo_access_denied' =>
-          'Galeri izni verilmedi. Cihaz Ayarları > Uygulamalar > Kiler & Sofra > İzinler bölümünden fotoğraf iznini açabilirsiniz.',
+          'Galeri izni verilmedi. Cihaz Ayarları > Uygulamalar > Sofra > İzinler bölümünden fotoğraf iznini açabilirsiniz.',
         'no_available_camera' =>
           'Bu cihazda kullanılabilir bir kamera bulunamadı. Galeri veya örnek fiş ile devam edebilirsiniz.',
         _ =>

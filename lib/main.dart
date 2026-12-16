@@ -25,7 +25,7 @@ class KilerSofraApp extends StatelessWidget {
     return ChangeNotifierProvider<SofraAppProvider>(
       create: (_) => SofraAppProvider(),
       child: MaterialApp(
-        title: 'Kiler & Sofra',
+        title: 'Sofra',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         home: const AuthGate(),
